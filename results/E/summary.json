@@ -2,9 +2,10 @@
   "battery_strategy": "p2p_priority",
   "configuration": {
     "blockchain": {
-      "hash_prefix": "000",
-      "max_nonce_attempts": 5000000,
-      "miner_count": 10
+      "slash_fraction": 0.5,
+      "stake_max_eur": 100.0,
+      "stake_min_eur": 10.0,
+      "validator_count": 10
     },
     "buildings": {
       "consumer_count": 50,
@@ -233,7 +234,7 @@
       "timestep_hours": 1.0
     }
   },
-  "input_sha256": "0b12fcba9568c0b3b5c4aa1c400101f366c37cfd48fe4f6bac7d4e6627c680fc",
+  "input_sha256": "c3078b7e72412154377c8b7df238038328b233b9c9b9151f65a059a73ec4e40d",
   "input_sources": {
     "demand_source": [
       "synthetic_building_profile"
@@ -247,25 +248,25 @@
   },
   "metrics": {
     "active_battery_count": 55,
-    "aggregator_energy_kwh": 825.8229895312736,
+    "aggregator_energy_kwh": 3065.918850798365,
     "battery_charge_kwh": 887.5961882288467,
     "battery_discharge_kwh": 702.2677672210383,
-    "battery_final_stored_kwh": 401.9871501636798,
+    "battery_final_stored_kwh": 401.98715016367976,
     "battery_initial_stored_kwh": 298.0,
     "battery_loss_kwh": 81.34127084412856,
     "block_count": 24,
     "blockchain_valid": true,
-    "community_including_regulator_net_cost_eur": 5035.18869058788,
+    "community_including_regulator_net_cost_eur": 4497.565683883778,
     "demand_kwh": 28885.450765056947,
-    "energy_reconciliation_error_kwh": 1.6200374375330284e-12,
-    "external_grid_net_cost_eur": 5035.18869058788,
+    "energy_reconciliation_error_kwh": 1.9042545318370685e-12,
+    "external_grid_net_cost_eur": 4497.565683883778,
     "financial_reconciliation_error_eur": 0.0,
-    "grid_exports_kwh": 2397.9374979405284,
-    "grid_imports_kwh": 17263.549801547706,
-    "household_net_cost_eur": 5035.18869058788,
+    "grid_exports_kwh": 157.84163667343705,
+    "grid_imports_kwh": 15023.453940280613,
+    "household_net_cost_eur": 4497.565683883778,
     "p2p_energy_kwh": 908.2878570370619,
     "p2p_share_pct": 18.094664893366108,
-    "p2p_to_grid_exports_ratio": 0.37877878711065077,
+    "p2p_to_grid_exports_ratio": 5.75442498050273,
     "p2p_transaction_count": 320,
     "pv_direct_self_consumption_kwh": 9185.522349719868,
     "pv_generation_kwh": 14205.166882457579,

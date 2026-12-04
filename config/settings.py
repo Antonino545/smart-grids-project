@@ -226,16 +226,19 @@ class RegulatorSettings:
 
 @dataclass(frozen=True)
 class BlockchainSettings:
-    miner_count: int = 10
-    hash_prefix: str = "000"
-    max_nonce_attempts: int = 5_000_000
+    validator_count: int = 10
+    stake_max_eur: float = 100.0
+    stake_min_eur: float = 10.0
+    slash_fraction: float = 0.5
 
     def __post_init__(self) -> None:
-        if type(self.miner_count) is not int or self.miner_count < 1:
-            raise ValueError("At least one simulated miner is required.")
-        if not self.hash_prefix or any(c not in "0123456789abcdef" for c in self.hash_prefix):
-            raise ValueError("Hash prefix must be nonempty lowercase hexadecimal.")
-        if len(self.hash_prefix) > 6:
-            raise ValueError("This teaching simulator limits proof-of-work difficulty to six hex digits.")
-        if type(self.max_nonce_attempts) is not int or self.max_nonce_attempts < 1:
-            raise ValueError("Mining attempt limit must be a positive integer.")
+        from math import isfinite
+        # The project directives require at least 10 miners or validators.
+        if type(self.validator_count) is not int or self.validator_count < 10:
+            raise ValueError("At least 10 validators are required.")
+        if not all(isfinite(value) for value in (self.stake_min_eur, self.stake_max_eur, self.slash_fraction)):
+            raise ValueError("Stakes and slash fraction must be finite.")
+        if not 0 < self.stake_min_eur <= self.stake_max_eur:
+            raise ValueError("Stakes must be positive with stake_min_eur <= stake_max_eur.")
+        if not 0 < self.slash_fraction <= 1:
+            raise ValueError("Slash fraction must be in (0, 1].")

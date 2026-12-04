@@ -2,9 +2,10 @@
   "battery_strategy": "p2p_priority",
   "configuration": {
     "blockchain": {
-      "hash_prefix": "000",
-      "max_nonce_attempts": 5000000,
-      "miner_count": 10
+      "slash_fraction": 0.5,
+      "stake_max_eur": 100.0,
+      "stake_min_eur": 10.0,
+      "validator_count": 10
     },
     "buildings": {
       "consumer_count": 50,
@@ -235,7 +236,7 @@
       "timestep_hours": 1.0
     }
   },
-  "input_sha256": "0b12fcba9568c0b3b5c4aa1c400101f366c37cfd48fe4f6bac7d4e6627c680fc",
+  "input_sha256": "c3078b7e72412154377c8b7df238038328b233b9c9b9151f65a059a73ec4e40d",
   "input_sources": {
     "demand_source": [
       "synthetic_building_profile"
@@ -249,34 +250,34 @@
   },
   "metrics": {
     "active_battery_count": 55,
-    "aggregator_energy_kwh": 357.81200368781305,
-    "battery_charge_kwh": 659.8724188260757,
-    "battery_discharge_kwh": 560.5559965365119,
-    "battery_final_stored_kwh": 334.81985416212774,
+    "aggregator_energy_kwh": 1816.1789265402617,
+    "battery_charge_kwh": 698.7392056682477,
+    "battery_discharge_kwh": 577.710329204111,
+    "battery_final_stored_kwh": 353.68610938050796,
     "battery_initial_stored_kwh": 298.0,
-    "battery_loss_kwh": 62.496568127435985,
+    "battery_loss_kwh": 65.34276708362874,
     "block_count": 24,
     "blockchain_valid": true,
-    "community_including_regulator_net_cost_eur": 4743.52607099636,
+    "community_including_regulator_net_cost_eur": 4451.481354740695,
     "demand_kwh": 28885.450765056947,
-    "energy_reconciliation_error_kwh": -1.2008172234345693e-12,
-    "external_grid_net_cost_eur": 4743.52607099636,
+    "energy_reconciliation_error_kwh": 9.237055564881302e-13,
+    "external_grid_net_cost_eur": 4451.481354740695,
     "financial_reconciliation_error_eur": 0.0,
-    "grid_exports_kwh": 1290.1915813736691,
-    "grid_imports_kwh": 16069.791886262601,
-    "household_net_cost_eur": 4806.278334317214,
-    "p2p_energy_kwh": 2711.7685288501525,
-    "p2p_share_pct": 54.02311879186305,
-    "p2p_to_grid_exports_ratio": 2.101833997368769,
-    "p2p_transaction_count": 963,
+    "grid_exports_kwh": 46.19802925684749,
+    "grid_imports_kwh": 14847.510788320353,
+    "household_net_cost_eur": 4514.041956890729,
+    "p2p_energy_kwh": 2458.5283712723535,
+    "p2p_share_pct": 48.978136902683694,
+    "p2p_to_grid_exports_ratio": 53.2171698841017,
+    "p2p_transaction_count": 860,
     "pv_direct_self_consumption_kwh": 9185.522349719868,
     "pv_generation_kwh": 14205.166882457579,
     "pv_surplus_before_battery_charging_kwh": 5019.6445327377105,
-    "regulator_fee_revenue_eur": 173.59983467636272,
+    "regulator_fee_revenue_eur": 148.937088175772,
     "regulator_initial_funds_eur": 0.0,
     "regulator_refund_eur": 0,
-    "regulator_remaining_funds_eur": 62.75226332085388,
-    "regulator_reward_expenditure_eur": 110.84757135550883,
+    "regulator_remaining_funds_eur": 62.560602150034505,
+    "regulator_reward_expenditure_eur": 86.3764860257375,
     "surplus_available_after_self_balancing_kwh": 5019.644532737711
   },
   "scenario": "L"

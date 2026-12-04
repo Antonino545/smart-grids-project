@@ -4,18 +4,18 @@ These are model outputs for the recorded inputs and assumptions, not evidence of
 
 | Scenario | P2P kWh | P2P share % | Imports kWh | Exports kWh | Household net cost EUR |
 |---|---:|---:|---:|---:|---:|
-| A | 681.362 | 18.306 | 17139.405 | 2204.487 | 5009.552 |
-| B | 1969.772 | 52.922 | 16290.799 | 1355.881 | 4942.958 |
-| C | 910.217 | 19.165 | 17531.581 | 2851.297 | 5088.396 |
-| D | 2608.465 | 54.921 | 16386.604 | 1706.320 | 4942.362 |
-| E | 891.311 | 18.767 | 17029.496 | 2173.045 | 4978.466 |
-| F | 2589.059 | 54.513 | 15948.910 | 1177.392 | 4833.511 |
-| G | 1898.355 | 51.003 | 16351.202 | 1416.284 | 4837.028 |
-| H | 2112.323 | 56.752 | 16092.680 | 1157.761 | 4819.093 |
-| I | 1726.712 | 46.392 | 16472.425 | 1537.506 | 4851.221 |
-| J | 1969.772 | 52.922 | 16290.799 | 1355.881 | 4805.887 |
-| K | 2164.392 | 58.151 | 16084.903 | 1149.985 | 4816.208 |
-| L | 2629.188 | 55.358 | 15897.842 | 1120.463 | 4763.269 |
+| A | 681.362 | 18.306 | 15001.607 | 66.689 | 4496.481 |
+| B | 1969.772 | 52.922 | 15001.607 | 66.689 | 4607.768 |
+| C | 910.217 | 19.165 | 14927.726 | 247.443 | 4463.471 |
+| D | 2608.465 | 54.921 | 14927.726 | 247.443 | 4563.054 |
+| E | 891.311 | 18.767 | 14902.754 | 46.303 | 4468.048 |
+| F | 2589.059 | 54.513 | 14771.518 | 0.000 | 4527.389 |
+| G | 1777.199 | 47.748 | 15001.607 | 66.689 | 4512.525 |
+| H | 1953.238 | 52.478 | 15001.607 | 66.689 | 4557.271 |
+| I | 1391.190 | 37.377 | 15001.607 | 66.689 | 4496.481 |
+| J | 1969.772 | 52.922 | 15001.607 | 66.689 | 4496.481 |
+| K | 1917.878 | 51.528 | 15001.607 | 66.689 | 4556.217 |
+| L | 2404.491 | 50.627 | 14789.640 | 0.000 | 4497.914 |
 
 ## Regulation comparisons
 - B versus A: regulation increased P2P energy (difference +1288.410 kWh).
@@ -26,19 +26,19 @@ These are model outputs for the recorded inputs and assumptions, not evidence of
 
 | Scenario | Change | P2P kWh vs B | Fees EUR | Rewards EUR | Refunds EUR | Fund left EUR | Household cost vs B EUR |
 |---|---|---:|---:|---:|---:|---:|---:|
-| B | reference | +0.000 | 176.47 | 39.40 | 0.00 | 137.07 | +0.00 |
-| G | B with a lower grid fee (EUR 0.0025/kWh) | -71.417 | 44.42 | 27.77 | 0.00 | 16.64 | -105.93 |
-| H | B with a bigger reward (EUR 0.075/kWh upper tier, 0.0375 lower) | +142.551 | 172.50 | 111.75 | 0.00 | 60.75 | -123.87 |
-| I | B, fee only on grid energy a neighbour could have traded | -243.060 | 15.60 | 13.86 | 0.00 | 1.74 | -91.74 |
-| J | B, leftover fund refunded to P2P traders at day end | +0.000 | 176.47 | 39.40 | 137.07 | 0.00 | -137.07 |
-| K | B, reward rate sized each hour to spend the fund | +194.620 | 172.35 | 112.61 | 0.00 | 59.74 | -126.75 |
+| B | reference | +0.000 | 150.68 | 39.40 | 0.00 | 111.29 | +0.00 |
+| G | B with a lower grid fee (EUR 0.0025/kWh) | -192.573 | 37.67 | 21.63 | 0.00 | 16.04 | -95.24 |
+| H | B with a bigger reward (EUR 0.075/kWh upper tier, 0.0375 lower) | -16.534 | 150.68 | 89.89 | 0.00 | 60.79 | -50.50 |
+| I | B, fee only on grid energy a neighbour could have traded | -578.582 | 0.00 | 0.00 | 0.00 | 0.00 | -111.29 |
+| J | B, leftover fund refunded to P2P traders at day end | +0.000 | 150.68 | 39.40 | 111.29 | 0.00 | -111.29 |
+| K | B, reward rate sized each hour to spend the fund | -51.894 | 150.68 | 90.95 | 0.00 | 59.74 | -51.55 |
 
 ## Combined scenario L (F battery order + K fund-sized reward)
 
 | Compared with | P2P kWh change | Meter cost change EUR | Meters + regulator change EUR | Final storage change kWh |
 |---|---:|---:|---:|---:|
-| F | +40.130 | -70.24 | -11.90 | +4.877 |
-| K | +464.796 | -52.94 | -54.35 | -127.409 |
+| F | -184.567 | -29.48 | +5.44 | +15.148 |
+| K | +486.613 | -58.30 | -59.59 | -117.138 |
 
 Price guidance and funded discounts can make more offers compatible. A reward cannot create PV surplus or demand, and does not guarantee improvement for other seeds or inputs.
 

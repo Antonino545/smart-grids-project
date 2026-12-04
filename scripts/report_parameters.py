@@ -106,9 +106,10 @@ ECONOMICS = [
     ("regulator.refund_leftover", "boolean", "true returns the whole fund at day end, split by each meter's P2P kWh bought or sold (scenario J).")
 ]
 LEGACY_AND_CHAIN = [
-    ("blockchain.miner_count", "simulated miners", "Number of round-robin nonce-search participants in one process. No physical servers, network or miner compensation are modeled."),
-    ("blockchain.hash_prefix", "hexadecimal text", "Required hash beginning. A longer prefix increases expected mining work; it does not change trades, prices or energy balances."),
-    ("blockchain.max_nonce_attempts", "attempts per block", "Guard against unbounded mining. If exhausted, mining raises an error rather than appending an invalid block."),
+    ("blockchain.validator_count", "validators (at least 10)", "Number of proof-of-stake validators in one process. Each hour one is drawn as proposer; the others check its block. No physical servers or network are modeled."),
+    ("blockchain.stake_max_eur", "EUR", "Stake of the first validator. Stakes decrease linearly to stake_min_eur; a larger stake makes a validator more likely to be drawn as proposer."),
+    ("blockchain.stake_min_eur", "EUR", "Stake of the last validator. Equal min and max give every validator the same chance."),
+    ("blockchain.slash_fraction", "fraction of stake", "Share of its stake a proposer loses when the other validators refuse its block. Stakes do not change trades, prices or energy balances."),
     ("households.pv_capacity_min_kw", "kW; legacy only", "Lower per-house PV draw only when buildings.enabled=false. It does not control roof-based PV in the mixed model."),
     ("households.pv_capacity_max_kw", "kW; legacy only", "Upper legacy PV draw. Edit buildings geometry, usable fractions, density or limits for the mixed model instead."),
     ("households.daily_demand_min_kwh", "kWh/day; legacy only", "Lower daily demand draw in the old house model. Mixed-model baselines use each type's daily_energy_min/max and energy_basis."),
@@ -264,10 +265,10 @@ def append_parameter_guide(config, p, title, sub, table, page):
 
     page()
     title(20,"Parameters: blockchain and legacy-only fields")
-    p("The first three fields configure the transaction record, independently of energy matching. The remaining fields are deliberately retained for the original house model and have no sizing effect in the mixed-building model.")
+    p("The first four fields configure the transaction record, independently of energy matching. The remaining fields are deliberately retained for the original house model and have no sizing effect in the mixed-building model.")
     table(scalar_rows(LEGACY_AND_CHAIN),[145,105,257])
     p("Use buildings geometry and type energy parameters for current experiments. Setting households.pv_capacity_max_kw while buildings.enabled=true does not alter installed PV. Use config/residential_baseline.json when intentionally reproducing the old model.")
-    p("Proof-of-work difficulty is computational work, not a reward paid to miners or an electrical load in the community. Miner count does not represent the number of neighborhoods, even though both happen to be 10 in the current defaults.")
+    p("Stakes are deposits held by the validators, not money paid by community members, and slashing never moves money in the cash ledger. Validator count does not represent the number of neighborhoods, even though both happen to be 10 in the current defaults.")
 
     page()
     title(21,"Team workflow and controlled experiments")
