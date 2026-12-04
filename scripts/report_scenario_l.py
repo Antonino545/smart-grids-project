@@ -153,8 +153,8 @@ def append_scenario_l(results: Path, m: dict, config: dict, p, title, sub, table
         outcome = {"better": "so L is cheaper than F beyond seed-to-seed noise, although the saving is small",
                    "worse": "so L is more expensive than F beyond seed-to-seed noise",
                    "tie": "so L and F cannot be told apart economically"}[verdict]
-        p(f'<b>Reading.</b> L beats K in P2P on every seed: that gain comes from F\'s battery order. Against F the differences are small and change sign '
-          f'between seeds. The mean cost difference ({lfa["mean_difference"]:+.2f} EUR fixed, {ldr["mean_difference"]:+.2f} EUR with demand response) '
+        p(f'<b>Reading.</b> L beats K in P2P on {lk["l_better_pct"]:.0f}% of seeds: that gain comes from F\'s battery order. Against F, L trades less P2P '
+          f'on {lf["l_worse_pct"]:.0f}% of seeds and is cheaper on {lfa["l_better_pct"]:.0f}% of them. The mean cost difference ({lfa["mean_difference"]:+.2f} EUR fixed, {ldr["mean_difference"]:+.2f} EUR with demand response) '
           f'compares with two standard errors of the paired mean ({2 * lfa["std_difference"] / n ** .5:.1f} and '
           f'{2 * ldr["std_difference"] / n ** .5:.1f} EUR), {outcome}. L minus F in P2P is {lf["mean_difference"]:+.0f} kWh on average.')
 
