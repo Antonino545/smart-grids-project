@@ -9,11 +9,11 @@
       "condition": "fixed",
       "higher_is_better": true,
       "kpi": "p2p_energy_kwh",
-      "l_better_pct": 75.0,
-      "l_worse_pct": 25.0,
-      "mean_difference": 51.56864130580749,
+      "l_better_pct": 5.0,
+      "l_worse_pct": 95.0,
+      "mean_difference": -192.4245407049619,
       "runs": 20,
-      "std_difference": 102.37866586179292,
+      "std_difference": 169.11690307813856,
       "tie_pct": 0.0
     },
     {
@@ -21,11 +21,11 @@
       "condition": "fixed",
       "higher_is_better": true,
       "kpi": "p2p_share_of_pv_pct",
-      "l_better_pct": 75.0,
-      "l_worse_pct": 25.0,
-      "mean_difference": 0.44638922039058915,
+      "l_better_pct": 5.0,
+      "l_worse_pct": 95.0,
+      "mean_difference": -1.436281852720843,
       "runs": 20,
-      "std_difference": 0.8732404775477315,
+      "std_difference": 1.2711165713778465,
       "tie_pct": 0.0
     },
     {
@@ -33,11 +33,11 @@
       "condition": "fixed",
       "higher_is_better": false,
       "kpi": "grid_imports_kwh",
-      "l_better_pct": 85.0,
-      "l_worse_pct": 15.0,
-      "mean_difference": -70.39616912479369,
+      "l_better_pct": 30.0,
+      "l_worse_pct": 70.0,
+      "mean_difference": 4.034220302208905,
       "runs": 20,
-      "std_difference": 85.65998090989575,
+      "std_difference": 30.507088394262226,
       "tie_pct": 0.0
     },
     {
@@ -45,12 +45,12 @@
       "condition": "fixed",
       "higher_is_better": false,
       "kpi": "grid_exports_kwh",
-      "l_better_pct": 85.0,
-      "l_worse_pct": 15.0,
-      "mean_difference": -72.51049996636846,
+      "l_better_pct": 35.0,
+      "l_worse_pct": 0.0,
+      "mean_difference": -21.171499082167536,
       "runs": 20,
-      "std_difference": 79.88753425773054,
-      "tie_pct": 0.0
+      "std_difference": 37.53502849146764,
+      "tie_pct": 65.0
     },
     {
       "comparison": "L vs F",
@@ -59,9 +59,9 @@
       "kpi": "household_net_cost_eur",
       "l_better_pct": 100.0,
       "l_worse_pct": 0.0,
-      "mean_difference": -79.58160255150378,
+      "mean_difference": -43.87671801108229,
       "runs": 20,
-      "std_difference": 29.791132002387766,
+      "std_difference": 14.271230680243077,
       "tie_pct": 0.0
     },
     {
@@ -69,240 +69,240 @@
       "condition": "fixed",
       "higher_is_better": false,
       "kpi": "community_including_regulator_net_cost_eur",
-      "l_better_pct": 85.0,
-      "l_worse_pct": 15.0,
-      "mean_difference": -16.768220739455636,
-      "runs": 20,
-      "std_difference": 20.94583311272678,
-      "tie_pct": 0.0
-    },
-    {
-      "comparison": "L vs F",
-      "condition": "fixed",
-      "higher_is_better": false,
-      "kpi": "community_cost_storage_adjusted_eur",
-      "l_better_pct": 85.0,
-      "l_worse_pct": 15.0,
-      "mean_difference": -16.930710221515618,
-      "runs": 20,
-      "std_difference": 19.590308370368668,
-      "tie_pct": 0.0
-    },
-    {
-      "comparison": "L vs K",
-      "condition": "fixed",
-      "higher_is_better": true,
-      "kpi": "p2p_energy_kwh",
-      "l_better_pct": 100.0,
-      "l_worse_pct": 0.0,
-      "mean_difference": 486.3238714003246,
-      "runs": 20,
-      "std_difference": 86.14473766819856,
-      "tie_pct": 0.0
-    },
-    {
-      "comparison": "L vs K",
-      "condition": "fixed",
-      "higher_is_better": true,
-      "kpi": "p2p_share_of_pv_pct",
-      "l_better_pct": 100.0,
-      "l_worse_pct": 0.0,
-      "mean_difference": 3.9410858205215673,
-      "runs": 20,
-      "std_difference": 0.9145617176139287,
-      "tie_pct": 0.0
-    },
-    {
-      "comparison": "L vs K",
-      "condition": "fixed",
-      "higher_is_better": false,
-      "kpi": "grid_imports_kwh",
-      "l_better_pct": 100.0,
-      "l_worse_pct": 0.0,
-      "mean_difference": -167.9963377296711,
-      "runs": 20,
-      "std_difference": 54.69261279387468,
-      "tie_pct": 0.0
-    },
-    {
-      "comparison": "L vs K",
-      "condition": "fixed",
-      "higher_is_better": false,
-      "kpi": "grid_exports_kwh",
       "l_better_pct": 25.0,
       "l_worse_pct": 75.0,
-      "mean_difference": 29.063719051905075,
+      "mean_difference": 2.4805560355929854,
       "runs": 20,
-      "std_difference": 51.231111566091194,
+      "std_difference": 7.663901725502409,
       "tie_pct": 0.0
     },
     {
-      "comparison": "L vs K",
-      "condition": "fixed",
-      "higher_is_better": false,
-      "kpi": "household_net_cost_eur",
-      "l_better_pct": 100.0,
-      "l_worse_pct": 0.0,
-      "mean_difference": -51.394533399027615,
-      "runs": 20,
-      "std_difference": 15.378579482711169,
-      "tie_pct": 0.0
-    },
-    {
-      "comparison": "L vs K",
-      "condition": "fixed",
-      "higher_is_better": false,
-      "kpi": "community_including_regulator_net_cost_eur",
-      "l_better_pct": 100.0,
-      "l_worse_pct": 0.0,
-      "mean_difference": -52.14272446201521,
-      "runs": 20,
-      "std_difference": 14.584188548237078,
-      "tie_pct": 0.0
-    },
-    {
-      "comparison": "L vs K",
+      "comparison": "L vs F",
       "condition": "fixed",
       "higher_is_better": false,
       "kpi": "community_cost_storage_adjusted_eur",
-      "l_better_pct": 70.0,
-      "l_worse_pct": 30.0,
-      "mean_difference": -7.607251382659706,
+      "l_better_pct": 30.0,
+      "l_worse_pct": 70.0,
+      "mean_difference": -2.8914717144661837,
       "runs": 20,
-      "std_difference": 11.180506465015409,
+      "std_difference": 8.474850374982921,
       "tie_pct": 0.0
     },
     {
-      "comparison": "L vs F",
-      "condition": "demand_response",
+      "comparison": "L vs K",
+      "condition": "fixed",
       "higher_is_better": true,
       "kpi": "p2p_energy_kwh",
-      "l_better_pct": 80.0,
-      "l_worse_pct": 20.0,
-      "mean_difference": 65.24715819784515,
+      "l_better_pct": 100.0,
+      "l_worse_pct": 0.0,
+      "mean_difference": 442.64473919983305,
       "runs": 20,
-      "std_difference": 96.3958741181411,
+      "std_difference": 89.95250828091565,
       "tie_pct": 0.0
     },
     {
-      "comparison": "L vs F",
-      "condition": "demand_response",
+      "comparison": "L vs K",
+      "condition": "fixed",
       "higher_is_better": true,
       "kpi": "p2p_share_of_pv_pct",
-      "l_better_pct": 80.0,
-      "l_worse_pct": 20.0,
-      "mean_difference": 0.5524932235220323,
+      "l_better_pct": 100.0,
+      "l_worse_pct": 0.0,
+      "mean_difference": 3.5897142396632398,
       "runs": 20,
-      "std_difference": 0.8238781087591655,
+      "std_difference": 0.9090276372014993,
       "tie_pct": 0.0
     },
     {
-      "comparison": "L vs F",
-      "condition": "demand_response",
+      "comparison": "L vs K",
+      "condition": "fixed",
       "higher_is_better": false,
       "kpi": "grid_imports_kwh",
-      "l_better_pct": 80.0,
-      "l_worse_pct": 20.0,
-      "mean_difference": -81.12209510249632,
+      "l_better_pct": 100.0,
+      "l_worse_pct": 0.0,
+      "mean_difference": -217.49544547670013,
       "runs": 20,
-      "std_difference": 79.93610624961029,
+      "std_difference": 55.98566857246525,
       "tie_pct": 0.0
     },
     {
-      "comparison": "L vs F",
-      "condition": "demand_response",
+      "comparison": "L vs K",
+      "condition": "fixed",
       "higher_is_better": false,
       "kpi": "grid_exports_kwh",
-      "l_better_pct": 85.0,
-      "l_worse_pct": 15.0,
-      "mean_difference": -81.42544860199618,
+      "l_better_pct": 40.0,
+      "l_worse_pct": 0.0,
+      "mean_difference": -43.526777237926034,
       "runs": 20,
-      "std_difference": 73.72622502783966,
-      "tie_pct": 0.0
+      "std_difference": 70.16484897475081,
+      "tie_pct": 60.0
     },
     {
-      "comparison": "L vs F",
-      "condition": "demand_response",
+      "comparison": "L vs K",
+      "condition": "fixed",
       "higher_is_better": false,
       "kpi": "household_net_cost_eur",
       "l_better_pct": 100.0,
       "l_worse_pct": 0.0,
-      "mean_difference": -83.47195098710532,
+      "mean_difference": -62.10531558153009,
       "runs": 20,
-      "std_difference": 28.31030083103323,
-      "tie_pct": 0.0
-    },
-    {
-      "comparison": "L vs F",
-      "condition": "demand_response",
-      "higher_is_better": false,
-      "kpi": "community_including_regulator_net_cost_eur",
-      "l_better_pct": 80.0,
-      "l_worse_pct": 20.0,
-      "mean_difference": -19.451101614629216,
-      "runs": 20,
-      "std_difference": 19.608110891349128,
-      "tie_pct": 0.0
-    },
-    {
-      "comparison": "L vs F",
-      "condition": "demand_response",
-      "higher_is_better": false,
-      "kpi": "community_cost_storage_adjusted_eur",
-      "l_better_pct": 85.0,
-      "l_worse_pct": 15.0,
-      "mean_difference": -19.227576829079,
-      "runs": 20,
-      "std_difference": 18.11240288966648,
+      "std_difference": 15.141309808959626,
       "tie_pct": 0.0
     },
     {
       "comparison": "L vs K",
+      "condition": "fixed",
+      "higher_is_better": false,
+      "kpi": "community_including_regulator_net_cost_eur",
+      "l_better_pct": 100.0,
+      "l_worse_pct": 0.0,
+      "mean_difference": -62.637027008734414,
+      "runs": 20,
+      "std_difference": 14.554140732042132,
+      "tie_pct": 0.0
+    },
+    {
+      "comparison": "L vs K",
+      "condition": "fixed",
+      "higher_is_better": false,
+      "kpi": "community_cost_storage_adjusted_eur",
+      "l_better_pct": 100.0,
+      "l_worse_pct": 0.0,
+      "mean_difference": -23.311092197378116,
+      "runs": 20,
+      "std_difference": 14.825758833888186,
+      "tie_pct": 0.0
+    },
+    {
+      "comparison": "L vs F",
       "condition": "demand_response",
       "higher_is_better": true,
       "kpi": "p2p_energy_kwh",
-      "l_better_pct": 100.0,
-      "l_worse_pct": 0.0,
-      "mean_difference": 490.4989289275625,
+      "l_better_pct": 25.0,
+      "l_worse_pct": 75.0,
+      "mean_difference": -138.81212194020782,
       "runs": 20,
-      "std_difference": 94.66808305668124,
+      "std_difference": 150.71275327106443,
       "tie_pct": 0.0
     },
     {
-      "comparison": "L vs K",
+      "comparison": "L vs F",
       "condition": "demand_response",
       "higher_is_better": true,
       "kpi": "p2p_share_of_pv_pct",
-      "l_better_pct": 100.0,
-      "l_worse_pct": 0.0,
-      "mean_difference": 3.978659271930501,
+      "l_better_pct": 25.0,
+      "l_worse_pct": 75.0,
+      "mean_difference": -1.0195141985271094,
       "runs": 20,
-      "std_difference": 0.970882697114799,
+      "std_difference": 1.1532525091633945,
       "tie_pct": 0.0
     },
     {
-      "comparison": "L vs K",
+      "comparison": "L vs F",
       "condition": "demand_response",
       "higher_is_better": false,
       "kpi": "grid_imports_kwh",
-      "l_better_pct": 100.0,
-      "l_worse_pct": 0.0,
-      "mean_difference": -166.56191409883667,
+      "l_better_pct": 25.0,
+      "l_worse_pct": 75.0,
+      "mean_difference": 10.045621115888116,
       "runs": 20,
-      "std_difference": 59.513343445007735,
+      "std_difference": 18.845667521116955,
       "tie_pct": 0.0
     },
     {
-      "comparison": "L vs K",
+      "comparison": "L vs F",
       "condition": "demand_response",
       "higher_is_better": false,
       "kpi": "grid_exports_kwh",
       "l_better_pct": 25.0,
-      "l_worse_pct": 75.0,
-      "mean_difference": 34.320163648157404,
+      "l_worse_pct": 0.0,
+      "mean_difference": -11.336995005517185,
       "runs": 20,
-      "std_difference": 49.52292382237543,
+      "std_difference": 23.657519904087238,
+      "tie_pct": 75.0
+    },
+    {
+      "comparison": "L vs F",
+      "condition": "demand_response",
+      "higher_is_better": false,
+      "kpi": "household_net_cost_eur",
+      "l_better_pct": 100.0,
+      "l_worse_pct": 0.0,
+      "mean_difference": -45.42216581805737,
+      "runs": 20,
+      "std_difference": 15.639125923741407,
       "tie_pct": 0.0
+    },
+    {
+      "comparison": "L vs F",
+      "condition": "demand_response",
+      "higher_is_better": false,
+      "kpi": "community_including_regulator_net_cost_eur",
+      "l_better_pct": 25.0,
+      "l_worse_pct": 75.0,
+      "mean_difference": 3.6939060350975526,
+      "runs": 20,
+      "std_difference": 5.458921015716562,
+      "tie_pct": 0.0
+    },
+    {
+      "comparison": "L vs F",
+      "condition": "demand_response",
+      "higher_is_better": false,
+      "kpi": "community_cost_storage_adjusted_eur",
+      "l_better_pct": 30.0,
+      "l_worse_pct": 70.0,
+      "mean_difference": -0.7959516881343689,
+      "runs": 20,
+      "std_difference": 4.809911569361528,
+      "tie_pct": 0.0
+    },
+    {
+      "comparison": "L vs K",
+      "condition": "demand_response",
+      "higher_is_better": true,
+      "kpi": "p2p_energy_kwh",
+      "l_better_pct": 100.0,
+      "l_worse_pct": 0.0,
+      "mean_difference": 458.974275868149,
+      "runs": 20,
+      "std_difference": 98.46254990166912,
+      "tie_pct": 0.0
+    },
+    {
+      "comparison": "L vs K",
+      "condition": "demand_response",
+      "higher_is_better": true,
+      "kpi": "p2p_share_of_pv_pct",
+      "l_better_pct": 100.0,
+      "l_worse_pct": 0.0,
+      "mean_difference": 3.712630371315172,
+      "runs": 20,
+      "std_difference": 0.9162855729493881,
+      "tie_pct": 0.0
+    },
+    {
+      "comparison": "L vs K",
+      "condition": "demand_response",
+      "higher_is_better": false,
+      "kpi": "grid_imports_kwh",
+      "l_better_pct": 100.0,
+      "l_worse_pct": 0.0,
+      "mean_difference": -206.04340360897012,
+      "runs": 20,
+      "std_difference": 45.58243214100921,
+      "tie_pct": 0.0
+    },
+    {
+      "comparison": "L vs K",
+      "condition": "demand_response",
+      "higher_is_better": false,
+      "kpi": "grid_exports_kwh",
+      "l_better_pct": 30.0,
+      "l_worse_pct": 0.0,
+      "mean_difference": -26.240588483881538,
+      "runs": 20,
+      "std_difference": 48.3087160233011,
+      "tie_pct": 70.0
     },
     {
       "comparison": "L vs K",
@@ -311,9 +311,9 @@
       "kpi": "household_net_cost_eur",
       "l_better_pct": 100.0,
       "l_worse_pct": 0.0,
-      "mean_difference": -51.14395761186406,
+      "mean_difference": -59.56671257097348,
       "runs": 20,
-      "std_difference": 16.760829360234304,
+      "std_difference": 13.911025183469025,
       "tie_pct": 0.0
     },
     {
@@ -323,9 +323,9 @@
       "kpi": "community_including_regulator_net_cost_eur",
       "l_better_pct": 100.0,
       "l_worse_pct": 0.0,
-      "mean_difference": -52.02778404854043,
+      "mean_difference": -60.238585773657995,
       "runs": 20,
-      "std_difference": 16.037409618543986,
+      "std_difference": 13.18646704768377,
       "tie_pct": 0.0
     },
     {
@@ -333,11 +333,11 @@
       "condition": "demand_response",
       "higher_is_better": false,
       "kpi": "community_cost_storage_adjusted_eur",
-      "l_better_pct": 70.0,
-      "l_worse_pct": 30.0,
-      "mean_difference": -6.699946411757855,
+      "l_better_pct": 100.0,
+      "l_worse_pct": 0.0,
+      "mean_difference": -19.62413064565758,
       "runs": 20,
-      "std_difference": 11.117073645226034,
+      "std_difference": 9.806671251171544,
       "tie_pct": 0.0
     }
   ],
@@ -402,59 +402,59 @@
     {
       "condition": "fixed",
       "kpi": "grid_imports_kwh",
-      "max": 21340.441272688255,
-      "mean": 18063.710492748578,
-      "min": 15292.644657412568,
+      "max": 19483.02191914161,
+      "mean": 16186.590897315788,
+      "min": 13327.66818725757,
       "runs": 20,
       "scenario": "A",
-      "std": 1504.6874388242736
+      "std": 1614.2725966453215
     },
     {
       "condition": "fixed",
       "kpi": "grid_exports_kwh",
-      "max": 2866.7008387641963,
-      "mean": 1943.8573358663411,
-      "min": 1207.4882933728202,
+      "max": 351.4841887188287,
+      "mean": 66.73774043354854,
+      "min": 0,
       "runs": 20,
       "scenario": "A",
-      "std": 502.83757832047473
+      "std": 108.39533413975056
     },
     {
       "condition": "fixed",
       "kpi": "household_net_cost_eur",
-      "max": 6290.687220593677,
-      "mean": 5302.481707672593,
-      "min": 4511.814232226671,
+      "max": 5844.906575742482,
+      "mean": 4851.973004768723,
+      "min": 3981.0798969861153,
       "runs": 20,
       "scenario": "A",
-      "std": 457.83148221812473
+      "std": 487.5350798484164
     },
     {
       "condition": "fixed",
       "kpi": "community_including_regulator_net_cost_eur",
-      "max": 6290.687220593677,
-      "mean": 5302.481707672593,
-      "min": 4511.814232226671,
+      "max": 5844.906575742482,
+      "mean": 4851.973004768723,
+      "min": 3981.0798969861153,
       "runs": 20,
       "scenario": "A",
-      "std": 457.83148221812473
+      "std": 487.5350798484164
     },
     {
       "condition": "fixed",
       "kpi": "community_cost_storage_adjusted_eur",
-      "max": 6257.3657673507705,
-      "mean": 5272.499014905781,
-      "min": 4477.696389823085,
+      "max": 5811.585122499576,
+      "mean": 4821.990312001912,
+      "min": 3948.8677342182505,
       "runs": 20,
       "scenario": "A",
-      "std": 458.83031338622243
+      "std": 489.36188281639585
     },
     {
       "condition": "fixed",
       "kpi": "p2p_share_of_surplus_pct",
       "max": 29.716343908386133,
       "mean": 16.662222587688618,
-      "min": 9.623377209777582,
+      "min": 9.62337720977758,
       "runs": 20,
       "scenario": "A",
       "std": 5.6279638376778705
@@ -527,64 +527,64 @@
       "min": 11.963918392997517,
       "runs": 20,
       "scenario": "B",
-      "std": 1.5397578198000506
+      "std": 1.539757819800051
     },
     {
       "condition": "fixed",
       "kpi": "grid_imports_kwh",
-      "max": 19988.722991150084,
-      "mean": 17066.59611662783,
-      "min": 14673.648485762775,
+      "max": 19483.02191914161,
+      "mean": 16186.590897315788,
+      "min": 13327.66818725757,
       "runs": 20,
       "scenario": "B",
-      "std": 1438.1128753914968
+      "std": 1614.2725966453215
     },
     {
       "condition": "fixed",
       "kpi": "grid_exports_kwh",
-      "max": 1844.0127932044538,
-      "mean": 946.7429597455891,
-      "min": 418.9733518211455,
+      "max": 351.4841887188287,
+      "mean": 66.73774043354852,
+      "min": 0,
       "runs": 20,
       "scenario": "B",
-      "std": 423.95001494800186
+      "std": 108.39533413975056
     },
     {
       "condition": "fixed",
       "kpi": "household_net_cost_eur",
-      "max": 6127.612171344102,
-      "mean": 5207.114381997834,
-      "min": 4481.883186283758,
+      "max": 5996.129892621898,
+      "mean": 4978.313024976704,
+      "min": 4081.0592342400123,
       "runs": 20,
       "scenario": "B",
-      "std": 457.14324737336574
+      "std": 504.77305035226334
     },
     {
       "condition": "fixed",
       "kpi": "community_including_regulator_net_cost_eur",
-      "max": 5966.274833024517,
-      "mean": 5063.1742574036125,
-      "min": 4354.760730590562,
+      "max": 5844.906575742482,
+      "mean": 4851.973004768723,
+      "min": 3981.0798969861153,
       "runs": 20,
       "scenario": "B",
-      "std": 443.3469889380198
+      "std": 487.53507984841633
     },
     {
       "condition": "fixed",
       "kpi": "community_cost_storage_adjusted_eur",
-      "max": 5932.95337978161,
-      "mean": 5033.191564636802,
-      "min": 4322.548567822697,
+      "max": 5811.585122499576,
+      "mean": 4821.990312001912,
+      "min": 3948.8677342182505,
       "runs": 20,
       "scenario": "B",
-      "std": 444.38669780808937
+      "std": 489.3618828163958
     },
     {
       "condition": "fixed",
       "kpi": "p2p_share_of_surplus_pct",
       "max": 77.44448132377222,
       "mean": 64.03736690910826,
-      "min": 46.764981566522714,
+      "min": 46.76498156652272,
       "runs": 20,
       "scenario": "B",
       "std": 9.002304484849024
@@ -592,32 +592,32 @@
     {
       "condition": "fixed",
       "kpi": "regulator_fee_revenue_eur",
-      "max": 204.9442406315856,
-      "mean": 180.13339076373416,
-      "min": 153.20971730731304,
+      "max": 194.8302191914161,
+      "mean": 162.53328637749337,
+      "min": 136.14677507110162,
       "runs": 20,
       "scenario": "B",
-      "std": 13.057119569834713
+      "std": 15.63435425277865
     },
     {
       "condition": "fixed",
       "kpi": "regulator_reward_expenditure_eur",
-      "max": 47.45988712577157,
+      "max": 47.45988712577158,
       "mean": 36.19326616951248,
       "min": 26.392534601294695,
       "runs": 20,
       "scenario": "B",
-      "std": 5.973899543830958
+      "std": 5.973899543830959
     },
     {
       "condition": "fixed",
       "kpi": "regulator_remaining_funds_eur",
-      "max": 177.57675226630784,
-      "mean": 143.9401245942217,
-      "min": 118.62803525303704,
+      "max": 162.94745699527482,
+      "mean": 126.3400202079809,
+      "min": 99.97933725389707,
       "runs": 20,
       "scenario": "B",
-      "std": 15.14787856163092
+      "std": 18.05358277007982
     },
     {
       "condition": "fixed",
@@ -662,72 +662,72 @@
     {
       "condition": "fixed",
       "kpi": "grid_imports_kwh",
-      "max": 20093.25319036448,
-      "mean": 17233.66082431938,
-      "min": 14814.039143094415,
+      "max": 19261.848588550078,
+      "mean": 16110.98114663034,
+      "min": 13633.052703865143,
       "runs": 20,
       "scenario": "D",
-      "std": 1379.9558319163273
+      "std": 1520.9387502396526
     },
     {
       "condition": "fixed",
       "kpi": "grid_exports_kwh",
-      "max": 2389.0686096921168,
-      "mean": 1312.2530642481447,
-      "min": 634.4721699238271,
+      "max": 804.7199517284072,
+      "mean": 189.57338655910394,
+      "min": 0,
       "runs": 20,
       "scenario": "D",
-      "std": 533.4408063808268
+      "std": 237.43252305599194
     },
     {
       "condition": "fixed",
       "kpi": "household_net_cost_eur",
-      "max": 6128.6337197270595,
-      "mean": 5228.442651997506,
-      "min": 4498.134772839825,
+      "max": 5912.468523255316,
+      "mean": 4936.5459357983555,
+      "min": 4139.569768545812,
       "runs": 20,
       "scenario": "D",
-      "std": 440.44335142268426
+      "std": 479.562635615317
     },
     {
       "condition": "fixed",
       "kpi": "community_including_regulator_net_cost_eur",
-      "max": 5978.091681000479,
-      "mean": 5091.3630634409255,
-      "min": 4384.773716804609,
+      "max": 5778.554576565023,
+      "mean": 4821.919940795556,
+      "min": 4041.6326140558385,
       "runs": 20,
       "scenario": "D",
-      "std": 428.7497128977993
+      "std": 465.3584562278221
     },
     {
       "condition": "fixed",
       "kpi": "community_cost_storage_adjusted_eur",
-      "max": 5978.091681000479,
-      "mean": 5091.3630634409255,
-      "min": 4384.773716804609,
+      "max": 5778.554576565023,
+      "mean": 4821.919940795556,
+      "min": 4041.6326140558385,
       "runs": 20,
       "scenario": "D",
-      "std": 428.7497128977993
+      "std": 465.3584562278221
     },
     {
       "condition": "fixed",
       "kpi": "p2p_share_of_surplus_pct",
       "max": 75.8253127524248,
       "mean": 63.14613552615989,
-      "min": 46.97259125734765,
+      "min": 46.972591257347645,
       "runs": 20,
       "scenario": "D",
-      "std": 8.582702979456318
+      "std": 8.58270297945632
     },
     {
       "condition": "fixed",
       "kpi": "regulator_fee_revenue_eur",
-      "max": 209.2465779217888,
-      "mean": 185.45913888567526,
-      "min": 158.04672911823016,
+      "max": 192.6184858855008,
+      "mean": 163.00554533189444,
+      "min": 139.9359102736513,
       "runs": 20,
       "scenario": "D",
-      "std": 12.468225104655662
+      "std": 13.842506126673818
     },
     {
       "condition": "fixed",
@@ -742,12 +742,12 @@
     {
       "condition": "fixed",
       "kpi": "regulator_remaining_funds_eur",
-      "max": 169.77664168066877,
-      "mean": 137.07958855658075,
-      "min": 113.36105603521646,
+      "max": 150.00839693193274,
+      "mean": 114.62599500279994,
+      "min": 95.25023719063756,
       "runs": 20,
       "scenario": "D",
-      "std": 14.005204769449776
+      "std": 15.392337525731273
     },
     {
       "condition": "fixed",
@@ -777,7 +777,7 @@
       "min": 1872.1403705186492,
       "runs": 20,
       "scenario": "F",
-      "std": 319.8356946010264
+      "std": 319.83569460102643
     },
     {
       "condition": "fixed",
@@ -787,64 +787,64 @@
       "min": 15.846937387255307,
       "runs": 20,
       "scenario": "F",
-      "std": 1.9181044321909273
+      "std": 1.9181044321909275
     },
     {
       "condition": "fixed",
       "kpi": "grid_imports_kwh",
-      "max": 19677.845673741944,
-      "mean": 16813.62632713079,
-      "min": 14473.548787678266,
+      "max": 19219.350781204954,
+      "mean": 15965.061231536878,
+      "min": 13161.370273959817,
       "runs": 20,
       "scenario": "F",
-      "std": 1409.2889079665092
+      "std": 1599.377014288296
     },
     {
       "condition": "fixed",
       "kpi": "grid_exports_kwh",
-      "max": 1788.0376631956008,
-      "mean": 892.9475578717023,
-      "min": 413.39224482985657,
+      "max": 266.5763954500169,
+      "mean": 44.38246227779003,
+      "min": 0,
       "runs": 20,
       "scenario": "F",
-      "std": 401.3693220726661
+      "std": 79.7693947489786
     },
     {
       "condition": "fixed",
       "kpi": "household_net_cost_eur",
-      "max": 6018.9549863257225,
-      "mean": 5119.571121106446,
-      "min": 4409.241118577241,
+      "max": 5899.746314266105,
+      "mean": 4898.944196252029,
+      "min": 4020.3471777840523,
       "runs": 20,
       "scenario": "F",
-      "std": 447.41401735234115
+      "std": 498.42618585926397
     },
     {
       "condition": "fixed",
       "kpi": "community_including_regulator_net_cost_eur",
-      "max": 5875.844008570363,
-      "mean": 4990.511044666934,
-      "min": 4297.567202719884,
+      "max": 5765.805234361485,
+      "mean": 4786.8554217243955,
+      "min": 3932.4164984609442,
       "runs": 20,
       "scenario": "F",
-      "std": 434.94201769956015
+      "std": 482.26586718920714
     },
     {
       "condition": "fixed",
       "kpi": "community_cost_storage_adjusted_eur",
-      "max": 5902.047204698881,
-      "mean": 5005.226314461538,
-      "min": 4297.654916502045,
+      "max": 5792.008430490003,
+      "mean": 4801.570691518999,
+      "min": 3932.504212243105,
       "runs": 20,
       "scenario": "F",
-      "std": 442.34901017111247
+      "std": 490.8581308666552
     },
     {
       "condition": "fixed",
       "kpi": "p2p_share_of_surplus_pct",
       "max": 75.84574060212351,
       "mean": 62.67131435145851,
-      "min": 46.879755084819806,
+      "min": 46.87975508481979,
       "runs": 20,
       "scenario": "F",
       "std": 8.658816978315606
@@ -852,12 +852,12 @@
     {
       "condition": "fixed",
       "kpi": "regulator_fee_revenue_eur",
-      "max": 201.36340566278935,
-      "mean": 177.06573885002493,
-      "min": 151.3924486404323,
+      "max": 192.19350781204952,
+      "mean": 160.09443693814669,
+      "min": 134.27946669409835,
       "runs": 20,
       "scenario": "F",
-      "std": 12.649863426241591
+      "std": 15.603029544717764
     },
     {
       "condition": "fixed",
@@ -872,12 +872,12 @@
     {
       "condition": "fixed",
       "kpi": "regulator_remaining_funds_eur",
-      "max": 163.72091571461127,
-      "mean": 129.06007643951122,
-      "min": 107.11824685565887,
+      "max": 150.02012643359936,
+      "mean": 112.08877452763296,
+      "min": 87.93067932310814,
       "runs": 20,
       "scenario": "F",
-      "std": 14.280405222106067
+      "std": 17.27045259467617
     },
     {
       "condition": "fixed",
@@ -902,112 +902,112 @@
     {
       "condition": "fixed",
       "kpi": "p2p_energy_kwh",
-      "max": 2447.3687025124436,
-      "mean": 1965.527890431169,
-      "min": 1561.463872092151,
+      "max": 2179.8311348743428,
+      "mean": 1765.2138406208912,
+      "min": 1508.538077355827,
       "runs": 20,
       "scenario": "K",
-      "std": 240.97557051864592
+      "std": 198.75718215399354
     },
     {
       "condition": "fixed",
       "kpi": "p2p_share_of_pv_pct",
-      "max": 17.27987948878253,
-      "mean": 15.664507342666312,
-      "min": 13.781082742115125,
+      "max": 16.57487695678868,
+      "mean": 14.133207850413207,
+      "min": 11.104046237781041,
       "runs": 20,
       "scenario": "K",
-      "std": 0.9619525965463323
+      "std": 1.4331990030724497
     },
     {
       "condition": "fixed",
       "kpi": "grid_imports_kwh",
-      "max": 19909.539992835063,
-      "mean": 16911.226495735667,
-      "min": 14623.063495677774,
+      "max": 19483.02191914161,
+      "mean": 16186.590897315788,
+      "min": 13327.66818725757,
       "runs": 20,
       "scenario": "K",
-      "std": 1406.2166650956433
+      "std": 1614.2725966453215
     },
     {
       "condition": "fixed",
       "kpi": "grid_exports_kwh",
-      "max": 1582.4046282727948,
-      "mean": 791.3733388534288,
-      "min": 276.90256520390915,
+      "max": 351.4841887188287,
+      "mean": 66.73774043354854,
+      "min": 0,
       "runs": 20,
       "scenario": "K",
-      "std": 412.3968852715173
+      "std": 108.39533413975057
     },
     {
       "condition": "fixed",
       "kpi": "household_net_cost_eur",
-      "max": 6022.838128484473,
-      "mean": 5091.38405195397,
-      "min": 4348.2294223514045,
+      "max": 5920.396275223757,
+      "mean": 4917.172793822477,
+      "min": 4036.7393923194586,
       "runs": 20,
       "scenario": "K",
-      "std": 440.77280597220255
+      "std": 492.20543975156545
     },
     {
       "condition": "fixed",
       "kpi": "community_including_regulator_net_cost_eur",
-      "max": 5947.270913428912,
-      "mean": 5025.885548389494,
-      "min": 4291.974771006964,
+      "max": 5844.906575742482,
+      "mean": 4851.973004768723,
+      "min": 3981.0798969861157,
       "runs": 20,
       "scenario": "K",
-      "std": 436.0775292539737
+      "std": 487.53507984841616
     },
     {
       "condition": "fixed",
       "kpi": "community_cost_storage_adjusted_eur",
-      "max": 5913.949460186005,
-      "mean": 4995.902855622682,
-      "min": 4259.762608239099,
+      "max": 5811.585122499576,
+      "mean": 4821.990312001912,
+      "min": 3948.867734218251,
       "runs": 20,
       "scenario": "K",
-      "std": 437.14902965753254
+      "std": 489.3618828163956
     },
     {
       "condition": "fixed",
       "kpi": "p2p_share_of_surplus_pct",
-      "max": 83.71321178270365,
-      "mean": 69.96974633306311,
-      "min": 53.45240298249246,
+      "max": 80.87575371356921,
+      "mean": 63.44526257443551,
+      "min": 42.6980763304306,
       "runs": 20,
       "scenario": "K",
-      "std": 9.723398464650957
+      "std": 12.001102140699949
     },
     {
       "condition": "fixed",
       "kpi": "regulator_fee_revenue_eur",
-      "max": 203.3605806652852,
-      "mean": 177.02599834589097,
-      "min": 152.60318268168916,
+      "max": 194.8302191914161,
+      "mean": 162.53328637749337,
+      "min": 136.14677507110162,
       "runs": 20,
       "scenario": "K",
-      "std": 12.264225209428888
+      "std": 15.63435425277865
     },
     {
       "condition": "fixed",
       "kpi": "regulator_reward_expenditure_eur",
-      "max": 127.79336560972453,
-      "mean": 111.52749478141543,
-      "min": 92.07524975057682,
+      "max": 119.34051971014169,
+      "mean": 97.33349732373989,
+      "min": 80.06568218411806,
       "runs": 20,
       "scenario": "K",
-      "std": 8.255366844552986
+      "std": 11.223479809053257
     },
     {
       "condition": "fixed",
       "kpi": "regulator_remaining_funds_eur",
-      "max": 75.56721505556067,
-      "mean": 65.49850356447554,
-      "min": 56.25465134444041,
+      "max": 75.48969948127439,
+      "mean": 65.19978905375348,
+      "min": 55.659495333342974,
       "runs": 20,
       "scenario": "K",
-      "std": 5.448628430241128
+      "std": 5.36842103093524
     },
     {
       "condition": "fixed",
@@ -1032,132 +1032,132 @@
     {
       "condition": "fixed",
       "kpi": "p2p_energy_kwh",
-      "max": 2934.833740756291,
-      "mean": 2451.8517618314936,
-      "min": 2060.2989915470816,
+      "max": 2708.419198900441,
+      "mean": 2207.858579820724,
+      "min": 1879.6357207693536,
       "runs": 20,
       "scenario": "L",
-      "std": 250.25655916327077
+      "std": 233.46534796155197
     },
     {
       "condition": "fixed",
       "kpi": "p2p_share_of_pv_pct",
-      "max": 23.169114458532615,
-      "mean": 19.60559316318788,
-      "min": 16.45447924141172,
+      "max": 21.92369054981424,
+      "mean": 17.722922090076448,
+      "min": 13.210614415964569,
       "runs": 20,
       "scenario": "L",
-      "std": 1.5231772439448226
+      "std": 2.1041629165017133
     },
     {
       "condition": "fixed",
       "kpi": "grid_imports_kwh",
-      "max": 19741.1868195316,
-      "mean": 16743.230158005998,
-      "min": 14448.978759897744,
+      "max": 19246.513452265935,
+      "mean": 15969.095451839086,
+      "min": 13160.74612313487,
       "runs": 20,
       "scenario": "L",
-      "std": 1396.168811567366
+      "std": 1606.491678973529
     },
     {
       "condition": "fixed",
       "kpi": "grid_exports_kwh",
-      "max": 1684.8107117360564,
-      "mean": 820.4370579053339,
-      "min": 302.61401980805516,
+      "max": 169.79769117666626,
+      "mean": 23.210963195622497,
+      "min": 0,
       "runs": 20,
       "scenario": "L",
-      "std": 390.9543410690534
+      "std": 44.333059235382024
     },
     {
       "condition": "fixed",
       "kpi": "household_net_cost_eur",
-      "max": 5967.362054608566,
-      "mean": 5039.989518554942,
-      "min": 4335.636857788657,
+      "max": 5849.50880345818,
+      "mean": 4855.067478240946,
+      "min": 3994.559106332664,
       "runs": 20,
       "scenario": "L",
-      "std": 436.5962710122581
+      "std": 488.11001662561824
     },
     {
       "condition": "fixed",
       "kpi": "community_including_regulator_net_cost_eur",
-      "max": 5891.488148651277,
-      "mean": 4973.742823927479,
-      "min": 4277.908684354675,
+      "max": 5773.95403567978,
+      "mean": 4789.335977759989,
+      "min": 3938.0359754698607,
       "runs": 20,
       "scenario": "L",
-      "std": 431.79400774058126
+      "std": 483.3927916022828
     },
     {
       "condition": "fixed",
       "kpi": "community_cost_storage_adjusted_eur",
-      "max": 5916.415985959864,
-      "mean": 4988.295604240023,
-      "min": 4274.6888675808195,
+      "max": 5794.22681271277,
+      "mean": 4798.679219804533,
+      "min": 3915.3722480621204,
       "runs": 20,
       "scenario": "L",
-      "std": 439.9557754245049
+      "std": 494.5654395228017
     },
     {
       "condition": "fixed",
       "kpi": "p2p_share_of_surplus_pct",
-      "max": 76.06152303673673,
-      "mean": 64.21932703632292,
-      "min": 47.36000818365515,
+      "max": 73.23605038223295,
+      "mean": 58.22862728039931,
+      "min": 38.02337331202688,
       "runs": 20,
       "scenario": "L",
-      "std": 8.599901845789814
+      "std": 10.370156713691392
     },
     {
       "condition": "fixed",
       "kpi": "regulator_fee_revenue_eur",
-      "max": 202.5565177300163,
-      "mean": 175.63667215911332,
-      "min": 150.7467505532728,
+      "max": 192.46513452265935,
+      "mean": 159.9230641503471,
+      "min": 133.30543814311537,
       "runs": 20,
       "scenario": "L",
-      "std": 12.332979078856727
+      "std": 15.8292867951938
     },
     {
       "condition": "fixed",
       "kpi": "regulator_reward_expenditure_eur",
-      "max": 126.6826117727277,
-      "mean": 109.38997753165008,
-      "min": 91.39746839177982,
+      "max": 116.9103667442591,
+      "mean": 94.19156366938931,
+      "min": 76.7823072803119,
       "runs": 20,
       "scenario": "L",
-      "std": 7.916342482596515
+      "std": 11.34887649319255
     },
     {
       "condition": "fixed",
       "kpi": "regulator_remaining_funds_eur",
-      "max": 75.87390595728864,
-      "mean": 66.24669462746323,
-      "min": 57.72817343398197,
+      "max": 75.55476777840026,
+      "mean": 65.73150048095779,
+      "min": 56.523130862803455,
       "runs": 20,
       "scenario": "L",
-      "std": 5.386013636127372
+      "std": 5.299142035108883
     },
     {
       "condition": "fixed",
       "kpi": "battery_final_stored_kwh",
-      "max": 357.2976027152823,
-      "mean": 277.3376129384424,
-      "min": 179.7381981966031,
+      "max": 425.5218505534739,
+      "mean": 295.6166945805453,
+      "min": 188.15850651638382,
       "runs": 20,
       "scenario": "L",
-      "std": 48.79845480957736
+      "std": 58.9524650506738
     },
     {
       "condition": "fixed",
       "kpi": "battery_loss_kwh",
-      "max": 78.59294124763782,
-      "mean": 52.44772709098351,
-      "min": 34.4909915021586,
+      "max": 83.32661652893793,
+      "mean": 57.260033991682086,
+      "min": 35.98748331170071,
       "runs": 20,
       "scenario": "L",
-      "std": 13.491526397987034
+      "std": 14.748649503025716
     },
     {
       "condition": "demand_response",
@@ -1167,7 +1167,7 @@
       "min": 189.0274232855352,
       "runs": 20,
       "scenario": "A",
-      "std": 207.09446169490738
+      "std": 207.0944616949074
     },
     {
       "condition": "demand_response",
@@ -1182,57 +1182,57 @@
     {
       "condition": "demand_response",
       "kpi": "grid_imports_kwh",
-      "max": 21229.19797689694,
-      "mean": 17884.279646629522,
-      "min": 15131.912670746222,
+      "max": 19483.02191914161,
+      "mean": 16150.549740080622,
+      "min": 13191.486320227392,
       "runs": 20,
       "scenario": "A",
-      "std": 1523.1567675371875
+      "std": 1643.5646400385106
     },
     {
       "condition": "demand_response",
       "kpi": "grid_exports_kwh",
-      "max": 2616.371539381613,
-      "mean": 1764.4264897472851,
-      "min": 1055.2748370357178,
+      "max": 187.8169734507829,
+      "mean": 30.696583198384065,
+      "min": 0,
       "runs": 20,
       "scenario": "A",
-      "std": 468.1874073797508
+      "std": 55.89978677572781
     },
     {
       "condition": "demand_response",
       "kpi": "household_net_cost_eur",
-      "max": 6263.988829603762,
-      "mean": 5259.41830460402,
-      "min": 4473.238555426748,
+      "max": 5844.906575742482,
+      "mean": 4843.323127032283,
+      "min": 3948.3962488988727,
       "runs": 20,
       "scenario": "A",
-      "std": 462.73164266421804
+      "std": 494.6569697868395
     },
     {
       "condition": "demand_response",
       "kpi": "community_including_regulator_net_cost_eur",
-      "max": 6263.988829603762,
-      "mean": 5259.41830460402,
-      "min": 4473.238555426748,
+      "max": 5844.906575742482,
+      "mean": 4843.323127032283,
+      "min": 3948.3962488988727,
       "runs": 20,
       "scenario": "A",
-      "std": 462.73164266421804
+      "std": 494.6569697868395
     },
     {
       "condition": "demand_response",
       "kpi": "community_cost_storage_adjusted_eur",
-      "max": 6230.667376360855,
-      "mean": 5229.435611837208,
-      "min": 4439.120713023161,
+      "max": 5811.585122499576,
+      "mean": 4813.340434265472,
+      "min": 3916.184086131008,
       "runs": 20,
       "scenario": "A",
-      "std": 463.8168981845628
+      "std": 496.605018602004
     },
     {
       "condition": "demand_response",
       "kpi": "p2p_share_of_surplus_pct",
-      "max": 30.29351623925841,
+      "max": 30.293516239258405,
       "mean": 16.887092468326458,
       "min": 9.954748202317843,
       "runs": 20,
@@ -1292,79 +1292,79 @@
     {
       "condition": "demand_response",
       "kpi": "p2p_energy_kwh",
-      "max": 2266.699996149859,
+      "max": 2266.6999961498595,
       "mean": 1696.6095788216085,
       "min": 1225.0157665313097,
       "runs": 20,
       "scenario": "B",
-      "std": 295.30947640773405
+      "std": 295.3094764077341
     },
     {
       "condition": "demand_response",
       "kpi": "p2p_share_of_pv_pct",
-      "max": 15.936826423946185,
+      "max": 15.936826423946187,
       "mean": 13.476387367001074,
       "min": 11.165925134057728,
       "runs": 20,
       "scenario": "B",
-      "std": 1.5284901594448255
+      "std": 1.5284901594448257
     },
     {
       "condition": "demand_response",
       "kpi": "grid_imports_kwh",
-      "max": 19947.783913560223,
-      "mean": 16959.490693851258,
-      "min": 14590.661562011439,
+      "max": 19483.02191914161,
+      "mean": 16150.549740080622,
+      "min": 13191.486320227392,
       "runs": 20,
       "scenario": "B",
-      "std": 1457.6428169038495
+      "std": 1643.5646400385106
     },
     {
       "condition": "demand_response",
       "kpi": "grid_exports_kwh",
-      "max": 1650.743107508885,
-      "mean": 839.6375369690209,
-      "min": 362.7889396495182,
+      "max": 187.8169734507829,
+      "mean": 30.69658319838406,
+      "min": 0,
       "runs": 20,
       "scenario": "B",
-      "std": 387.2740781075681
+      "std": 55.89978677572781
     },
     {
       "condition": "demand_response",
       "kpi": "household_net_cost_eur",
-      "max": 6119.15849237513,
-      "mean": 5181.5280466690065,
-      "min": 4437.396228469733,
+      "max": 5998.32037382629,
+      "mean": 4971.203398688642,
+      "min": 4047.41815825125,
       "runs": 20,
       "scenario": "B",
-      "std": 462.49299527111543
+      "std": 512.4761067127178
     },
     {
       "condition": "demand_response",
       "kpi": "community_including_regulator_net_cost_eur",
-      "max": 5956.44945440295,
-      "mean": 5037.468955937236,
-      "min": 4308.376006023626,
+      "max": 5844.906575742482,
+      "mean": 4843.323127032283,
+      "min": 3948.3962488988727,
       "runs": 20,
       "scenario": "B",
-      "std": 448.39365611277793
+      "std": 494.6569697868392
     },
     {
       "condition": "demand_response",
       "kpi": "community_cost_storage_adjusted_eur",
-      "max": 5923.128001160044,
-      "mean": 5007.4862631704245,
-      "min": 4276.163843255761,
+      "max": 5811.585122499576,
+      "mean": 4813.340434265472,
+      "min": 3916.184086131008,
       "runs": 20,
       "scenario": "B",
-      "std": 449.5171421577012
+      "std": 496.6050186020037
     },
     {
       "condition": "demand_response",
       "kpi": "p2p_share_of_surplus_pct",
       "max": 78.16259168725985,
       "mean": 65.2705965068757,
-      "min": 47.92683979915369,
+      "min": 47.9268397991537,
       "runs": 20,
       "scenario": "B",
       "std": 9.148479765909391
@@ -1372,12 +1372,12 @@
     {
       "condition": "demand_response",
       "kpi": "regulator_fee_revenue_eur",
-      "max": 204.12545907978838,
-      "mean": 177.9912823082028,
-      "min": 151.5499788322863,
+      "max": 194.8302191914161,
+      "mean": 161.81246323279007,
+      "min": 133.42313773049807,
       "runs": 20,
       "scenario": "B",
-      "std": 13.260794795253034
+      "std": 16.180043954885186
     },
     {
       "condition": "demand_response",
@@ -1392,12 +1392,12 @@
     {
       "condition": "demand_response",
       "kpi": "regulator_remaining_funds_eur",
-      "max": 177.54001632603573,
-      "mean": 144.05909073177062,
-      "min": 120.22121597443325,
+      "max": 164.8396762659434,
+      "mean": 127.8802716563579,
+      "min": 99.02190935237728,
       "runs": 20,
       "scenario": "B",
-      "std": 15.308214637768605
+      "std": 18.6342539093068
     },
     {
       "condition": "demand_response",
@@ -1427,7 +1427,7 @@
       "min": 1795.6822058398745,
       "runs": 20,
       "scenario": "D",
-      "std": 321.0508970463104
+      "std": 321.05089704631035
     },
     {
       "condition": "demand_response",
@@ -1442,52 +1442,52 @@
     {
       "condition": "demand_response",
       "kpi": "grid_imports_kwh",
-      "max": 20031.68255804577,
-      "mean": 17117.338542881695,
-      "min": 14709.435742916832,
+      "max": 19261.848588550078,
+      "mean": 16041.435113583293,
+      "min": 13405.114135459446,
       "runs": 20,
       "scenario": "D",
-      "std": 1399.3801019009609
+      "std": 1571.585572403967
     },
     {
       "condition": "demand_response",
       "kpi": "grid_exports_kwh",
-      "max": 2200.3116405630713,
-      "mean": 1195.930782810458,
-      "min": 579.2728013691653,
+      "max": 576.7813833227085,
+      "mean": 120.02735351205557,
+      "min": 0,
       "runs": 20,
       "scenario": "D",
-      "std": 499.04653112481486
+      "std": 168.6495972109395
     },
     {
       "condition": "demand_response",
       "kpi": "household_net_cost_eur",
-      "max": 6114.526931997459,
-      "mean": 5200.360629060031,
-      "min": 4473.792278781601,
+      "max": 5914.370099928579,
+      "mean": 4920.625737442447,
+      "min": 4082.276931178077,
       "runs": 20,
       "scenario": "D",
-      "std": 445.82761773032655
+      "std": 492.91045614064586
     },
     {
       "condition": "demand_response",
       "kpi": "community_including_regulator_net_cost_eur",
-      "max": 5963.314729243989,
-      "mean": 5063.44571589588,
-      "min": 4359.668900761988,
+      "max": 5778.554576565024,
+      "mean": 4805.228892864264,
+      "min": 3986.9273576384708,
       "runs": 20,
       "scenario": "D",
-      "std": 433.84872625728394
+      "std": 477.7424167224013
     },
     {
       "condition": "demand_response",
       "kpi": "community_cost_storage_adjusted_eur",
-      "max": 5963.314729243989,
-      "mean": 5063.44571589588,
-      "min": 4359.668900761988,
+      "max": 5778.554576565024,
+      "mean": 4805.228892864264,
+      "min": 3986.9273576384708,
       "runs": 20,
       "scenario": "D",
-      "std": 433.84872625728394
+      "std": 477.7424167224013
     },
     {
       "condition": "demand_response",
@@ -1497,23 +1497,23 @@
       "min": 47.6590630143773,
       "runs": 20,
       "scenario": "D",
-      "std": 8.763191153462369
+      "std": 8.76319115346237
     },
     {
       "condition": "demand_response",
       "kpi": "regulator_fee_revenue_eur",
-      "max": 208.01516527541463,
-      "mean": 183.13269325692153,
-      "min": 155.9546611146785,
+      "max": 192.6184858855008,
+      "mean": 161.61462467095348,
+      "min": 138.58942888140322,
       "runs": 20,
       "scenario": "D",
-      "std": 12.615530937489517
+      "std": 14.742929779236137
     },
     {
       "condition": "demand_response",
       "kpi": "regulator_reward_expenditure_eur",
       "max": 56.827916639689064,
-      "mean": 46.21778009277101,
+      "mean": 46.217780092771015,
       "min": 35.91364411679749,
       "runs": 20,
       "scenario": "D",
@@ -1522,12 +1522,12 @@
     {
       "condition": "demand_response",
       "kpi": "regulator_remaining_funds_eur",
-      "max": 169.65094496846044,
-      "mean": 136.9149131641505,
-      "min": 114.12337801961328,
+      "max": 151.93784467976178,
+      "mean": 115.39684457818245,
+      "min": 95.3495735396063,
       "runs": 20,
       "scenario": "D",
-      "std": 14.148734114979185
+      "std": 16.298549788398255
     },
     {
       "condition": "demand_response",
@@ -1567,57 +1567,57 @@
       "min": 15.062469866360916,
       "runs": 20,
       "scenario": "F",
-      "std": 1.9263580857977973
+      "std": 1.9263580857977975
     },
     {
       "condition": "demand_response",
       "kpi": "grid_imports_kwh",
-      "max": 19620.249034815148,
-      "mean": 16704.12772133013,
-      "min": 14386.082021015698,
+      "max": 19219.072556644278,
+      "mean": 15934.460715355764,
+      "min": 13029.1787609142,
       "runs": 20,
       "scenario": "F",
-      "std": 1427.102573217766
+      "std": 1622.961189809135
     },
     {
       "condition": "demand_response",
       "kpi": "grid_exports_kwh",
-      "max": 1620.962122342509,
-      "mean": 785.4599956943863,
-      "min": 359.7987383833293,
+      "max": 135.38546724256238,
+      "mean": 15.792989720019708,
+      "min": 0,
       "runs": 20,
       "scenario": "F",
-      "std": 368.04757048182023
+      "std": 34.60327694615657
     },
     {
       "condition": "demand_response",
       "kpi": "household_net_cost_eur",
-      "max": 6005.806484126844,
-      "mean": 5093.13676515563,
-      "min": 4374.268720148471,
+      "max": 5901.500599802418,
+      "mean": 4893.023343602295,
+      "min": 3988.0187898224854,
       "runs": 20,
       "scenario": "F",
-      "std": 452.246270528022
+      "std": 504.5740662083756
     },
     {
       "condition": "demand_response",
       "kpi": "community_including_regulator_net_cost_eur",
-      "max": 5862.004121754291,
-      "mean": 4964.110716657376,
-      "min": 4257.168897463693,
+      "max": 5765.7217669932825,
+      "mean": 4779.390635223528,
+      "min": 3900.6305002397057,
       "runs": 20,
       "scenario": "F",
-      "std": 439.52821732939475
+      "std": 487.98552503223755
     },
     {
       "condition": "demand_response",
       "kpi": "community_cost_storage_adjusted_eur",
-      "max": 5888.207317882809,
-      "mean": 4979.232336741797,
-      "min": 4257.2566112458535,
+      "max": 5791.9249631218,
+      "mean": 4794.512255307948,
+      "min": 3900.7182140218665,
       "runs": 20,
       "scenario": "F",
-      "std": 447.0560810019324
+      "std": 496.71637800048734
     },
     {
       "condition": "demand_response",
@@ -1632,12 +1632,12 @@
     {
       "condition": "demand_response",
       "kpi": "regulator_fee_revenue_eur",
-      "max": 200.2142551298602,
-      "mean": 174.89587717024517,
-      "min": 149.68211736018014,
+      "max": 192.19072556644278,
+      "mean": 159.50253705075784,
+      "min": 131.6456422815676,
       "runs": 20,
       "scenario": "F",
-      "std": 12.844369791419382
+      "std": 16.049977062123112
     },
     {
       "condition": "demand_response",
@@ -1652,12 +1652,12 @@
     {
       "condition": "demand_response",
       "kpi": "regulator_remaining_funds_eur",
-      "max": 163.77633446412742,
-      "mean": 129.02604849825474,
-      "min": 108.27391149892199,
+      "max": 151.8835362898709,
+      "mean": 113.63270837876742,
+      "min": 87.38828958277962,
       "runs": 20,
       "scenario": "F",
-      "std": 14.42047984578054
+      "std": 17.718811842445227
     },
     {
       "condition": "demand_response",
@@ -1673,7 +1673,7 @@
       "condition": "demand_response",
       "kpi": "battery_loss_kwh",
       "max": 77.19210235361602,
-      "mean": 50.31828165019455,
+      "mean": 50.31828165019456,
       "min": 32.14321732699795,
       "runs": 20,
       "scenario": "F",
@@ -1682,112 +1682,112 @@
     {
       "condition": "demand_response",
       "kpi": "p2p_energy_kwh",
-      "max": 2347.493469577567,
-      "mean": 1868.2396628698034,
-      "min": 1495.7062210794213,
+      "max": 2120.114014379929,
+      "mean": 1695.705035791164,
+      "min": 1452.8733428245987,
       "runs": 20,
       "scenario": "K",
-      "std": 242.0887602177297
+      "std": 189.36367897574019
     },
     {
       "condition": "demand_response",
       "kpi": "p2p_share_of_pv_pct",
-      "max": 16.504873172255245,
-      "mean": 14.875296000711446,
-      "min": 13.764835061213661,
+      "max": 15.972582335624022,
+      "mean": 13.569317479277634,
+      "min": 11.260972478291803,
       "runs": 20,
       "scenario": "K",
-      "std": 0.9114950240908246
+      "std": 1.2949091266316595
     },
     {
       "condition": "demand_response",
       "kpi": "grid_imports_kwh",
-      "max": 19860.39331939004,
-      "mean": 16789.567540326472,
-      "min": 14424.098392512089,
+      "max": 19483.02191914161,
+      "mean": 16150.549740080622,
+      "min": 13191.486320227392,
       "runs": 20,
       "scenario": "K",
-      "std": 1433.2661173278511
+      "std": 1643.5646400385106
     },
     {
       "condition": "demand_response",
       "kpi": "grid_exports_kwh",
-      "max": 1383.4395251071098,
-      "mean": 669.7143834442327,
-      "min": 182.66939430779473,
+      "max": 187.8169734507829,
+      "mean": 30.69658319838406,
+      "min": 0,
       "runs": 20,
       "scenario": "K",
-      "std": 371.38535980166614
+      "std": 55.89978677572781
     },
     {
       "condition": "demand_response",
       "kpi": "household_net_cost_eur",
-      "max": 6010.091557913435,
-      "mean": 5060.808771780389,
-      "min": 4299.656811592823,
+      "max": 5919.432376094711,
+      "mean": 4907.167890355211,
+      "min": 4002.5583149252925,
       "runs": 20,
       "scenario": "K",
-      "std": 447.6268595441629
+      "std": 499.5057845720927
     },
     {
       "condition": "demand_response",
       "kpi": "community_including_regulator_net_cost_eur",
-      "max": 5935.475711802106,
-      "mean": 4996.687399091287,
-      "min": 4244.2231462472,
+      "max": 5844.906575742482,
+      "mean": 4843.323127032283,
+      "min": 3948.3962488988727,
       "runs": 20,
       "scenario": "K",
-      "std": 442.89564382530835
+      "std": 494.6569697868395
     },
     {
       "condition": "demand_response",
       "kpi": "community_cost_storage_adjusted_eur",
-      "max": 5902.1542585592,
-      "mean": 4966.704706324475,
-      "min": 4212.010983479335,
+      "max": 5811.585122499576,
+      "mean": 4813.340434265472,
+      "min": 3916.184086131008,
       "runs": 20,
       "scenario": "K",
-      "std": 444.01519782939096
+      "std": 496.605018602004
     },
     {
       "condition": "demand_response",
       "kpi": "p2p_share_of_surplus_pct",
-      "max": 88.29496208175394,
-      "mean": 72.33495399552014,
-      "min": 55.40408538848439,
+      "max": 86.1960339049498,
+      "mean": 66.36807249482717,
+      "min": 44.643826203248466,
       "runs": 20,
       "scenario": "K",
-      "std": 9.964425455917038
+      "std": 12.514071406692743
     },
     {
       "condition": "demand_response",
       "kpi": "regulator_fee_revenue_eur",
-      "max": 202.37764719638471,
-      "mean": 174.59281923770703,
-      "min": 150.46546226407207,
+      "max": 194.8302191914161,
+      "mean": 161.81246323279007,
+      "min": 133.42313773049807,
       "runs": 20,
       "scenario": "K",
-      "std": 12.623141037940272
+      "std": 16.180043954885186
     },
     {
       "condition": "demand_response",
       "kpi": "regulator_reward_expenditure_eur",
-      "max": 127.76180108505517,
-      "mean": 110.47144654860485,
-      "min": 91.74008813736916,
+      "max": 120.30441883918736,
+      "mean": 97.96769990986218,
+      "min": 79.26107170407845,
       "runs": 20,
       "scenario": "K",
-      "std": 8.452428466892314
+      "std": 11.606111543033174
     },
     {
       "condition": "demand_response",
       "kpi": "regulator_remaining_funds_eur",
-      "max": 74.6158461113295,
-      "mean": 64.1213726891022,
-      "min": 55.433665345623034,
+      "max": 74.5258003522287,
+      "mean": 63.844763322927896,
+      "min": 54.16206602641963,
       "runs": 20,
       "scenario": "K",
-      "std": 5.445964579441982
+      "std": 5.524003347674709
     },
     {
       "condition": "demand_response",
@@ -1812,132 +1812,132 @@
     {
       "condition": "demand_response",
       "kpi": "p2p_energy_kwh",
-      "max": 2837.4245041313106,
-      "mean": 2358.738591797366,
-      "min": 1977.230523475073,
+      "max": 2659.4380249647706,
+      "mean": 2154.679311659313,
+      "min": 1792.0949625215583,
       "runs": 20,
       "scenario": "L",
-      "std": 254.09266645497053
+      "std": 244.09565661404608
     },
     {
       "condition": "demand_response",
       "kpi": "p2p_share_of_pv_pct",
-      "max": 22.402390759669913,
-      "mean": 18.853955272641947,
-      "min": 15.745959997666008,
+      "max": 21.397431445313956,
+      "mean": 17.281947850592804,
+      "min": 12.595353070314339,
       "runs": 20,
       "scenario": "L",
-      "std": 1.5127486618963204
+      "std": 2.0353557359242664
     },
     {
       "condition": "demand_response",
       "kpi": "grid_imports_kwh",
-      "max": 19670.37301443608,
-      "mean": 16623.005626227634,
-      "min": 14349.405206566022,
+      "max": 19233.773346091944,
+      "mean": 15944.506336471652,
+      "min": 13035.892391058424,
       "runs": 20,
       "scenario": "L",
-      "std": 1417.865463573218
+      "std": 1623.9408167456722
     },
     {
       "condition": "demand_response",
       "kpi": "grid_exports_kwh",
-      "max": 1510.1918819059988,
-      "mean": 704.0345470923901,
-      "min": 241.74222820624445,
+      "max": 47.42559836014127,
+      "mean": 4.455994714502523,
+      "min": 0,
       "runs": 20,
       "scenario": "L",
-      "std": 354.85547438940046
+      "std": 11.390119044464496
     },
     {
       "condition": "demand_response",
       "kpi": "household_net_cost_eur",
-      "max": 5949.399915481156,
-      "mean": 5009.6648141685255,
-      "min": 4291.921085684522,
+      "max": 5844.821118314281,
+      "mean": 4847.601177784238,
+      "min": 3962.963742904842,
       "runs": 20,
       "scenario": "L",
-      "std": 442.1021825537489
+      "std": 492.40912485985257
     },
     {
       "condition": "demand_response",
       "kpi": "community_including_regulator_net_cost_eur",
-      "max": 5874.439180399593,
-      "mean": 4944.659615042747,
-      "min": 4235.481092488667,
+      "max": 5770.1320038275835,
+      "mean": 4783.084541258625,
+      "min": 3907.922181415918,
       "runs": 20,
       "scenario": "L",
-      "std": 437.226284406107
+      "std": 487.53988792857234
     },
     {
       "condition": "demand_response",
       "kpi": "community_cost_storage_adjusted_eur",
-      "max": 5899.36701770818,
-      "mean": 4960.004759912717,
-      "min": 4232.599335363066,
+      "max": 5793.478671513601,
+      "mean": 4793.716303619814,
+      "min": 3885.9303578378017,
       "runs": 20,
       "scenario": "L",
-      "std": 445.7518499207044
+      "std": 499.0516958198114
     },
     {
       "condition": "demand_response",
       "kpi": "p2p_share_of_surplus_pct",
-      "max": 77.92160175716262,
-      "mean": 65.67849287976397,
-      "min": 48.02133415159481,
+      "max": 74.80638422189291,
+      "mean": 60.36692766243009,
+      "min": 38.41275213683608,
       "runs": 20,
       "scenario": "L",
-      "std": 8.839223316144428
+      "std": 10.53398524392615
     },
     {
       "condition": "demand_response",
       "kpi": "regulator_fee_revenue_eur",
-      "max": 201.14918413289934,
-      "mean": 173.27040173320026,
-      "min": 148.82690935229286,
+      "max": 192.33773346091945,
+      "mean": 159.48962331186155,
+      "min": 130.83317989418566,
       "runs": 20,
       "scenario": "L",
-      "std": 12.620549224833079
+      "std": 16.18015035470107
     },
     {
       "condition": "demand_response",
       "kpi": "regulator_reward_expenditure_eur",
-      "max": 126.18844905133632,
-      "mean": 108.2652026074217,
-      "min": 91.15153151757073,
+      "max": 117.64861897422152,
+      "mean": 94.97298678624905,
+      "min": 75.79161840526176,
       "runs": 20,
       "scenario": "L",
-      "std": 8.086214121473978
+      "std": 11.552080330463086
     },
     {
       "condition": "demand_response",
       "kpi": "regulator_remaining_funds_eur",
-      "max": 74.96073508156304,
-      "mean": 65.00519912577855,
-      "min": 56.439993195855315,
+      "max": 74.68911448669792,
+      "mean": 64.5166365256125,
+      "min": 55.041561488923904,
       "runs": 20,
       "scenario": "L",
-      "std": 5.4364332348177165
+      "std": 5.400493002938913
     },
     {
       "condition": "demand_response",
       "kpi": "battery_final_stored_kwh",
-      "max": 356.11142851088107,
-      "mean": 274.55738642115466,
-      "min": 178.21397932805615,
+      "max": 423.16429325654906,
+      "mean": 291.0955706624958,
+      "min": 185.49366921692675,
       "runs": 20,
       "scenario": "L",
-      "std": 49.99011520656295
+      "std": 58.64878211653496
     },
     {
       "condition": "demand_response",
       "kpi": "battery_loss_kwh",
-      "max": 77.50024849972552,
-      "mean": 51.40593264285289,
-      "min": 33.380877018885606,
+      "max": 83.14009887789274,
+      "mean": 55.94701102341708,
+      "min": 35.122806761944986,
       "runs": 20,
       "scenario": "L",
-      "std": 13.75574530048703
+      "std": 14.96641313185027
     }
   ]
 }

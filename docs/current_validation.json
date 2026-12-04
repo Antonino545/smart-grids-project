@@ -1,157 +1,157 @@
 {
  "automated_tests": {
-  "passed": 111,
-  "duration_seconds": 39.31
+  "passed": 115,
+  "duration_seconds": 57.64
  },
- "input_sha256": "0b12fcba9568c0b3b5c4aa1c400101f366c37cfd48fe4f6bac7d4e6627c680fc",
+ "input_sha256": "c3078b7e72412154377c8b7df238038328b233b9c9b9151f65a059a73ec4e40d",
  "model": "100 prosumer + 50 consumer aggregate building meters in Turin; scenarios A-F, regulator policy variants G-K and combined scenario L",
- "recorded_on": "25 November 2026",
+ "recorded_on": "4 December 2026",
  "scenarios": {
   "A": {
    "hours": 24,
-   "internal_trades": 436,
+   "internal_trades": 1021,
    "blockchain_valid": true,
    "cash_and_energy_valid": true
   },
   "B": {
    "hours": 24,
-   "internal_trades": 809,
+   "internal_trades": 1082,
    "blockchain_valid": true,
    "cash_and_energy_valid": true
   },
   "C": {
    "hours": 24,
-   "internal_trades": 549,
+   "internal_trades": 1266,
    "blockchain_valid": true,
    "cash_and_energy_valid": true
   },
   "D": {
    "hours": 24,
-   "internal_trades": 1040,
+   "internal_trades": 1348,
    "blockchain_valid": true,
    "cash_and_energy_valid": true
   },
   "E": {
    "hours": 24,
-   "internal_trades": 501,
+   "internal_trades": 1087,
    "blockchain_valid": true,
    "cash_and_energy_valid": true
   },
   "F": {
    "hours": 24,
-   "internal_trades": 1013,
+   "internal_trades": 1293,
    "blockchain_valid": true,
    "cash_and_energy_valid": true
   },
   "G": {
    "hours": 24,
-   "internal_trades": 770,
+   "internal_trades": 1066,
    "blockchain_valid": true,
    "cash_and_energy_valid": true
   },
   "H": {
    "hours": 24,
-   "internal_trades": 815,
+   "internal_trades": 1063,
    "blockchain_valid": true,
    "cash_and_energy_valid": true
   },
   "I": {
    "hours": 24,
-   "internal_trades": 692,
+   "internal_trades": 1041,
    "blockchain_valid": true,
    "cash_and_energy_valid": true
   },
   "J": {
    "hours": 24,
-   "internal_trades": 809,
+   "internal_trades": 1082,
    "blockchain_valid": true,
    "cash_and_energy_valid": true
   },
   "K": {
    "hours": 24,
-   "internal_trades": 841,
+   "internal_trades": 1062,
    "blockchain_valid": true,
    "cash_and_energy_valid": true
   },
   "L": {
    "hours": 24,
-   "internal_trades": 1027,
+   "internal_trades": 1264,
    "blockchain_valid": true,
    "cash_and_energy_valid": true
   }
  },
  "demand_response": {
-  "input_sha256": "c50662c6f421aaeb5cd1146c3e37f20e157add51cc0cc2cfd45d46fbb29738c6",
+  "input_sha256": "6e0b87864adc0bb228f2c61f5af30d8d59878f04ad27ccc73e98e0c9eb4aa65d",
   "scenarios": {
    "A": {
     "hours": 24,
-    "internal_trades": 441,
+    "internal_trades": 1021,
     "blockchain_valid": true,
     "cash_and_energy_valid": true
    },
    "B": {
     "hours": 24,
-    "internal_trades": 799,
+    "internal_trades": 1072,
     "blockchain_valid": true,
     "cash_and_energy_valid": true
    },
    "C": {
     "hours": 24,
-    "internal_trades": 549,
+    "internal_trades": 1266,
     "blockchain_valid": true,
     "cash_and_energy_valid": true
    },
    "D": {
     "hours": 24,
-    "internal_trades": 1037,
+    "internal_trades": 1349,
     "blockchain_valid": true,
     "cash_and_energy_valid": true
    },
    "E": {
     "hours": 24,
-    "internal_trades": 502,
+    "internal_trades": 1080,
     "blockchain_valid": true,
     "cash_and_energy_valid": true
    },
    "F": {
     "hours": 24,
-    "internal_trades": 1010,
+    "internal_trades": 1285,
     "blockchain_valid": true,
     "cash_and_energy_valid": true
    },
    "G": {
     "hours": 24,
-    "internal_trades": 762,
+    "internal_trades": 1061,
     "blockchain_valid": true,
     "cash_and_energy_valid": true
    },
    "H": {
     "hours": 24,
-    "internal_trades": 822,
+    "internal_trades": 1065,
     "blockchain_valid": true,
     "cash_and_energy_valid": true
    },
    "I": {
     "hours": 24,
-    "internal_trades": 681,
+    "internal_trades": 1036,
     "blockchain_valid": true,
     "cash_and_energy_valid": true
    },
    "J": {
     "hours": 24,
-    "internal_trades": 799,
+    "internal_trades": 1072,
     "blockchain_valid": true,
     "cash_and_energy_valid": true
    },
    "K": {
     "hours": 24,
-    "internal_trades": 841,
+    "internal_trades": 1065,
     "blockchain_valid": true,
     "cash_and_energy_valid": true
    },
    "L": {
     "hours": 24,
-    "internal_trades": 1047,
+    "internal_trades": 1258,
     "blockchain_valid": true,
     "cash_and_energy_valid": true
    }
@@ -160,5 +160,6 @@
   "enabled": true,
   "shifted_energy_kwh": 270.19514371645545,
   "shifted_meter_count": 42
- }
+ },
+ "python_version": "3.13.14"
 }

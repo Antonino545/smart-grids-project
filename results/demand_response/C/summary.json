@@ -2,9 +2,10 @@
   "battery_strategy": "self_consumption_first",
   "configuration": {
     "blockchain": {
-      "hash_prefix": "000",
-      "max_nonce_attempts": 5000000,
-      "miner_count": 10
+      "slash_fraction": 0.5,
+      "stake_max_eur": 100.0,
+      "stake_min_eur": 10.0,
+      "validator_count": 10
     },
     "buildings": {
       "consumer_count": 50,
@@ -233,7 +234,7 @@
       "timestep_hours": 1.0
     }
   },
-  "input_sha256": "c50662c6f421aaeb5cd1146c3e37f20e157add51cc0cc2cfd45d46fbb29738c6",
+  "input_sha256": "6e0b87864adc0bb228f2c61f5af30d8d59878f04ad27ccc73e98e0c9eb4aa65d",
   "input_sources": {
     "demand_source": [
       "synthetic_building_profile",
@@ -248,7 +249,7 @@
   },
   "metrics": {
     "active_battery_count": 0,
-    "aggregator_energy_kwh": 987.9351224949314,
+    "aggregator_energy_kwh": 3591.789721869859,
     "battery_charge_kwh": 0.0,
     "battery_discharge_kwh": 0.0,
     "battery_final_stored_kwh": 0.0,
@@ -256,17 +257,17 @@
     "battery_loss_kwh": 0.0,
     "block_count": 24,
     "blockchain_valid": true,
-    "community_including_regulator_net_cost_eur": 5088.396483150868,
+    "community_including_regulator_net_cost_eur": 4463.471379300886,
     "demand_kwh": 28885.450765056947,
-    "energy_reconciliation_error_kwh": 2.2737367544323206e-12,
-    "external_grid_net_cost_eur": 5088.396483150868,
+    "energy_reconciliation_error_kwh": 1.0800249583553523e-12,
+    "external_grid_net_cost_eur": 4463.471379300886,
     "financial_reconciliation_error_eur": 0.0,
-    "grid_exports_kwh": 2851.297159879408,
-    "grid_imports_kwh": 17531.581042478778,
-    "household_net_cost_eur": 5088.396483150868,
+    "grid_exports_kwh": 247.44256050448058,
+    "grid_imports_kwh": 14927.72644310385,
+    "household_net_cost_eur": 4463.471379300886,
     "p2p_energy_kwh": 910.2171066469156,
     "p2p_share_pct": 19.164686937204927,
-    "p2p_to_grid_exports_ratio": 0.31922912822085936,
+    "p2p_to_grid_exports_ratio": 3.6784985767653895,
     "p2p_transaction_count": 317,
     "pv_direct_self_consumption_kwh": 9455.717493436323,
     "pv_generation_kwh": 14205.166882457579,
