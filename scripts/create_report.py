@@ -11,10 +11,12 @@ from zoneinfo import ZoneInfo
 try:
     from scripts.report_parameters import append_parameter_guide
     from scripts.report_scenario_l import append_scenario_l
+    from scripts.report_compliance import append_compliance
     from scripts.latex_report import LatexReport
 except ModuleNotFoundError:
     from report_parameters import append_parameter_guide
     from report_scenario_l import append_scenario_l
+    from report_compliance import append_compliance
     from latex_report import LatexReport
 
 from pypdf import PdfReader
@@ -96,9 +98,9 @@ def create_report(results: Path, output: Path, validation_path: Path, output_for
     p("Prosumer community simulator<br/>with heterogeneous buildings","Title")
     p(datetime.now(ZoneInfo("Europe/Rome")).strftime("%d %B %Y"),"Caption")
     p(f'The design contains <b>{community["participant_count"]} aggregate building meters: {community["prosumer_count"]} prosumers and {community["consumer_count"]} consumers</b>. The original PV-equipped buildings remain unchanged; the added consumers have no PV or batteries. There are {type_counts["small_house"]} small houses, {type_counts["apartment_block"]} blocks, {type_counts["supermarket"]} supermarkets and {type_counts["school"]} schools, including <b>{community["home_count"]} homes</b>. Exactly 55 prosumers own batteries. Each block shares one roof and one meter.')
-    p("<b>For the team:</b> pages 11-22 explain every parameter. The demand-response comparison, hourly behavior, worked example and limitations are explained on pages 23-25 when that experiment is present. Page 26 compares the regulator policy variants G-K; pages 27-31 cover the combined scenario L, the multi-seed robustness check and the best scenario per objective; pages 32-33 summarize the key scenarios and the cost per participant for the presentation, when they were run.","Caption")
+    p("<b>For the team:</b> pages 11-22 explain every parameter. The demand-response comparison, hourly behavior, worked example and limitations are explained on pages 23-25 when that experiment is present. Page 26 compares the regulator policy variants G-K; pages 27-31 cover the combined scenario L, the multi-seed robustness check and the best scenario per objective; pages 32-33 summarize the key scenarios and the cost per participant for the presentation, when they were run. Pages 34-35 check the results against the project directives and the course theory, and list what changed since the previous version.","Caption")
     sub("Objective and experiment")
-    p("Encourage neighborhood P2P electricity trading using price guidance and funded seller rewards, then evaluate storage priority and financial outcomes. Self-balancing, P2P, aggregator and grid settlement preserve energy and cash. Every completed internal trade appears in an hourly Proof-of-Work block.")
+    p("Encourage neighborhood P2P electricity trading using price guidance and funded seller rewards, then evaluate storage priority and financial outcomes. Self-balancing, P2P, aggregator and grid settlement preserve energy and cash. Every completed internal trade appears in an hourly Proof-of-Stake block.")
     scenario_rows = {
         "A":["55 owners","Off","Self-consumption first"],"B":["55 owners","On","Self-consumption first"],
         "C":["Disabled","Off","Counterfactual"],"D":["Disabled","On","Counterfactual"],
@@ -173,14 +175,14 @@ def create_report(results: Path, output: Path, validation_path: Path, output_for
 
     title(5,"Trading, regulation and transaction record")
     sub("Settlement sequence")
-    p("<b>Self-balancing:</b> owner PV serves demand, with eligible battery operations. Consumers have demand only.<br/><b>P2P:</b> inside each 15-member mixed group, buyers take turns in seeded random order; each buys from the cheapest seller first, then the next, at the seller ask (simple price sorting, as suggested in the course brief, instead of an optimizer).<br/><b>Aggregator:</b> lowest asks and highest bids across groups, at midpoint prices.<br/><b>External grid:</b> remaining demand imports at EUR 0.30/kWh and surplus exports at EUR 0.06/kWh. Consumers can buy but never supply electricity. Each trade updates remaining energy.")
+    p("<b>Self-balancing:</b> owner PV serves demand, with eligible battery operations. Consumers have demand only.<br/><b>P2P:</b> inside each 15-member mixed group, buyers take turns in seeded random order; each buys from the cheapest seller first, then the next, at the seller ask (simple price sorting, as suggested in the course brief, instead of an optimizer).<br/><b>Aggregator:</b> all remaining surplus is matched with all remaining shortage across groups, highest bid with lowest ask first, at midpoint prices. Every offer lies between the grid tariffs, so every midpoint beats the grid for both sides.<br/><b>External grid:</b> remaining demand imports at EUR 0.30/kWh and surplus exports at EUR 0.06/kWh. Consumers can buy but never supply electricity. Each trade updates remaining energy.")
     sub("Guidance and funded rewards")
     table([["Opening regulator funds","P2P seller reward"],["Below EUR 1","EUR 0/kWh"],
            ["EUR 1 to below EUR 5","EUR 0.01/kWh"],["EUR 5 or above","EUR 0.02/kWh"]],[280,227])
     p("The fund starts at EUR 0. Guidance blends original offers toward 1.04 x reference for bids and 0.96 x reference for asks, with strength 0.65. Only P2P receives guidance. A full reward reservation is required before a discounted quote. Adjusted ask = guided ask - 50% of reward rate. A successful seller receives trading payment plus full reward. Unaffordable quotes keep the guided prices but carry no reward; rejected reservations are released.")
     p("Regulated grid purchases and sales each pay EUR 0.01/kWh, collected after trading. New fees become available in the following hour. Opening funds fix that hour's reward tier. There are no internal fees or aggregator/grid seller rewards.")
     sub("Blockchain and conservation")
-    p("Ten simulated miners take turns testing SHA-256 nonces inside one process. One block per hour records all completed P2P and aggregator trades exactly once. Each hash begins 000 and references its predecessor; the first references 64 zeros. Validation checks hashes, linkage, transaction contents and journal coverage. The blockchain does not choose energy quantities or prices.")
+    p("Ten simulated proof-of-stake validators with stakes from EUR 100 down to EUR 10 run inside one process. Each hour a proposer is drawn with probability proportional to stake, seeded by the previous block hash so anyone can recompute the draw. The other validators check the proposer, the link, the SHA-256 hash and the hour's agreed trades; the block is added when validators holding at least two thirds of the stake approve. A refused proposer loses half its stake and a new proposer is drawn. One block per hour records all completed P2P and aggregator trades exactly once; the first references 64 zeros. Validation replays the draws, slashing, approvals, hashes, linkage and journal coverage. The blockchain does not choose energy quantities or prices.")
     p("PV + discharge + purchases = demand + charge + sales.<br/>Stored energy evolves as E_next = E_start + efficiency_c x charge - discharge / efficiency_d. Storage cannot charge and discharge simultaneously, charge from grid/P2P or sell stored energy.")
     page()
 
@@ -228,9 +230,9 @@ def create_report(results: Path, output: Path, validation_path: Path, output_for
     p(f'Maximum absolute community energy residual: {max(abs(v["energy_reconciliation_error_kwh"]) for v in m.values()):.3g} kWh. Maximum financial residual: {max(abs(v["financial_reconciliation_error_eur"]) for v in m.values()):.3g} EUR. Numerical residuals are checked at explicit tolerances.')
     sub("Run and rebuild")
     p("python -m pip install -r requirements.txt<br/>python -m pytest -q<br/>python main.py --include-priority --include-policy --include-combined --compare-demand-response<br/>python scripts/robustness.py<br/>python scripts/verify_results.py<br/>python -m pip install -r requirements-report.txt<br/>python scripts/create_report.py","Code")
-    p("The simulator requires Python 3.11+ and was exercised on Python 3.14.7. PDF dependencies are optional. Use --config for JSON overrides, --output for separate experiment folders and --no-charts to skip visual exports. The historical residential model remains available through config/residential_baseline.json.")
+    p(f'The simulator requires Python 3.11+ and was exercised on Python {validation.get("python_version", "3.14.7")}. PDF dependencies are optional. Use --config for JSON overrides, --output for separate experiment folders and --no-charts to skip visual exports. The historical residential model remains available through config/residential_baseline.json.')
     sub("Scope and evidence")
-    p("The model has no physical feeder limits, voltage/power-flow equations, land parcels, weather-sensitive HVAC, holiday/term calendar, battery aging or investment analysis. Hourly energy settlement and aggregate building meters are simplifying choices. A single synthetic day supports a demonstration, not a statistical or real-world performance claim. Presentations and ZIP packaging remain deferred.")
+    p("The model has no physical feeder limits, voltage/power-flow equations, land parcels, weather-sensitive HVAC, holiday/term calendar, battery aging or investment analysis. Hourly energy settlement and aggregate building meters are simplifying choices. A single synthetic day supports a demonstration, not a statistical or real-world performance claim. The presentation slides are prepared separately; ZIP packaging remains to be done.")
     p("Sources: supplied project brief and accepted building-meter revision; config/default.json; docs/building_model.md; results/comparison.json and saved chart data; docs/current_validation.json. The original residential comparison and report are preserved as a separate baseline.","Caption")
     p("Input SHA-256: "+comparison["input_sha256"],"Caption")
 
@@ -306,12 +308,17 @@ def create_report(results: Path, output: Path, validation_path: Path, output_for
             p(f'<b>What drives P2P is money available when the sun shines.</b> A reward lowers the seller ask by half its rate, so more bids meet asks. G collects a quarter of B\'s fees, so its fund runs empty in the afternoon and those trades lose the discount: G trades {vs_b("G")}. H pays a larger discount while its fund lasts: {vs_b("H")}. K sizes the reward of each hour to the money in the fund: {vs_b("K")}. Lowest meters-plus-regulator cost: {best} (EUR {m[best]["community_including_regulator_net_cost_eur"]:.2f}). When a reward cannot be funded, the trade keeps the guided prices and only loses the reward.')
         if {"I","J"} <= set(policy):
             missed = m["I"]["regulator_fee_revenue_eur"] / summaries["I"]["configuration"]["regulator"]["grid_fee_eur_kwh"] / 2
-            p(f'Only {missed:,.0f} kWh per side (export and import) was a missed local trade, so I raises little money and P2P falls. J trades exactly like B (the refund comes after trading) but returns EUR {m["J"]["regulator_refund_eur"]:.2f} to traders, so meter cost falls by the same amount.')
+            if missed > 0:
+                missed_text = f'Only {missed:,.0f} kWh per side (export and import) was a missed local trade, so I raises little money and P2P falls.'
+            else:
+                missed_text = 'The local market now clears every hour, so no group ever imports and exports at the same time: I collects no fees, pays no rewards and P2P falls.'
+            p(f'{missed_text} J trades exactly like B (the refund comes after trading) but returns EUR {m["J"]["regulator_refund_eur"]:.2f} to traders, so meter cost falls by the same amount.')
         p("One synthetic day; results depend on the fund rules and are not a general policy claim. Configure the same rules for any run with regulator.fee_scope, reward_mode, max_reward_eur_kwh and refund_leftover.","Caption")
         expected_pages += 1
 
     if "L" in m and {"B","D","K"} <= set(m):
         expected_pages += append_scenario_l(results, m, config, p, title, sub, table, fig, page, f)
+        expected_pages += append_compliance(results, m, config, p, title, sub, table, page)
 
     if latex:
         latex.write()

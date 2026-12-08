@@ -96,7 +96,7 @@ def run_simulation(households: list[Household], inputs: list[HourlyInput],
             if abs(ledger.balance("regulator") - regulator.funds_eur) > 1e-8:
                 raise ValueError("Regulator fund disagrees with cash ledger.")
         if blockchain:
-            blockchain.mine_hour(hour, balances[0].timestamp, [t for t in trades if t.market != "grid"])
+            blockchain.mint_hour(hour, balances[0].timestamp, [t for t in trades if t.market != "grid"])
             if not blockchain.validate(all_transactions + trades, hour + 1):
                 raise ValueError("Hourly blockchain validation failed.")
         all_balances.extend(balances)

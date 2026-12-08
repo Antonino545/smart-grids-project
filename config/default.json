@@ -1,8 +1,9 @@
 {
   "blockchain": {
-    "hash_prefix": "000",
-    "max_nonce_attempts": 5000000,
-    "miner_count": 10
+    "slash_fraction": 0.5,
+    "stake_max_eur": 100.0,
+    "stake_min_eur": 10.0,
+    "validator_count": 10
   },
   "buildings": {
     "consumer_count": 50,

@@ -47,8 +47,9 @@ def verify_results(directory: Path) -> dict:
         raw_chain = json.loads((folder / "blockchain.json").read_text())
         chain = Blockchain(BlockchainSettings(**raw_chain["settings"]))
         chain.blocks = [Block(**block) for block in raw_chain["blocks"]]
-        if raw_chain["miner_ids"] != chain.miner_ids:
-            raise ValueError("Exported miner identities disagree with configuration")
+        chain.slashing_events = raw_chain["slashing_events"]
+        if raw_chain["validator_ids"] != chain.validator_ids or raw_chain["initial_stakes"] != chain.initial_stakes:
+            raise ValueError("Exported validators or stakes disagree with configuration")
         hours = summary["configuration"]["simulation"]["hours"]
         if not chain.validate(transactions, hours):
             raise ValueError(f"Invalid exported chain/journal: {name}")

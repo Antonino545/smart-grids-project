@@ -4,7 +4,7 @@ A reproducible Python simulator for 150 aggregate building meters: 100 PV-equipp
 prosumers (55 battery owners) plus 50 consumer-only buildings. Each of 10 mixed
 neighborhoods contains 10 prosumers and 5 consumers. It implements self-balancing, neighborhood P2P trading,
 a community aggregator, external-grid settlement, funded regulation and an hourly
-Proof-of-Work blockchain. Implementation follows the supplied plan in tested stages.
+Proof-of-Stake blockchain. Implementation follows the supplied plan in tested stages.
 Presentation preparation and ZIP packaging are deferred at the user's request.
 
 ## Install and run
@@ -268,7 +268,7 @@ calendars are not inferred automatically.
 
 The original brief described 100 households. The accepted extension uses 100
 prosumer meters plus 50 consumer meters while retaining 10 equal groups, 55 battery owners,
-24 hourly steps, funded P2P rewards and 10 miners with `000` hashes. Building-type
+24 hourly steps, funded P2P rewards and 10 proof-of-stake validators. Building-type
 composition and sizing are modeling assumptions, configurable for sensitivity tests.
 Suggested battery values and the following behavioral defaults are engineering
 choices, not separately verified professor requirements.
@@ -360,10 +360,16 @@ Both household flows and full cash movements must reconcile before outputs pass.
   `household_costs.csv`, `community_hourly.csv`, `transactions.csv`,
   `cash_ledger.csv`, `regulator_hourly.csv`, `reward_reservations.json`, and
   `blockchain.json`. `summary.json` records exact configuration and provenance.
-- `blockchain.json` contains miners, attempts and all hourly blocks. The first
-  block references 64 zero characters, without an extra genesis block. Miners
-  take turns trying nonces; this is not a physical concurrent network or a
-  cryptocurrency. A configurable attempt limit raises an error if mining fails.
+- `blockchain.json` contains validators, initial and final stakes, slashing events
+  and all hourly blocks. The first block references 64 zero characters, without an
+  extra genesis block. Proof-of-stake: 10 validators with stakes from EUR 100 down
+  to EUR 10. Each hour a proposer is drawn with probability proportional to stake,
+  seeded by the previous block hash so anyone can recompute the draw. The other
+  validators check the proposer, link, hash and the hour's agreed trades; a block
+  is added when validators holding at least 2/3 of the stake approve. A refused
+  proposer loses `slash_fraction` (50%) of its stake and a new proposer is drawn.
+  This is not a physical network or a cryptocurrency, and stakes never enter the
+  cash ledger.
 
 ## PDF report
 

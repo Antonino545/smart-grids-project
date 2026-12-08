@@ -2,9 +2,10 @@
   "battery_strategy": "p2p_priority",
   "configuration": {
     "blockchain": {
-      "hash_prefix": "000",
-      "max_nonce_attempts": 5000000,
-      "miner_count": 10
+      "slash_fraction": 0.5,
+      "stake_max_eur": 100.0,
+      "stake_min_eur": 10.0,
+      "validator_count": 10
     },
     "buildings": {
       "consumer_count": 50,
@@ -233,7 +234,7 @@
       "timestep_hours": 1.0
     }
   },
-  "input_sha256": "c50662c6f421aaeb5cd1146c3e37f20e157add51cc0cc2cfd45d46fbb29738c6",
+  "input_sha256": "6e0b87864adc0bb228f2c61f5af30d8d59878f04ad27ccc73e98e0c9eb4aa65d",
   "input_sources": {
     "demand_source": [
       "synthetic_building_profile",
@@ -248,7 +249,7 @@
   },
   "metrics": {
     "active_battery_count": 55,
-    "aggregator_energy_kwh": 342.54515953733096,
+    "aggregator_energy_kwh": 1519.93713822835,
     "battery_charge_kwh": 640.453716140646,
     "battery_discharge_kwh": 549.219593849936,
     "battery_final_stored_kwh": 328.30514207052306,
@@ -256,25 +257,25 @@
     "battery_loss_kwh": 60.92898022018682,
     "block_count": 24,
     "blockchain_valid": true,
-    "community_including_regulator_net_cost_eur": 4714.029476352868,
+    "community_including_regulator_net_cost_eur": 4431.455401467023,
     "demand_kwh": 28885.450765056947,
     "energy_reconciliation_error_kwh": -9.734435479913373e-13,
-    "external_grid_net_cost_eur": 4714.029476352868,
+    "external_grid_net_cost_eur": 4431.455401467023,
     "financial_reconciliation_error_eur": 0.0,
-    "grid_exports_kwh": 1177.3919786910192,
-    "grid_imports_kwh": 15948.909983581098,
-    "household_net_cost_eur": 4833.511325282544,
+    "grid_exports_kwh": 0,
+    "grid_imports_kwh": 14771.518004890078,
+    "household_net_cost_eur": 4527.389410822879,
     "p2p_energy_kwh": 2589.058534652259,
     "p2p_share_pct": 54.51281448828746,
-    "p2p_to_grid_exports_ratio": 2.19897755506257,
+    "p2p_to_grid_exports_ratio": null,
     "p2p_transaction_count": 943,
     "pv_direct_self_consumption_kwh": 9455.717493436323,
     "pv_generation_kwh": 14205.166882457579,
     "pv_surplus_before_battery_charging_kwh": 4749.449389021255,
-    "regulator_fee_revenue_eur": 171.26301962272117,
+    "regulator_fee_revenue_eur": 147.71518004890078,
     "regulator_initial_funds_eur": 0.0,
     "regulator_refund_eur": 0,
-    "regulator_remaining_funds_eur": 119.48184892967598,
+    "regulator_remaining_funds_eur": 95.9340093558556,
     "regulator_reward_expenditure_eur": 51.781170693045176,
     "surplus_available_after_self_balancing_kwh": 4749.449389021255
   },

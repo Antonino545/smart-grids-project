@@ -1,13 +1,17 @@
-"""One SHA-256 proof-of-work block per hour, with round-robin simulated miners."""
+"""One proof-of-stake block per hour, proposed by a stake-weighted validator and approved by the others."""
 
 import hashlib
 import json
-from dataclasses import asdict, dataclass
+from dataclasses import asdict, dataclass, field
 from math import isfinite
+from random import Random
 
 from config.settings import BlockchainSettings
 from src.forecasting import parse_timestamp
 from src.market import Transaction
+
+# A block is final when validators holding at least two thirds of the total stake approve it.
+APPROVAL_THRESHOLD = 2 / 3
 
 
 @dataclass
@@ -16,13 +20,16 @@ class Block:
     timestamp: str
     previous_hash: str
     transactions: list[dict]
-    miner_id: str
-    nonce: int
+    validator_id: str
+    attempt: int
+    approvals: list[str] = field(default_factory=list)
     hash: str = ""
 
     def calculate_hash(self) -> str:
+        """Hash every field except the hash itself and the approvals, which are given after hashing."""
         payload = asdict(self)
         del payload["hash"]
+        del payload["approvals"]
         encoded = json.dumps(payload, sort_keys=True, separators=(",", ":"), allow_nan=False).encode()
         return hashlib.sha256(encoded).hexdigest()
 
@@ -47,11 +54,56 @@ def valid_transaction(record: dict, hour: int) -> bool:
 class Blockchain:
     def __init__(self, settings: BlockchainSettings | None = None):
         self.settings = settings or BlockchainSettings()
-        self.miner_ids = [f"miner-{index + 1:02d}" for index in range(self.settings.miner_count)]
-        self.miner_attempts = dict.fromkeys(self.miner_ids, 0)
+        count = self.settings.validator_count
+        self.validator_ids = [f"validator-{index + 1:02d}" for index in range(count)]
+        # Stakes decrease linearly from the first validator (largest) to the last (smallest).
+        step = (self.settings.stake_max_eur - self.settings.stake_min_eur) / (count - 1)
+        self.initial_stakes = {validator: self.settings.stake_max_eur - step * index
+                               for index, validator in enumerate(self.validator_ids)}
+        self.stakes = dict(self.initial_stakes)
+        self.slashing_events: list[dict] = []
         self.blocks: list[Block] = []
 
-    def mine_hour(self, hour: int, timestamp: str, transactions: list[Transaction]) -> Block:
+    def select_validator(self, previous_hash: str, hour: int, attempt: int, stakes: dict[str, float]) -> str:
+        """Draw the proposer with probability proportional to stake.
+
+        The draw is seeded by the previous block hash, the hour and the attempt number,
+        so every validator can recompute it and check that the right proposer was chosen.
+        """
+        seed_text = f"{previous_hash}:{hour}:{attempt}"
+        seed = int(hashlib.sha256(seed_text.encode()).hexdigest(), 16)
+        weights = [stakes[validator] for validator in self.validator_ids]
+        chosen = Random(seed).choices(self.validator_ids, weights=weights)[0]
+        return chosen
+
+    def propose(self, hour: int, timestamp: str, records: list[dict], attempt: int) -> Block:
+        """Build the proposer's block for this hour."""
+        previous_hash = self.blocks[-1].hash if self.blocks else "0" * 64
+        proposer = self.select_validator(previous_hash, hour, attempt, self.stakes)
+        block = Block(hour, timestamp, previous_hash, records, proposer, attempt)
+        block.hash = block.calculate_hash()
+        return block
+
+    def verify_proposal(self, block: Block, agreed_records: list[dict]) -> bool:
+        """Checks each validator runs before approving: correct proposer, link, hash and trades.
+
+        ``agreed_records`` are the trades both parties agreed in the market this hour;
+        a proposal that adds, drops or changes any of them is refused.
+        """
+        previous_hash = self.blocks[-1].hash if self.blocks else "0" * 64
+        expected_proposer = self.select_validator(previous_hash, block.hour, block.attempt, self.stakes)
+        if block.validator_id != expected_proposer:
+            return False
+        if block.previous_hash != previous_hash:
+            return False
+        if block.hash != block.calculate_hash():
+            return False
+        if block.transactions != agreed_records:
+            return False
+        return True
+
+    def mint_hour(self, hour: int, timestamp: str, transactions: list[Transaction]) -> Block:
+        """Propose, approve and append this hour's block; slash proposers whose block is refused."""
         if hour != len(self.blocks):
             raise ValueError("Blocks must represent consecutive hours starting from zero.")
         parse_timestamp(timestamp)
@@ -62,40 +114,60 @@ class Blockchain:
         new_ids = [t["transaction_id"] for t in records]
         if len(new_ids) != len(set(new_ids)) or existing_ids.intersection(new_ids):
             raise ValueError("Duplicate on-chain transaction ID.")
-        block = Block(hour, timestamp, self.blocks[-1].hash if self.blocks else "0" * 64,
-                      records, self.miner_ids[0], 0)
-        # Serialize unchanged transaction data once; only miner and nonce vary per attempt.
-        suffix = json.dumps({"previous_hash": block.previous_hash, "timestamp": block.timestamp,
-                             "transactions": block.transactions}, sort_keys=True,
-                            separators=(",", ":"), allow_nan=False)[1:].encode()
-        prefixes = {miner: f'{{"hour":{hour},"miner_id":"{miner}","nonce":'.encode()
-                    for miner in self.miner_ids}
-        for nonce in range(self.settings.max_nonce_attempts):
-            miner = self.miner_ids[nonce % len(self.miner_ids)]
-            self.miner_attempts[miner] += 1
-            block.miner_id, block.nonce = miner, nonce
-            digest = hashlib.sha256(prefixes[miner] + str(nonce).encode() + b"," + suffix).hexdigest()
-            if digest.startswith(self.settings.hash_prefix):
-                block.hash = digest
+        for attempt in range(len(self.validator_ids)):
+            block = self.propose(hour, timestamp, records, attempt)
+            # The proposer signs its own block; every other validator checks it independently.
+            approvals = [block.validator_id]
+            for validator in self.validator_ids:
+                if validator != block.validator_id and self.verify_proposal(block, records):
+                    approvals.append(validator)
+            approving_stake = sum(self.stakes[validator] for validator in approvals)
+            if approving_stake >= APPROVAL_THRESHOLD * sum(self.stakes.values()):
+                block.approvals = approvals
                 self.blocks.append(block)
                 return block
-        raise RuntimeError("Mining attempt limit reached; no unverified block was appended.")
+            # Refused proposal: the proposer loses part of its stake and a new proposer is drawn.
+            penalty = self.stakes[block.validator_id] * self.settings.slash_fraction
+            self.stakes[block.validator_id] -= penalty
+            self.slashing_events.append({"hour": hour, "attempt": attempt,
+                                         "validator_id": block.validator_id, "amount_eur": penalty})
+        raise RuntimeError("No proposal reached the approval threshold; no block was appended.")
 
     def validate(self, expected_transactions: list[Transaction] | None = None,
                  expected_hours: int | None = None) -> bool:
+        """Replay the whole chain: proposer draws, slashing, approvals, hashes, links and trades."""
         try:
             if expected_hours is not None and len(self.blocks) != expected_hours:
                 return False
             previous_hash, previous_time = "0" * 64, None
+            stakes = dict(self.initial_stakes)
             recorded = {}
             for hour, block in enumerate(self.blocks):
+                # Refused proposals of this hour, in order, each slashed the proposer drawn at that attempt.
+                hour_events = [e for e in self.slashing_events if e["hour"] == hour]
+                for attempt, event in enumerate(hour_events):
+                    if event["attempt"] != attempt:
+                        return False
+                    if event["validator_id"] != self.select_validator(previous_hash, hour, attempt, stakes):
+                        return False
+                    stakes[event["validator_id"]] -= stakes[event["validator_id"]] * self.settings.slash_fraction
                 timestamp = parse_timestamp(block.timestamp)
-                if (block.hour != hour or block.previous_hash != previous_hash
-                        or (previous_time is not None and timestamp <= previous_time)
-                        or type(block.nonce) is not int or block.nonce < 0
-                        or block.miner_id != self.miner_ids[block.nonce % len(self.miner_ids)]
-                        or block.hash != block.calculate_hash()
-                        or not block.hash.startswith(self.settings.hash_prefix)):
+                if block.hour != hour or block.previous_hash != previous_hash:
+                    return False
+                if previous_time is not None and timestamp <= previous_time:
+                    return False
+                if block.attempt != len(hour_events):
+                    return False
+                if block.validator_id != self.select_validator(previous_hash, hour, block.attempt, stakes):
+                    return False
+                if block.hash != block.calculate_hash():
+                    return False
+                approvals = set(block.approvals)
+                if len(approvals) != len(block.approvals) or not approvals <= set(self.validator_ids):
+                    return False
+                if block.validator_id not in approvals:
+                    return False
+                if sum(stakes[v] for v in approvals) < APPROVAL_THRESHOLD * sum(stakes.values()):
                     return False
                 for record in block.transactions:
                     if not valid_transaction(record, hour) or record["transaction_id"] in recorded:
@@ -112,6 +184,7 @@ class Blockchain:
             return False
 
     def as_dict(self) -> dict:
-        return {"settings": asdict(self.settings), "miner_ids": self.miner_ids,
-                "miner_attempts": self.miner_attempts,
+        return {"settings": asdict(self.settings), "validator_ids": self.validator_ids,
+                "initial_stakes": self.initial_stakes, "final_stakes": self.stakes,
+                "slashing_events": self.slashing_events,
                 "blocks": [asdict(block) for block in self.blocks]}
