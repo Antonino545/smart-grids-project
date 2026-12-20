@@ -29,11 +29,8 @@ No network service, GPU, blockchain account, or web interface is required.
 # Include the optional alternative battery strategy, scenarios E and F:
 python main.py --include-priority
 
-# Add the regulator policy variants G-K (variants of B, see below):
-python main.py --include-priority --include-policy
-
-# Full report run: A-L, fixed demand versus PV-aware demand shifting:
-python main.py --include-priority --include-policy --include-combined --compare-demand-response
+# Full report run: A-F, fixed demand versus PV-aware demand shifting:
+python main.py --include-priority --compare-demand-response
 
 # Run one regulated scenario, or skip charts:
 python main.py --scenario B --output results/single_B
@@ -72,93 +69,6 @@ The community and input data are generated **once**, then reused without mutatio
 C/D disable battery operation while retaining original ownership metadata. E/F
 are optional. Scenario definitions explicitly select their strategy; they override
 the default `simulation.battery.strategy` used by the standalone engine API.
-### Regulator policy variants (G-K)
-
-`--include-policy` adds five copies of B (55 batteries, regulated, self-consumption
-first), each with **one** regulator rule changed. Their settings are in
-`src/experiments.py` (`REGULATOR_OVERRIDES`) and are saved in each scenario's
-`summary.json`.
-
-| Scenario | Change from B | Setting |
-|---|---|---|
-| G | Lower fee: EUR 0.0025/kWh instead of 0.01 | `grid_fee_eur_kwh` |
-| H | Bigger reward: EUR 0.075/kWh (0.0375 lower tier) instead of 0.02 | `upper_/lower_reward_eur_kwh` |
-| I | Fee only on grid energy a same-group neighbour could have traded that hour | `fee_scope: "missed_local"` |
-| J | Whole fund returned at day end, split by each meter's P2P kWh | `refund_leftover: true` |
-| K | Hourly reward = fund / possible P2P kWh, capped at EUR 0.10/kWh | `reward_mode: "budget_sized"` |
-
-Why: in B the fee hits every grid kWh, day and night (about 18,000 kWh), while
-the reward only reaches P2P kWh (about 2,060), so most fees stay in the fund.
-On the default day, G's smaller fee leaves too little money for afternoon
-rewards, so it trades less than B; H and K trade more, and K, which sizes each
-hour's reward to the money in the fund (high in the morning, lower after the fund
-is spent around midday), trades the most. J trades like B but returns the fund. When a
-reward cannot be funded, the trade keeps the guided prices and only loses the
-reward. The same switches can be set for any run in the `regulator` section of a JSON config.
-
-### Combined scenario L (F + K)
-
-`--include-combined` adds **L**: F's settlement order (regulated, owner PV offered
-to neighbours before any battery charging) with K's reward rule
-(`reward_mode: "budget_sized"`). Nothing else changes, and no parameter was tuned.
-Each hour the reward rate is
-
-    r_h = min(r_max, A_h / P_h),   P_h = sum over groups of min(group surplus, group shortage)
-
-where `A_h` is the fund available at the start of the hour (fees from earlier hours
-minus rewards paid) and `r_max` is `max_reward_eur_kwh` (EUR 0.10/kWh). Sellers
-discount their ask by `r_h / 2` and receive `r_h` per kWh from the fund, only when
-the full reward is already held. Fees (EUR 0.01 per grid kWh) are added after the hour.
-
-```bash
-# Full comparison including L, with and without demand response:
-python main.py --include-priority --include-policy --include-combined --compare-demand-response
-
-# L alone:
-python main.py --scenario L --output results/single_L
-
-# Robustness: A, B, D, F, K, L on 20 seeds (42-61), fixed demand and demand response (~7 min):
-python scripts/robustness.py
-python scripts/robustness.py --seeds 1 2 3 4 5 6 7 8 9 10 --output results/robustness_alt
-```
-
-The robustness script writes `results/robustness/runs.csv` (one row per seed, condition
-and scenario), `summary.csv` (mean, sample standard deviation, min, max),
-`l_win_rates.csv` (share of seeds in which L beats F and K for each KPI) and
-`robustness.png/svg`. Inside each seed and condition all scenarios share one input hash.
-"Storage-adjusted" cost subtracts the change in stored energy valued at
-import tariff x discharge efficiency (EUR 0.285/kWh).
-
-Recorded result (default day, seed 42, fixed demand): L trades 2,712 kWh P2P against
-F's 2,682 and K's 2,254; meters + regulator cost EUR 4,743.53 (F 4,753.21, K 4,795.67).
-With demand response L trades 2,629 kWh against F's 2,589. Over 20 seeds (paired
-differences, mean ± sd across seeds, share of seeds in which L is better):
-
-| L minus | Condition | P2P kWh | Meter cost EUR | Storage-adjusted meters + regulator EUR |
-|---|---|---:|---:|---:|
-| F | fixed | +52 ± 102 (75%) | -79.6 ± 29.8 (100%) | -16.9 ± 19.6 (85%) |
-| F | demand response | +65 ± 96 (80%) | -83.5 ± 28.3 (100%) | -19.2 ± 18.1 (85%) |
-| K | fixed | +486 ± 86 (100%) | -51.4 ± 15.4 (100%) | -7.6 ± 11.2 (70%) |
-| K | demand response | +490 ± 95 (100%) | -51.1 ± 16.8 (100%) | -6.7 ± 11.1 (70%) |
-
-L clearly beats K in P2P, because F's battery order leaves more PV for neighbours.
-Against F, L is slightly cheaper for the community (about EUR 17-19/day, 0.4% of the
-bill, beyond two standard errors of the paired mean) and trades slightly more P2P.
-The gain is small because K's rule spends the whole fund in the current hour: under
-P2P-first ordering the fund runs low before the midday peak, where L pays less than
-F's fixed EUR 0.02/kWh; L wins it back in the morning and late afternoon. Most of L's
-lower meter cost is reward money moved from the regulator to the meters. The report
-therefore recommends L, with F as a simpler fallback. Pages 27-31 explain this and
-list the best scenario for each objective. Pages 32-33 are a presentation summary: a
-headline chart and table for A, B, F and L, the average daily cost per building type
-and per participant group, the share of meters paying less than in A, and five key
-messages for the slides.
-
-These results changed when house PV was resized to typical Italian systems (mean about
-4 kWp instead of 6.3), synthetic clouds were made daily instead of hourly, and P2P
-buyers were made to take the cheapest seller first: with the earlier, larger house PV
-and random seller order, L and F were economically indistinguishable.
-
 Each hour has a deterministic matching stream, separate from community and data
 generation. Same inputs, seed, code and environment reproduce the transaction
 journal and block hashes. Stochastic results can change with another seed.
@@ -208,7 +118,7 @@ road distances, electrical feeder geometry or distance-based restrictions in thi
 model. Membership defines eligible P2P partners, regardless of positions on this
 schematic. The layout does not change ownership or the simulation results. Other
 configured group sizes render as one row per group and may not form a square.
-Regenerate with `python main.py --include-priority --include-policy --include-combined` (unless `--no-charts` is used).
+Regenerate with `python main.py --include-priority` (unless `--no-charts` is used).
 
 ## Configuration
 
@@ -355,7 +265,7 @@ Both household flows and full cash movements must reconcile before outputs pass.
   totals equal the surplus offered before P2P. Regulation differences are shown
   only when both members of a scenario pair were run. Household box plots show
   medians/quartiles with 1.5-IQR whiskers. Transaction prices exclude rewards.
-  Regenerate every chart with `python main.py --include-priority --include-policy --include-combined`.
+  Regenerate every chart with `python main.py --include-priority`.
 - Each scenario folder contains `summary.json`, `household_hourly.csv`,
   `household_costs.csv`, `community_hourly.csv`, `transactions.csv`,
   `cash_ledger.csv`, `regulator_hourly.csv`, `reward_reservations.json`, and
@@ -374,11 +284,10 @@ Both household flows and full cash movements must reconcile before outputs pass.
 ## PDF report
 
 `output/pdf/smart_grids_project_report.pdf` is the single project report. It
-describes the mixed-building model and the actual results of scenarios A-L,
-including the robustness analysis and the presentation summary (pages 32-33).
+describes the mixed-building model and the actual results of scenarios A-F.
 An editable LaTeX version can be exported on demand with
 `python scripts/create_report.py --format latex --output <folder>/main.tex`.
-After running the full report command and `python scripts/robustness.py`, rebuild the report with:
+After running the full report command, rebuild the report with:
 
 ```bash
 python -m pip install -r requirements-report.txt

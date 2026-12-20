@@ -10,12 +10,10 @@ from zoneinfo import ZoneInfo
 
 try:
     from scripts.report_parameters import append_parameter_guide
-    from scripts.report_scenario_l import append_scenario_l
     from scripts.report_compliance import append_compliance
     from scripts.latex_report import LatexReport
 except ModuleNotFoundError:
     from report_parameters import append_parameter_guide
-    from report_scenario_l import append_scenario_l
     from report_compliance import append_compliance
     from latex_report import LatexReport
 
@@ -38,7 +36,6 @@ def create_report(results: Path, output: Path, validation_path: Path, output_for
     summaries = {s["scenario"]: s for s in comparison["scenarios"]}
     if not set("ABCDEF") <= set(summaries):
         raise ValueError("Run all six scenarios with --include-priority before building this report.")
-    policy = [n for n in "GHIJK" if n in summaries]
     validation = json.loads(validation_path.read_text())
     validation_matches = validation["input_sha256"] == comparison["input_sha256"]
     m = {name:s["metrics"] for name,s in summaries.items()}
@@ -98,19 +95,13 @@ def create_report(results: Path, output: Path, validation_path: Path, output_for
     p("Prosumer community simulator<br/>with heterogeneous buildings","Title")
     p(datetime.now(ZoneInfo("Europe/Rome")).strftime("%d %B %Y"),"Caption")
     p(f'The design contains <b>{community["participant_count"]} aggregate building meters: {community["prosumer_count"]} prosumers and {community["consumer_count"]} consumers</b>. The original PV-equipped buildings remain unchanged; the added consumers have no PV or batteries. There are {type_counts["small_house"]} small houses, {type_counts["apartment_block"]} blocks, {type_counts["supermarket"]} supermarkets and {type_counts["school"]} schools, including <b>{community["home_count"]} homes</b>. Exactly 55 prosumers own batteries. Each block shares one roof and one meter.')
-    p("<b>For the team:</b> pages 11-22 explain every parameter. The demand-response comparison, hourly behavior, worked example and limitations are explained on pages 23-25 when that experiment is present. Page 26 compares the regulator policy variants G-K; pages 27-31 cover the combined scenario L, the multi-seed robustness check and the best scenario per objective; pages 32-33 summarize the key scenarios and the cost per participant for the presentation, when they were run. Pages 34-35 check the results against the project directives and the course theory, and list what changed since the previous version.","Caption")
+    p("<b>For the team:</b> pages 11-22 explain every parameter. The demand-response comparison, hourly behavior, worked example and limitations are explained on pages 23-25 when that experiment is present. The final two pages check the results against the project directives and the course theory, and list what changed since the previous version.","Caption")
     sub("Objective and experiment")
     p("Encourage neighborhood P2P electricity trading using price guidance and funded seller rewards, then evaluate storage priority and financial outcomes. Self-balancing, P2P, aggregator and grid settlement preserve energy and cash. Every completed internal trade appears in an hourly Proof-of-Stake block.")
     scenario_rows = {
         "A":["55 owners","Off","Self-consumption first"],"B":["55 owners","On","Self-consumption first"],
         "C":["Disabled","Off","Counterfactual"],"D":["Disabled","On","Counterfactual"],
-        "E":["55 owners","Off","P2P before charging"],"F":["55 owners","On","P2P before charging"],
-        "G":["55 owners","On, lower fee EUR 0.0025/kWh","Self-consumption first"],
-        "H":["55 owners","On, bigger reward EUR 0.075/kWh","Self-consumption first"],
-        "I":["55 owners","On, fee only on missed local trades","Self-consumption first"],
-        "J":["55 owners","On, fund refunded to traders at day end","Self-consumption first"],
-        "K":["55 owners","On, reward sized to the fund","Self-consumption first"],
-        "L":["55 owners","On, reward sized to the fund (K)","P2P before charging (F)"]}
+        "E":["55 owners","Off","P2P before charging"],"F":["55 owners","On","P2P before charging"]}
     table([["Scenario","Storage","Regulation","Charging priority"]]+[[n,*scenario_rows[n]] for n in scenario_rows if n in summaries],
           [55,85,212,155],padding=3)
     sub("Actual result for the new community")
@@ -187,10 +178,10 @@ def create_report(results: Path, output: Path, validation_path: Path, output_for
     page()
 
     title(6,"P2P results for the mixed community")
-    fig("p2p_comparison","Figure 3. Shared-input P2P outcomes. A/B use storage first; C/D disable it; E/F prioritize P2P before charging. B/D/F are regulated; G-K vary B's regulator; L is F with K's reward.")
+    fig("p2p_comparison","Figure 3. Shared-input P2P outcomes. A/B use storage first; C/D disable it; E/F prioritize P2P before charging. B/D/F are regulated.")
     table([["Scenario","P2P kWh","Share %","Available surplus kWh","P2P trades"]]+[
         [n,f(m[n]["p2p_energy_kwh"]),f(m[n]["p2p_share_pct"]),f(m[n]["surplus_available_after_self_balancing_kwh"]),m[n]["p2p_transaction_count"]]
-        for n in "ABCDEF"+"KL"*("L" in m and "K" in m)],[55,95,80,180,97])
+        for n in "ABCDEF"],[55,95,80,180,97])
     p("Primary KPI = 100 x P2P energy / surplus offered after self-balancing. In E/F the denominator includes PV subsequently stored after P2P, so compare absolute energy and raw PV surplus as well as shares. Zero denominators are undefined, not fabricated zeros.")
     for base,reg in (("A","B"),("C","D"),("E","F")):
         delta=m[reg]["p2p_energy_kwh"]-m[base]["p2p_energy_kwh"]
@@ -215,10 +206,10 @@ def create_report(results: Path, output: Path, validation_path: Path, output_for
     title(9,"Regulator budget and accounting boundary")
     fig("regulator_budget","Figure 8. Closing funds across the day. An hour's opening balance selects the reward tier before that hour's new grid fees are collected.")
     table([["Scenario","Fees EUR","Rewards EUR","Closing fund EUR"]]+[
-        [n,f(m[n]["regulator_fee_revenue_eur"]),f(m[n]["regulator_reward_expenditure_eur"]),f(m[n]["regulator_remaining_funds_eur"])] for n in "BDF"+"KL"*("L" in m and "K" in m)],[65,140,140,162])
+        [n,f(m[n]["regulator_fee_revenue_eur"]),f(m[n]["regulator_reward_expenditure_eur"]),f(m[n]["regulator_remaining_funds_eur"])] for n in "BDF"],[65,140,140,162])
     p("Closing fund = opening fund + grid fees - eligible P2P rewards. Every movement has a payer and payee. Reservations, releases, reward payments and hourly fund histories are exported. The ledger reconciles with the regulator's fund after each hour.")
     p("Retained fees are a transfer from building meters to the regulator, not money destruction or an external resource cost. They can offset savings from better matching at the meter boundary. Accounts may pay for energy without a starting-cash restriction; only regulator guarantees are constrained by available funding.")
-    p("B, D and F keep the fund at the end of the day; scenario J tests an end-of-day refund (page 26). Changes to fees, reward tiers or guidance require a separately recorded configuration and rerun. The mixed-building outcomes cannot be attributed solely to regulation by comparing them with the old, physically different residential community.")
+    p("B, D and F keep the fund at the end of the day. Changes to fees, reward tiers or guidance require a separately recorded configuration and rerun. The mixed-building outcomes cannot be attributed solely to regulation by comparing them with the old, physically different residential community.")
     page()
 
     title(10,"Verification, reproduction and limits")
@@ -229,7 +220,7 @@ def create_report(results: Path, output: Path, validation_path: Path, output_for
         p("The validation record does not match these inputs. Rerun tests and exported-result verification before relying on this new report.")
     p(f'Maximum absolute community energy residual: {max(abs(v["energy_reconciliation_error_kwh"]) for v in m.values()):.3g} kWh. Maximum financial residual: {max(abs(v["financial_reconciliation_error_eur"]) for v in m.values()):.3g} EUR. Numerical residuals are checked at explicit tolerances.')
     sub("Run and rebuild")
-    p("python -m pip install -r requirements.txt<br/>python -m pytest -q<br/>python main.py --include-priority --include-policy --include-combined --compare-demand-response<br/>python scripts/robustness.py<br/>python scripts/verify_results.py<br/>python -m pip install -r requirements-report.txt<br/>python scripts/create_report.py","Code")
+    p("python -m pip install -r requirements.txt<br/>python -m pytest -q<br/>python main.py --include-priority --compare-demand-response<br/>python scripts/verify_results.py<br/>python -m pip install -r requirements-report.txt<br/>python scripts/create_report.py","Code")
     p(f'The simulator requires Python 3.11+ and was exercised on Python {validation.get("python_version", "3.14.7")}. PDF dependencies are optional. Use --config for JSON overrides, --output for separate experiment folders and --no-charts to skip visual exports. The historical residential model remains available through config/residential_baseline.json.')
     sub("Scope and evidence")
     p("The model has no physical feeder limits, voltage/power-flow equations, land parcels, weather-sensitive HVAC, holiday/term calendar, battery aging or investment analysis. Hourly energy settlement and aggregate building meters are simplifying choices. A single synthetic day supports a demonstration, not a statistical or real-world performance claim. The presentation slides are prepared separately; ZIP packaging remains to be done.")
@@ -256,7 +247,7 @@ def create_report(results: Path, output: Path, validation_path: Path, output_for
              f(pairs[n,"Shifted demand"]["p2p_energy_kwh"]-pairs[n,"Fixed demand"]["p2p_energy_kwh"])]
             for n in "ABCDEF"],[65,145,145,152])
         decreases = sum(pairs[n,"Shifted demand"]["p2p_energy_kwh"] < pairs[n,"Fixed demand"]["p2p_energy_kwh"]-1e-9 for n in "ABCDEF")
-        p(f"P2P volume falls in {decreases} of 6 recorded A-F pairs (G-K pairs are in demand_response_comparison.csv). Direct own-PV use rises by the shifted energy. Better self-consumption and maximum P2P are different objectives. Run: python main.py --include-priority --compare-demand-response", "Caption")
+        p(f"P2P volume falls in {decreases} of 6 recorded A-F pairs. Direct own-PV use rises by the shifted energy. Better self-consumption and maximum P2P are different objectives. Run: python main.py --include-priority --compare-demand-response", "Caption")
         expected_pages += 1
         page()
         title(24,"Team guide: what changes in daily behavior")
@@ -289,36 +280,7 @@ def create_report(results: Path, output: Path, validation_path: Path, output_for
         p("Fixed outputs remain in results/; shifted outputs are in results/demand_response/. The paired CSV/JSON is demand_response_comparison. Inspect inputs/demand_shifts.csv and hourly_inputs_baseline.csv in the shifted folder to trace each transfer. The model uses supplied forecasts, not future actual measurements; incomplete calendar days remain unchanged.")
         expected_pages += 1
 
-    if policy:
-        page()
-        title(26,"Regulator policy variants G-K")
-        p(f'Each variant is scenario B (55 batteries, regulated, self-consumption first) with one regulator rule changed, on identical inputs. In B, the EUR 0.01/kWh fee applies to all {m["B"]["grid_imports_kwh"]+m["B"]["grid_exports_kwh"]:,.0f} grid kWh, day and night, while the EUR 0.02/kWh reward only reaches the {m["B"]["p2p_energy_kwh"]:,.0f} P2P kWh, so most fees stay in the fund.')
-        b = m["B"]
-        table([["Scenario","Change from B","P2P kWh","Fees","Rewards","Refunds","Fund left","Meter cost vs B"]]+[
-            [n, {"B":"reference","G":"fee 0.0025","H":"reward 0.075","I":"fee on missed local","J":"day-end refund","K":"reward sized to fund"}[n],
-             f'{m[n]["p2p_energy_kwh"]:,.0f}', f'{m[n]["regulator_fee_revenue_eur"]:.2f}', f'{m[n]["regulator_reward_expenditure_eur"]:.2f}',
-             f'{m[n]["regulator_refund_eur"]:.2f}', f'{m[n]["regulator_remaining_funds_eur"]:.2f}',
-             f'{m[n]["household_net_cost_eur"]-b["household_net_cost_eur"]:+.2f}'] for n in ["B", *policy]],[52,98,52,48,52,52,52,101])
-        p("Amounts in EUR. <b>G</b> lowers the fee to EUR 0.0025/kWh and <b>H</b> raises the reward to EUR 0.075/kWh (0.0375 lower tier); both values were sized to roughly balance fees and rewards on the original default day. <b>I</b> charges the fee only on grid energy that a neighbour in the same group could have traded in the same hour: min(group imports, group exports), shared pro rata. <b>J</b> returns the whole fund at the end of the day to meters in proportion to the P2P kWh each bought or sold. <b>K</b> sets each hour's reward rate to fund / possible P2P energy (capped at EUR 0.10/kWh).")
-        if {"G","H","K"} <= set(policy):
-            def vs_b(n):
-                d = m[n]["p2p_energy_kwh"] - b["p2p_energy_kwh"]
-                return f'{f(m[n]["p2p_energy_kwh"])} kWh ({d:+,.0f} vs B)'
-            best = min(["B", *policy], key=lambda n: m[n]["community_including_regulator_net_cost_eur"])
-            p(f'<b>What drives P2P is money available when the sun shines.</b> A reward lowers the seller ask by half its rate, so more bids meet asks. G collects a quarter of B\'s fees, so its fund runs empty in the afternoon and those trades lose the discount: G trades {vs_b("G")}. H pays a larger discount while its fund lasts: {vs_b("H")}. K sizes the reward of each hour to the money in the fund: {vs_b("K")}. Lowest meters-plus-regulator cost: {best} (EUR {m[best]["community_including_regulator_net_cost_eur"]:.2f}). When a reward cannot be funded, the trade keeps the guided prices and only loses the reward.')
-        if {"I","J"} <= set(policy):
-            missed = m["I"]["regulator_fee_revenue_eur"] / summaries["I"]["configuration"]["regulator"]["grid_fee_eur_kwh"] / 2
-            if missed > 0:
-                missed_text = f'Only {missed:,.0f} kWh per side (export and import) was a missed local trade, so I raises little money and P2P falls.'
-            else:
-                missed_text = 'The local market now clears every hour, so no group ever imports and exports at the same time: I collects no fees, pays no rewards and P2P falls.'
-            p(f'{missed_text} J trades exactly like B (the refund comes after trading) but returns EUR {m["J"]["regulator_refund_eur"]:.2f} to traders, so meter cost falls by the same amount.')
-        p("One synthetic day; results depend on the fund rules and are not a general policy claim. Configure the same rules for any run with regulator.fee_scope, reward_mode, max_reward_eur_kwh and refund_leftover.","Caption")
-        expected_pages += 1
-
-    if "L" in m and {"B","D","K"} <= set(m):
-        expected_pages += append_scenario_l(results, m, config, p, title, sub, table, fig, page, f)
-        expected_pages += append_compliance(results, m, config, p, title, sub, table, page)
+    expected_pages += append_compliance(results, m, config, p, title, sub, table, page)
 
     if latex:
         latex.write()

@@ -100,10 +100,10 @@ ECONOMICS = [
     ("regulator.guidance_strength", "fraction", "Blend weight: guided = (1-strength) x original + strength x target, then clipped. Zero removes the blend, but leaves reward rules active."),
     ("regulator.guided_bid_multiplier", "multiplier", "Buyer guidance target = reference forecast x this value. Higher targets can make bids more compatible."),
     ("regulator.guided_ask_multiplier", "multiplier", "Seller guidance target = reference forecast x this value. Lower targets can make asks more compatible."),
-    ("regulator.fee_scope", "enum", "all_grid: every grid kWh pays the fee. missed_local: only grid energy a same-group neighbour could have traded that hour (scenario I)."),
-    ("regulator.reward_mode", "enum", "tiered: fixed tier rates. budget_sized: each hour's rate = fund / possible P2P kWh, capped (scenario K)."),
+    ("regulator.fee_scope", "enum", "all_grid: every grid kWh pays the fee. missed_local: only grid energy a same-group neighbour could have traded that hour."),
+    ("regulator.reward_mode", "enum", "tiered: fixed tier rates. budget_sized: each hour's rate = fund / possible P2P kWh, capped."),
     ("regulator.max_reward_eur_kwh", "EUR per P2P kWh", "Cap on the budget_sized reward rate. Unused with tiered rewards."),
-    ("regulator.refund_leftover", "boolean", "true returns the whole fund at day end, split by each meter's P2P kWh bought or sold (scenario J).")
+    ("regulator.refund_leftover", "boolean", "true returns the whole fund at day end, split by each meter's P2P kWh bought or sold.")
 ]
 LEGACY_AND_CHAIN = [
     ("blockchain.validator_count", "validators (at least 10)", "Number of proof-of-stake validators in one process. Each hour one is drawn as proposer; the others check its block. No physical servers or network are modeled."),
