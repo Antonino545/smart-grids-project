@@ -193,7 +193,7 @@ class RegulatorSettings:
     guidance_strength: float = 0.65
     guided_bid_multiplier: float = 1.04
     guided_ask_multiplier: float = 0.96
-    # Policy switches (see docs/regulator_policies.md). Defaults reproduce the original rules.
+    # Policy switches. Defaults reproduce the original rules.
     # fee_scope: "all_grid" charges every grid kWh; "missed_local" charges only grid energy
     # that a neighbour in the same group could have traded in the same hour.
     fee_scope: str = "all_grid"

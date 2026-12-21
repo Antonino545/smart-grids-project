@@ -170,7 +170,6 @@ The earlier homogeneous-house model remains runnable with:
 python main.py --config config/residential_baseline.json --include-priority --output results/legacy_run
 ```
 
-Historical residential comparison values are preserved under `docs/baseline/`.
 Mixed-building outcomes are a new experiment, not a like-for-like improvement
 over the old community. Historical filenames containing `household` remain stable,
 but current charts and documentation describe building meter costs.

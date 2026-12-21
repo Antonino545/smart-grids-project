@@ -283,37 +283,17 @@ Both household flows and full cash movements must reconcile before outputs pass.
 
 ## PDF report
 
-`output/pdf/smart_grids_project_report.pdf` is the single project report. It
-describes the mixed-building model and the actual results of scenarios A-F.
-An editable LaTeX version can be exported on demand with
-`python scripts/create_report.py --format latex --output <folder>/main.tex`.
-After running the full report command, rebuild the report with:
+The only source of the report is `docs/smart_grids_team_guide/main.tex`
+(figures in `images/` next to it). It covers scenarios A-F. Edit that file and
+build it with:
 
 ```bash
-python -m pip install -r requirements-report.txt
-python scripts/create_report.py
+cd docs/smart_grids_team_guide && latexmk -pdf main.tex
+cp main.pdf ../../output/pdf/smart_grids_project_report.pdf
 ```
 
-PDF dependencies are optional and do not affect running the simulator. The report
-reads `results/comparison.json`, type summaries, chart images and the dated
-validation record in `docs/current_validation.json`; a mismatching input hash is
-explicitly flagged. The report builder targets the mixed-building six-scenario
-experiment. Other compositions require reviewing any illustrative narrative
-alongside the exported configuration.
-
-The PDF includes a team parameter guide on pages 11–22: all 181 configuration
-values, units, effects, building-type comparisons, worked examples and a partial
-JSON experiment workflow. Values are read from the saved run configuration.
-`scripts/report_parameters.py` checks that every configuration field is documented;
-the report build fails if fields are added or removed without updating the guide.
-
-Optional demand response shifts a bounded share of load toward each owner's PV
-forecast, only for prosumers without batteries. Daily energy remains unchanged;
-consumer-only meters and battery owners retain their loads. The default remains
-fixed demand. Paired results go to `results/demand_response/`, with comparison
-graphs and CSV/JSON in the parent output folder. When present, PDF pages 23–25
-explain the behavior, hourly curves, results, a worked example and limitations.
-See [the demand-response model](docs/demand_response.md) for settings and audits.
+The `.tex` does not update by itself: after a new simulation run, numbers and
+figures must be updated in it.
 
 ## Tests and project structure
 
@@ -324,7 +304,7 @@ exports and command-line execution. Tests create temporary outputs.
 
 `config/` holds parameter models; `src/` holds one module per simulation concern;
 `tests/` verifies behavior; `data/` reserves raw/processed datasets; `results/`
-holds actual runs; `docs/` explains formats and validation; `scripts/` independently
+holds actual runs; `docs/` explains the models and input formats and holds the report; `scripts/` independently
 verifies exported results. `main.py` is the command-line entry point. No placeholder
 simulation modules remain.
 
@@ -334,4 +314,4 @@ The supplied brief specifies ZIP submission by **8 January 2027**, with a live
 presentation after the Christmas break on a date to be confirmed by the professor.
 Runnable source, dependencies, tests, configuration, documentation and current
 results remain in the project folder. ZIP packaging and presentation work are
-deferred. No submission is sent automatically. See `docs/validation.md` for the recorded execution and checks.
+deferred. No submission is sent automatically.
