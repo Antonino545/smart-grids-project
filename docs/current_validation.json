@@ -4,7 +4,7 @@
   "duration_seconds": 57.64
  },
  "input_sha256": "c3078b7e72412154377c8b7df238038328b233b9c9b9151f65a059a73ec4e40d",
- "model": "100 prosumer + 50 consumer aggregate building meters in Turin; scenarios A-F, regulator policy variants G-K and combined scenario L",
+ "model": "100 prosumer + 50 consumer aggregate building meters in Turin; scenarios A-F",
  "recorded_on": "4 December 2026",
  "scenarios": {
   "A": {
@@ -40,42 +40,6 @@
   "F": {
    "hours": 24,
    "internal_trades": 1293,
-   "blockchain_valid": true,
-   "cash_and_energy_valid": true
-  },
-  "G": {
-   "hours": 24,
-   "internal_trades": 1066,
-   "blockchain_valid": true,
-   "cash_and_energy_valid": true
-  },
-  "H": {
-   "hours": 24,
-   "internal_trades": 1063,
-   "blockchain_valid": true,
-   "cash_and_energy_valid": true
-  },
-  "I": {
-   "hours": 24,
-   "internal_trades": 1041,
-   "blockchain_valid": true,
-   "cash_and_energy_valid": true
-  },
-  "J": {
-   "hours": 24,
-   "internal_trades": 1082,
-   "blockchain_valid": true,
-   "cash_and_energy_valid": true
-  },
-  "K": {
-   "hours": 24,
-   "internal_trades": 1062,
-   "blockchain_valid": true,
-   "cash_and_energy_valid": true
-  },
-  "L": {
-   "hours": 24,
-   "internal_trades": 1264,
    "blockchain_valid": true,
    "cash_and_energy_valid": true
   }
@@ -116,42 +80,6 @@
    "F": {
     "hours": 24,
     "internal_trades": 1285,
-    "blockchain_valid": true,
-    "cash_and_energy_valid": true
-   },
-   "G": {
-    "hours": 24,
-    "internal_trades": 1061,
-    "blockchain_valid": true,
-    "cash_and_energy_valid": true
-   },
-   "H": {
-    "hours": 24,
-    "internal_trades": 1065,
-    "blockchain_valid": true,
-    "cash_and_energy_valid": true
-   },
-   "I": {
-    "hours": 24,
-    "internal_trades": 1036,
-    "blockchain_valid": true,
-    "cash_and_energy_valid": true
-   },
-   "J": {
-    "hours": 24,
-    "internal_trades": 1072,
-    "blockchain_valid": true,
-    "cash_and_energy_valid": true
-   },
-   "K": {
-    "hours": 24,
-    "internal_trades": 1065,
-    "blockchain_valid": true,
-    "cash_and_energy_valid": true
-   },
-   "L": {
-    "hours": 24,
-    "internal_trades": 1258,
     "blockchain_valid": true,
     "cash_and_energy_valid": true
    }

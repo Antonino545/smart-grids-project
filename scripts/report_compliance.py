@@ -261,8 +261,7 @@ def append_compliance(results: Path, m: dict, config: dict, p, title, sub, table
     p(f"<b>4. Regulation raises P2P but does not lower the community's cost.</b> Meters plus regulator pay EUR "
       f"{a['community_including_regulator_net_cost_eur']:,.2f} in A and EUR {b['community_including_regulator_net_cost_eur']:,.2f} in B: "
       "once the local market clears everything, the grid flows are the same and P2P only replaces local-market trades. Meters pay "
-      f"EUR {b['household_net_cost_eur'] - a['household_net_cost_eur']:.2f} more in B because the regulator keeps unspent fees; "
-      "scenario J refunds them.")
+      f"EUR {b['household_net_cost_eur'] - a['household_net_cost_eur']:.2f} more in B because the regulator keeps unspent fees.")
     p(f"<b>5. Synthetic price shape.</b> The reference price is lowest at {cheapest_hour:02d}:00 and highest at {dearest_hour:02d}:00. "
       "The evening peak is realistic, but Italian summer prices are usually lowest around midday, when solar output is highest.")
     p("These are model properties on one synthetic day, kept on purpose for the project; they are reported so that results are not "
