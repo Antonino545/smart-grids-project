@@ -85,7 +85,7 @@ Every neighborhood has five or six battery owners. IDs, types and ownership stay
 \section{Building geometry and physical sizing}\label{sec:3}
 \par\medskip
 
-Type ranges are configurable in \textbf{config/buildings.py} and the buildings section of JSON. Defaults describe a Turin neighbourhood, based on JRC PVGIS (sun), ISTAT (home size) and ARERA (household use) where data exist; the rest are engineering estimates, not a survey of real buildings.
+Type ranges are configurable in \textbf{src/config.py} and the buildings section of JSON. Defaults describe a Turin neighbourhood, based on JRC PVGIS (sun), ISTAT (home size) and ARERA (household use) where data exist; the rest are engineering estimates, not a survey of real buildings.
 \par\medskip
 
 \begingroup\small
@@ -369,13 +369,12 @@ Maximum absolute community energy residual: 1.88e-12 kWh. Maximum financial resi
 
 \begin{lstlisting}
 python -m pip install -r requirements.txt
-python -m pytest -q
 python main.py --include-priority --compare-demand-response
 python scripts/verify_results.py
 cd docs/smart_grids_team_guide && latexmk -pdf main.tex
 \end{lstlisting}
 
-The simulator requires Python 3.11+ and was exercised on Python 3.14.10. Use --config for JSON overrides, --output for separate experiment folders and --no-charts to skip visual exports. The historical residential model remains available through config/residential\_baseline.json.
+The simulator requires Python 3.11+ and was exercised on Python 3.14.10. Use --config for JSON overrides, --output for separate experiment folders and --no-charts to skip visual exports. The historical residential model remains available through presets/residential\_baseline.json.
 \par\medskip
 
 \subsection*{Scope and evidence}
@@ -384,7 +383,7 @@ The simulator requires Python 3.11+ and was exercised on Python 3.14.10. Use --c
 The model has no physical feeder limits, voltage/power-flow equations, land parcels, weather-sensitive HVAC, holiday/term calendar, battery aging or investment analysis. Hourly energy settlement and aggregate building meters are simplifying choices. A single synthetic day supports a demonstration, not a statistical or real-world performance claim. The presentation slides are prepared separately; ZIP packaging remains to be done.
 \par\medskip
 
-{\small Sources: supplied project brief and accepted building-meter revision; config/default.json; docs/building\_model.md; results/comparison.json and saved chart data.\par}
+{\small Sources: supplied project brief and accepted building-meter revision; src/config.py; docs/building\_model.md; results/comparison.json and saved chart data.\par}
 \par\medskip
 
 {\small Input SHA-256: \texttt{0b12fcba\allowbreak{}9568c0b3\allowbreak{}b5c4aa1c\allowbreak{}400101f3\allowbreak{}66c37cfd\allowbreak{}48fe4f6b\allowbreak{}ac7d4e66\allowbreak{}27c680fc}\par}
@@ -771,7 +770,7 @@ households.\allowbreak{}base\_\allowbreak{}demand\_\allowbreak{}weight & 0.25 (w
 \end{longtable}
 \endgroup
 
-Use buildings geometry and type energy parameters for current experiments. Setting households.pv\_capacity\_max\_kw while buildings.enabled=true does not alter installed PV. Use config/residential\_baseline.json when intentionally reproducing the old model.
+Use buildings geometry and type energy parameters for current experiments. Setting households.pv\_capacity\_max\_kw while buildings.enabled=true does not alter installed PV. Use presets/residential\_baseline.json when intentionally reproducing the old model.
 \par\medskip
 
 Stakes are deposits held by the validators, not money paid by community members, and slashing never moves money in the cash ledger. Validator count does not represent the number of neighborhoods, even though both happen to be 10 in the current defaults.
@@ -791,7 +790,7 @@ Keep the default saved result and record the scientific question. Change one mec
 \subsection*{2. Save a partial JSON override}
 \par\medskip
 
-Example for a seven-day school-weekend experiment, saved as config/team\_experiment.json:
+Example for a seven-day school-weekend experiment, saved as presets/team\_experiment.json:
 \par\medskip
 
 \begin{lstlisting}
@@ -810,7 +809,7 @@ Partial overrides retain unspecified defaults. Type shares must still sum to 1, 
 \par\medskip
 
 \begin{lstlisting}
-python main.py --config config/team_experiment.json --include-priority --output results/team_experiment
+python main.py --config presets/team_experiment.json --include-priority --output results/team_experiment
 python scripts/verify_results.py results/team_experiment
 \end{lstlisting}
 

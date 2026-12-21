@@ -6,7 +6,7 @@ from dataclasses import asdict, dataclass, field
 from math import isfinite
 from random import Random
 
-from config.settings import BlockchainSettings
+from src.config import BlockchainSettings
 from src.forecasting import parse_timestamp
 from src.market import Transaction
 

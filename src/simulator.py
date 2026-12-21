@@ -4,7 +4,7 @@ from dataclasses import dataclass
 from datetime import datetime, timedelta
 from random import Random
 
-from config.settings import BlockchainSettings, MarketSettings, RegulatorSettings, SimulationSettings
+from src.config import BlockchainSettings, MarketSettings, RegulatorSettings, SimulationSettings
 from src.aggregator import trade_aggregator
 from src.balancing import BalanceResult, self_balance
 from src.battery import BatteryState

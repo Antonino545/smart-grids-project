@@ -3,14 +3,12 @@
 import argparse
 import json
 import logging
-from dataclasses import replace
+from dataclasses import asdict, replace
 from pathlib import Path
 
-from config.buildings import load_building_settings
-from config.demand_response import DemandResponseSettings
-from config.settings import (
-    BatterySettings, BlockchainSettings, ForecastSettings, HouseholdSettings,
-    MarketSettings, RegulatorSettings, SimulationSettings,
+from src.config import (
+    BatterySettings, BlockchainSettings, DemandResponseSettings, ForecastSettings,
+    HouseholdSettings, MarketSettings, RegulatorSettings, SimulationSettings, load_building_settings,
 )
 from src.experiments import PRIORITY_SCENARIOS, SCENARIOS, run_experiments
 
@@ -19,7 +17,13 @@ PROJECT_ROOT = Path(__file__).resolve().parent
 
 
 def load_configuration(path: Path | None) -> dict:
-    raw = json.loads((PROJECT_ROOT / "config/default.json").read_text())
+    constructors = {"simulation": SimulationSettings, "households": HouseholdSettings,
+                    "forecast": ForecastSettings, "market": MarketSettings,
+                    "regulator": RegulatorSettings, "blockchain": BlockchainSettings, "buildings": load_building_settings,
+                    "demand_response": DemandResponseSettings}
+    # Start from the defaults so that a partial override keeps the other values.
+    raw = {section: asdict(constructor({}) if section == "buildings" else constructor())
+           for section, constructor in constructors.items()}
     if path:
         overrides = json.loads(path.read_text())
         if not isinstance(overrides, dict):
@@ -31,10 +35,6 @@ def load_configuration(path: Path | None) -> dict:
                 else:
                     base[key] = value
         merge(raw, overrides)
-    constructors = {"simulation": SimulationSettings, "households": HouseholdSettings,
-                    "forecast": ForecastSettings, "market": MarketSettings,
-                    "regulator": RegulatorSettings, "blockchain": BlockchainSettings, "buildings": load_building_settings,
-                    "demand_response": DemandResponseSettings}
     if not isinstance(raw, dict) or set(raw) - set(constructors):
         raise ValueError("Configuration must be an object with known section names.")
     if any(not isinstance(section, dict) for section in raw.values()):

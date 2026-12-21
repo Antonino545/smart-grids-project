@@ -4,8 +4,8 @@ from collections import defaultdict
 from dataclasses import replace
 from datetime import datetime
 
-from config.demand_response import DemandResponseSettings
-from config.buildings import BuildingSettings
+from src.config import DemandResponseSettings
+from src.config import BuildingSettings
 
 
 def shift_demand(households, inputs, settings: DemandResponseSettings, buildings=None):

@@ -3,7 +3,7 @@
 from dataclasses import asdict, dataclass
 from math import isfinite
 
-from config.settings import MarketSettings
+from src.config import MarketSettings
 from src.households import Household
 
 TOLERANCE = 1e-9

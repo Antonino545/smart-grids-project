@@ -7,7 +7,7 @@ from math import isfinite, pi, sin
 from pathlib import Path
 from random import Random
 
-from config.settings import ForecastSettings, SimulationSettings
+from src.config import ForecastSettings, SimulationSettings
 from src.households import Household
 from src.solar import hourly_clear_sky
 

@@ -10,7 +10,7 @@ from src.forecasting import export_inputs, generate_inputs
 from src.households import export_households, generate_households
 from src.output import export_result, write_csv, write_json
 from src.simulator import run_simulation
-from config.demand_response import DemandResponseSettings
+from src.config import DemandResponseSettings
 from src.demand_response import shift_demand
 
 SCENARIOS = {

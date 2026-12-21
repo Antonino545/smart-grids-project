@@ -18,7 +18,7 @@ Fixed outputs stay in `results/`; shifted outputs go into
 `results/demand_response/`. To run only shifting in a separate folder:
 
 ```bash
-python main.py --config config/demand_response.json --include-priority --output results/shift_only
+python main.py --config presets/demand_response.json --include-priority --output results/shift_only
 ```
 
 ## What can move

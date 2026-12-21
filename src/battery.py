@@ -3,7 +3,7 @@
 from dataclasses import dataclass
 from math import isfinite
 
-from config.settings import BatterySettings
+from src.config import BatterySettings
 
 
 @dataclass(frozen=True)

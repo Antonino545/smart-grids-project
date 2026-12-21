@@ -1,6 +1,6 @@
 """Settle every remaining household shortage/surplus with the external grid."""
 
-from config.settings import MarketSettings
+from src.config import MarketSettings
 from src.market import Offer, TOLERANCE, Transaction
 
 GRID_ACCOUNT = "external_grid"

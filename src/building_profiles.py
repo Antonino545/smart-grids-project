@@ -4,8 +4,8 @@ from dataclasses import replace
 from math import exp
 from random import Random
 
-from config.buildings import BuildingSettings
-from config.settings import BatterySettings, HouseholdSettings, SimulationSettings
+from src.config import BuildingSettings
+from src.config import BatterySettings, HouseholdSettings, SimulationSettings
 
 TYPE_LABELS = {"small_house": "Small house", "apartment_block": "Apartment block",
                "supermarket": "Supermarket", "school": "School", "legacy_house": "Legacy house"}

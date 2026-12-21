@@ -6,11 +6,11 @@ from dataclasses import asdict, dataclass
 from math import exp
 from random import Random
 
-from config.buildings import BuildingSettings
+from src.config import BuildingSettings
 from src.building_profiles import assign_building_types, building_attributes
 from pathlib import Path
 
-from config.settings import BatterySettings, HouseholdSettings, SimulationSettings
+from src.config import BatterySettings, HouseholdSettings, SimulationSettings
 
 
 @dataclass(frozen=True)

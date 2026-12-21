@@ -4,7 +4,7 @@ from collections import defaultdict
 from dataclasses import asdict, dataclass
 from math import isfinite
 
-from config.settings import MarketSettings, RegulatorSettings
+from src.config import MarketSettings, RegulatorSettings
 from src.external_grid import GRID_ACCOUNT
 from src.ledger import Ledger, REGULATOR_ACCOUNT
 from src.market import Offer, TOLERANCE, Transaction

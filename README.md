@@ -16,7 +16,6 @@ Run from this project directory:
 python3 -m venv .venv
 source .venv/bin/activate
 python -m pip install -r requirements.txt
-python -m pytest -q
 python main.py
 ```
 
@@ -37,10 +36,10 @@ python main.py --scenario B --output results/single_B
 python main.py --scenario all --no-charts --output results/numerical_run
 
 # Override defaults using a JSON configuration:
-python main.py --config config/default.json --include-priority
+python main.py --config presets/demand_response.json --include-priority
 
 # Reproduce the original 100-prosumer community, without the 50 additions:
-python main.py --config config/mixed_100_baseline.json --include-priority --output results/baseline_100
+python main.py --config presets/mixed_100_baseline.json --include-priority --output results/baseline_100
 ```
 
 Use a separate output directory for each different configuration. The selected
@@ -122,9 +121,9 @@ Regenerate with `python main.py --include-priority` (unless `--no-charts` is use
 
 ## Configuration
 
-`config/buildings.py` configures type shares, geometry and load archetypes.
-`config/settings.py` contains frozen, validated dataclasses. `config/default.json`
-contains their complete default values. Supply a partial JSON object to override
+`src/config.py` holds every setting and its default value in frozen, validated
+dataclasses, including the building type shares, geometry and load archetypes.
+`presets/` holds ready-made JSON overrides. Supply a partial JSON object to override
 only the fields needed:
 
 ```json
@@ -295,15 +294,10 @@ cp main.pdf ../../output/pdf/smart_grids_project_report.pdf
 The `.tex` does not update by itself: after a new simulation run, numbers and
 figures must be updated in it.
 
-## Tests and project structure
+## Project structure
 
-`python -m pytest -q` checks household composition, forecasting and cutoff rules,
-battery constraints and conservation, both markets, grid settlement, fee/reward
-funding, blockchain tampering/coverage, KPI calculations, scenario consistency,
-exports and command-line execution. Tests create temporary outputs.
-
-`config/` holds parameter models; `src/` holds one module per simulation concern;
-`tests/` verifies behavior; `data/` reserves raw/processed datasets; `results/`
+`src/` holds the settings and one module per simulation concern; `presets/` holds JSON overrides;
+`data/` reserves raw/processed datasets; `results/`
 holds actual runs; `docs/` explains the models and input formats and holds the report; `scripts/` independently
 verifies exported results. `main.py` is the command-line entry point. No placeholder
 simulation modules remain.

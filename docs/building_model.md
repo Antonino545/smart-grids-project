@@ -129,7 +129,7 @@ and by date. The default run still has 24 one-hour steps.
 
 ## Configuration
 
-`config/default.json` contains all type parameters. Partial type overrides retain
+`src/config.py` contains all type parameters. Partial type overrides retain
 the rest of that archetype's defaults. Example:
 
 ```json
@@ -167,7 +167,7 @@ the participant unit, building counts and total homes.
 The earlier homogeneous-house model remains runnable with:
 
 ```bash
-python main.py --config config/residential_baseline.json --include-priority --output results/legacy_run
+python main.py --config presets/residential_baseline.json --include-priority --output results/legacy_run
 ```
 
 Mixed-building outcomes are a new experiment, not a like-for-like improvement
