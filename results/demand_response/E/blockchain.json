@@ -140,7 +140,7 @@
         "validator-10"
       ],
       "attempt": 0,
-      "hash": "b2c5390548378372b3e637c621c68e36a5afffe47acd12a59016d1468c76f065",
+      "hash": "da14aff9e14790b46c47776965cdc1f19ea6459554f12e9c136d654ffb667e89",
       "hour": 6,
       "previous_hash": "832e310cf2379c92f7070be613a6e09c6d78f3f90370f222cb47571f971fa4c9",
       "timestamp": "2026-06-15T06:00:00+02:00",
@@ -150,7 +150,7 @@
           "hour": 6,
           "market": "p2p",
           "price_eur_kwh": 0.13543318953298922,
-          "quantity_kwh": 0.23133039896965224,
+          "quantity_kwh": 0.23133039896965402,
           "reward_eur": 0.0,
           "seller_id": "H091",
           "transaction_id": "p2p-006-00000"
@@ -172,9 +172,9 @@
         "validator-10"
       ],
       "attempt": 0,
-      "hash": "12c5e00e10b109d5fb1a9028f22e22878f436c4fde4b4cf200a467ec7a19b5d4",
+      "hash": "5025ac33641fd16b11da59edc773704f03d50d6e27615cf7d167989042b02bae",
       "hour": 7,
-      "previous_hash": "b2c5390548378372b3e637c621c68e36a5afffe47acd12a59016d1468c76f065",
+      "previous_hash": "da14aff9e14790b46c47776965cdc1f19ea6459554f12e9c136d654ffb667e89",
       "timestamp": "2026-06-15T07:00:00+02:00",
       "transactions": [
         {
@@ -182,7 +182,7 @@
           "hour": 7,
           "market": "p2p",
           "price_eur_kwh": 0.11861161550138458,
-          "quantity_kwh": 0.02024728877600207,
+          "quantity_kwh": 0.02024728877600218,
           "reward_eur": 0.0,
           "seller_id": "H015",
           "transaction_id": "p2p-007-00000"
@@ -192,7 +192,7 @@
           "hour": 7,
           "market": "p2p",
           "price_eur_kwh": 0.1288405437140799,
-          "quantity_kwh": 0.13605175451009854,
+          "quantity_kwh": 0.13605175451009943,
           "reward_eur": 0.0,
           "seller_id": "H071",
           "transaction_id": "p2p-007-00001"
@@ -232,7 +232,7 @@
           "hour": 7,
           "market": "p2p",
           "price_eur_kwh": 0.13047229399824922,
-          "quantity_kwh": 9.804288023084275,
+          "quantity_kwh": 9.804288023084277,
           "reward_eur": 0.0,
           "seller_id": "H091",
           "transaction_id": "p2p-007-00005"
@@ -242,7 +242,7 @@
           "hour": 7,
           "market": "p2p",
           "price_eur_kwh": 0.1333960969913588,
-          "quantity_kwh": 0.01916669688085304,
+          "quantity_kwh": 0.019166696880853096,
           "reward_eur": 0.0,
           "seller_id": "H094",
           "transaction_id": "p2p-007-00006"
@@ -272,7 +272,7 @@
           "hour": 7,
           "market": "aggregator",
           "price_eur_kwh": 0.1457139345285718,
-          "quantity_kwh": 0.06414692242025544,
+          "quantity_kwh": 0.06414692242025566,
           "reward_eur": 0.0,
           "seller_id": "H068",
           "transaction_id": "agg-007-00002"
@@ -282,7 +282,7 @@
           "hour": 7,
           "market": "aggregator",
           "price_eur_kwh": 0.1515420771119692,
-          "quantity_kwh": 0.028812099675047886,
+          "quantity_kwh": 0.028812099675047942,
           "reward_eur": 0.0,
           "seller_id": "H020",
           "transaction_id": "agg-007-00003"
@@ -292,7 +292,7 @@
           "hour": 7,
           "market": "aggregator",
           "price_eur_kwh": 0.15193457923473339,
-          "quantity_kwh": 4.531491414651021,
+          "quantity_kwh": 4.531491414651023,
           "reward_eur": 0.0,
           "seller_id": "H065",
           "transaction_id": "agg-007-00004"
@@ -302,21 +302,21 @@
     },
     {
       "approvals": [
-        "validator-08",
+        "validator-05",
         "validator-01",
         "validator-02",
         "validator-03",
         "validator-04",
-        "validator-05",
         "validator-06",
         "validator-07",
+        "validator-08",
         "validator-09",
         "validator-10"
       ],
       "attempt": 0,
-      "hash": "70f6a70c11b1f3f9260ffd6d42b0915cf0132557f1a74f0e99afec77b3a7ee19",
+      "hash": "ead23018b3fb048b39d5b86c12cf0f53f371a118002fe9b7d9ce57bb030f48fa",
       "hour": 8,
-      "previous_hash": "12c5e00e10b109d5fb1a9028f22e22878f436c4fde4b4cf200a467ec7a19b5d4",
+      "previous_hash": "5025ac33641fd16b11da59edc773704f03d50d6e27615cf7d167989042b02bae",
       "timestamp": "2026-06-15T08:00:00+02:00",
       "transactions": [
         {
@@ -354,7 +354,7 @@
           "hour": 8,
           "market": "p2p",
           "price_eur_kwh": 0.11780977572327875,
-          "quantity_kwh": 0.7848256902328474,
+          "quantity_kwh": 0.7848256902328477,
           "reward_eur": 0.0,
           "seller_id": "H015",
           "transaction_id": "p2p-008-00003"
@@ -374,7 +374,7 @@
           "hour": 8,
           "market": "p2p",
           "price_eur_kwh": 0.12595979217871184,
-          "quantity_kwh": 0.16063762387977032,
+          "quantity_kwh": 0.16063762387977043,
           "reward_eur": 0.0,
           "seller_id": "H014",
           "transaction_id": "p2p-008-00005"
@@ -394,7 +394,7 @@
           "hour": 8,
           "market": "p2p",
           "price_eur_kwh": 0.1143056034189512,
-          "quantity_kwh": 0.12130526484277382,
+          "quantity_kwh": 0.12130526484277393,
           "reward_eur": 0.0,
           "seller_id": "H023",
           "transaction_id": "p2p-008-00007"
@@ -404,7 +404,7 @@
           "hour": 8,
           "market": "p2p",
           "price_eur_kwh": 0.11806772651916923,
-          "quantity_kwh": 0.125733362250409,
+          "quantity_kwh": 0.1257333622504091,
           "reward_eur": 0.0,
           "seller_id": "H021",
           "transaction_id": "p2p-008-00008"
@@ -414,7 +414,7 @@
           "hour": 8,
           "market": "p2p",
           "price_eur_kwh": 0.1137750147560972,
-          "quantity_kwh": 0.11630506697995313,
+          "quantity_kwh": 0.11630506697995324,
           "reward_eur": 0.0,
           "seller_id": "H032",
           "transaction_id": "p2p-008-00009"
@@ -424,7 +424,7 @@
           "hour": 8,
           "market": "p2p",
           "price_eur_kwh": 0.12714038654149296,
-          "quantity_kwh": 0.12775755919718668,
+          "quantity_kwh": 0.12775755919718657,
           "reward_eur": 0.0,
           "seller_id": "H035",
           "transaction_id": "p2p-008-00010"
@@ -444,7 +444,7 @@
           "hour": 8,
           "market": "p2p",
           "price_eur_kwh": 0.13228295410582674,
-          "quantity_kwh": 0.04335995967790762,
+          "quantity_kwh": 0.043359959677907844,
           "reward_eur": 0.0,
           "seller_id": "H048",
           "transaction_id": "p2p-008-00012"
@@ -454,7 +454,7 @@
           "hour": 8,
           "market": "p2p",
           "price_eur_kwh": 0.1377631152899825,
-          "quantity_kwh": 0.0706172683799286,
+          "quantity_kwh": 0.07061726837992838,
           "reward_eur": 0.0,
           "seller_id": "H050",
           "transaction_id": "p2p-008-00013"
@@ -484,7 +484,7 @@
           "hour": 8,
           "market": "p2p",
           "price_eur_kwh": 0.12732335476238127,
-          "quantity_kwh": 0.339758484823913,
+          "quantity_kwh": 0.33975848482391324,
           "reward_eur": 0.0,
           "seller_id": "H053",
           "transaction_id": "p2p-008-00016"
@@ -494,7 +494,7 @@
           "hour": 8,
           "market": "p2p",
           "price_eur_kwh": 0.1369365666777336,
-          "quantity_kwh": 0.29691896665223594,
+          "quantity_kwh": 0.2969189666522357,
           "reward_eur": 0.0,
           "seller_id": "H054",
           "transaction_id": "p2p-008-00017"
@@ -514,7 +514,7 @@
           "hour": 8,
           "market": "p2p",
           "price_eur_kwh": 0.12313757445775625,
-          "quantity_kwh": 0.4180264322725098,
+          "quantity_kwh": 0.4180264322725099,
           "reward_eur": 0.0,
           "seller_id": "H070",
           "transaction_id": "p2p-008-00019"
@@ -524,7 +524,7 @@
           "hour": 8,
           "market": "p2p",
           "price_eur_kwh": 0.12700904277355152,
-          "quantity_kwh": 0.35264089426362943,
+          "quantity_kwh": 0.35264089426362966,
           "reward_eur": 0.0,
           "seller_id": "H067",
           "transaction_id": "p2p-008-00020"
@@ -534,7 +534,7 @@
           "hour": 8,
           "market": "p2p",
           "price_eur_kwh": 0.1271820110393301,
-          "quantity_kwh": 0.17024023383534936,
+          "quantity_kwh": 0.17024023383534914,
           "reward_eur": 0.0,
           "seller_id": "H063",
           "transaction_id": "p2p-008-00021"
@@ -544,7 +544,7 @@
           "hour": 8,
           "market": "p2p",
           "price_eur_kwh": 0.1271820110393301,
-          "quantity_kwh": 0.4425821784687599,
+          "quantity_kwh": 0.4425821784687606,
           "reward_eur": 0.0,
           "seller_id": "H063",
           "transaction_id": "p2p-008-00022"
@@ -574,7 +574,7 @@
           "hour": 8,
           "market": "p2p",
           "price_eur_kwh": 0.13880045213464343,
-          "quantity_kwh": 0.3254381791587029,
+          "quantity_kwh": 0.3254381791587031,
           "reward_eur": 0.0,
           "seller_id": "H073",
           "transaction_id": "p2p-008-00025"
@@ -584,7 +584,7 @@
           "hour": 8,
           "market": "p2p",
           "price_eur_kwh": 0.119940389879123,
-          "quantity_kwh": 0.534525504160943,
+          "quantity_kwh": 0.5345255041609432,
           "reward_eur": 0.0,
           "seller_id": "H087",
           "transaction_id": "p2p-008-00026"
@@ -594,7 +594,7 @@
           "hour": 8,
           "market": "p2p",
           "price_eur_kwh": 0.12518877814297644,
-          "quantity_kwh": 0.05773658763720868,
+          "quantity_kwh": 0.05773658763720846,
           "reward_eur": 0.0,
           "seller_id": "H083",
           "transaction_id": "p2p-008-00027"
@@ -604,7 +604,7 @@
           "hour": 8,
           "market": "p2p",
           "price_eur_kwh": 0.12518877814297644,
-          "quantity_kwh": 0.053660800981945034,
+          "quantity_kwh": 0.05366080098194537,
           "reward_eur": 0.0,
           "seller_id": "H083",
           "transaction_id": "p2p-008-00028"
@@ -614,7 +614,7 @@
           "hour": 8,
           "market": "p2p",
           "price_eur_kwh": 0.13023407126847747,
-          "quantity_kwh": 0.258352677803066,
+          "quantity_kwh": 0.25835267780306564,
           "reward_eur": 0.0,
           "seller_id": "H085",
           "transaction_id": "p2p-008-00029"
@@ -624,7 +624,7 @@
           "hour": 8,
           "market": "p2p",
           "price_eur_kwh": 0.13023407126847747,
-          "quantity_kwh": 0.6698258765729075,
+          "quantity_kwh": 0.6698258765729077,
           "reward_eur": 0.0,
           "seller_id": "H085",
           "transaction_id": "p2p-008-00030"
@@ -644,7 +644,7 @@
           "hour": 8,
           "market": "p2p",
           "price_eur_kwh": 0.13249431097015343,
-          "quantity_kwh": 0.47513661271336716,
+          "quantity_kwh": 0.4751366127133674,
           "reward_eur": 0.0,
           "seller_id": "H094",
           "transaction_id": "p2p-008-00032"
@@ -654,7 +654,7 @@
           "hour": 8,
           "market": "p2p",
           "price_eur_kwh": 0.13414663704515734,
-          "quantity_kwh": 0.5870930040967118,
+          "quantity_kwh": 0.587093004096712,
           "reward_eur": 0.0,
           "seller_id": "H097",
           "transaction_id": "p2p-008-00033"
@@ -664,7 +664,7 @@
           "hour": 8,
           "market": "aggregator",
           "price_eur_kwh": 0.14031922507934896,
-          "quantity_kwh": 0.22009834337422618,
+          "quantity_kwh": 0.22009834337422596,
           "reward_eur": 0.0,
           "seller_id": "H025",
           "transaction_id": "agg-008-00000"
@@ -674,7 +674,7 @@
           "hour": 8,
           "market": "aggregator",
           "price_eur_kwh": 0.14014444870264425,
-          "quantity_kwh": 0.4043369232906341,
+          "quantity_kwh": 0.40433692329063453,
           "reward_eur": 0.0,
           "seller_id": "H025",
           "transaction_id": "agg-008-00001"
@@ -694,7 +694,7 @@
           "hour": 8,
           "market": "aggregator",
           "price_eur_kwh": 0.14057969474679852,
-          "quantity_kwh": 0.48880285476138513,
+          "quantity_kwh": 0.48880285476138535,
           "reward_eur": 0.0,
           "seller_id": "H060",
           "transaction_id": "agg-008-00003"
@@ -704,7 +704,7 @@
           "hour": 8,
           "market": "aggregator",
           "price_eur_kwh": 0.14214721266670755,
-          "quantity_kwh": 0.3715151151936756,
+          "quantity_kwh": 0.3715151151936757,
           "reward_eur": 0.0,
           "seller_id": "H007",
           "transaction_id": "agg-008-00004"
@@ -724,7 +724,7 @@
           "hour": 8,
           "market": "aggregator",
           "price_eur_kwh": 0.14283845205099135,
-          "quantity_kwh": 0.02378209175522883,
+          "quantity_kwh": 0.02378209175522894,
           "reward_eur": 0.0,
           "seller_id": "H056",
           "transaction_id": "agg-008-00006"
@@ -734,7 +734,7 @@
           "hour": 8,
           "market": "aggregator",
           "price_eur_kwh": 0.14472887730263803,
-          "quantity_kwh": 0.7151949373572876,
+          "quantity_kwh": 0.7151949373572878,
           "reward_eur": 0.0,
           "seller_id": "H068",
           "transaction_id": "agg-008-00007"
@@ -774,7 +774,7 @@
           "hour": 8,
           "market": "aggregator",
           "price_eur_kwh": 0.14730350636735676,
-          "quantity_kwh": 0.3665170708462434,
+          "quantity_kwh": 0.36651707084624363,
           "reward_eur": 0.0,
           "seller_id": "H058",
           "transaction_id": "agg-008-00011"
@@ -784,7 +784,7 @@
           "hour": 8,
           "market": "aggregator",
           "price_eur_kwh": 0.14768011154138377,
-          "quantity_kwh": 0.6159366785320584,
+          "quantity_kwh": 0.6159366785320586,
           "reward_eur": 0.0,
           "seller_id": "H030",
           "transaction_id": "agg-008-00012"
@@ -794,7 +794,7 @@
           "hour": 8,
           "market": "aggregator",
           "price_eur_kwh": 0.1477723394974506,
-          "quantity_kwh": 0.3915209871770009,
+          "quantity_kwh": 0.3915209871770011,
           "reward_eur": 0.0,
           "seller_id": "H100",
           "transaction_id": "agg-008-00013"
@@ -804,7 +804,7 @@
           "hour": 8,
           "market": "aggregator",
           "price_eur_kwh": 0.14784066063638215,
-          "quantity_kwh": 0.015039757671015841,
+          "quantity_kwh": 0.015039757671015952,
           "reward_eur": 0.0,
           "seller_id": "H052",
           "transaction_id": "agg-008-00014"
@@ -814,7 +814,7 @@
           "hour": 8,
           "market": "aggregator",
           "price_eur_kwh": 0.14915850778222367,
-          "quantity_kwh": 0.683273741490845,
+          "quantity_kwh": 0.6832737414908454,
           "reward_eur": 0.0,
           "seller_id": "H084",
           "transaction_id": "agg-008-00015"
@@ -824,7 +824,7 @@
           "hour": 8,
           "market": "aggregator",
           "price_eur_kwh": 0.14951214510770766,
-          "quantity_kwh": 0.29245326170202746,
+          "quantity_kwh": 0.2924532617020277,
           "reward_eur": 0.0,
           "seller_id": "H077",
           "transaction_id": "agg-008-00016"
@@ -834,7 +834,7 @@
           "hour": 8,
           "market": "aggregator",
           "price_eur_kwh": 0.1505176204011192,
-          "quantity_kwh": 0.6321099383349541,
+          "quantity_kwh": 0.6321099383349543,
           "reward_eur": 0.0,
           "seller_id": "H020",
           "transaction_id": "agg-008-00017"
@@ -854,7 +854,7 @@
           "hour": 8,
           "market": "aggregator",
           "price_eur_kwh": 0.15132736956927134,
-          "quantity_kwh": 0.26860249959482174,
+          "quantity_kwh": 0.2686024995948222,
           "reward_eur": 0.0,
           "seller_id": "H031",
           "transaction_id": "agg-008-00019"
@@ -864,7 +864,7 @@
           "hour": 8,
           "market": "aggregator",
           "price_eur_kwh": 0.15156022394004937,
-          "quantity_kwh": 0.013573922367972835,
+          "quantity_kwh": 0.013573922367972946,
           "reward_eur": 0.0,
           "seller_id": "H047",
           "transaction_id": "agg-008-00020"
@@ -874,7 +874,7 @@
           "hour": 8,
           "market": "aggregator",
           "price_eur_kwh": 0.15201665310169016,
-          "quantity_kwh": 0.18350963082788185,
+          "quantity_kwh": 0.18350963082788196,
           "reward_eur": 0.0,
           "seller_id": "H006",
           "transaction_id": "agg-008-00021"
@@ -890,13 +890,13 @@
           "transaction_id": "agg-008-00022"
         }
       ],
-      "validator_id": "validator-08"
+      "validator_id": "validator-05"
     },
     {
       "approvals": [
+        "validator-03",
         "validator-01",
         "validator-02",
-        "validator-03",
         "validator-04",
         "validator-05",
         "validator-06",
@@ -906,9 +906,9 @@
         "validator-10"
       ],
       "attempt": 0,
-      "hash": "05f12047640379910b749cb0843740410c87d23d9b3f8a855e90eb179400a436",
+      "hash": "6eb4485bbc327f7517b3a22e451cd59a4df6607660dbc955151a9f6ada3174c0",
       "hour": 9,
-      "previous_hash": "70f6a70c11b1f3f9260ffd6d42b0915cf0132557f1a74f0e99afec77b3a7ee19",
+      "previous_hash": "ead23018b3fb048b39d5b86c12cf0f53f371a118002fe9b7d9ce57bb030f48fa",
       "timestamp": "2026-06-15T09:00:00+02:00",
       "transactions": [
         {
@@ -1346,7 +1346,7 @@
           "hour": 9,
           "market": "aggregator",
           "price_eur_kwh": 0.14793152832792494,
-          "quantity_kwh": 7.668200860045193,
+          "quantity_kwh": 7.668200860045192,
           "reward_eur": 0.0,
           "seller_id": "H098",
           "transaction_id": "agg-009-00011"
@@ -1532,25 +1532,25 @@
           "transaction_id": "agg-009-00029"
         }
       ],
-      "validator_id": "validator-01"
+      "validator_id": "validator-03"
     },
     {
       "approvals": [
-        "validator-02",
+        "validator-07",
         "validator-01",
+        "validator-02",
         "validator-03",
         "validator-04",
         "validator-05",
         "validator-06",
-        "validator-07",
         "validator-08",
         "validator-09",
         "validator-10"
       ],
       "attempt": 0,
-      "hash": "914388fdc8ecd0c48914d7dc953d66d7ae7ef740d1be3cb84af11d074778a397",
+      "hash": "f23394945b27002f874e68a7b37b63992d85e761b491444f2469583c9e21f1f7",
       "hour": 10,
-      "previous_hash": "05f12047640379910b749cb0843740410c87d23d9b3f8a855e90eb179400a436",
+      "previous_hash": "6eb4485bbc327f7517b3a22e451cd59a4df6607660dbc955151a9f6ada3174c0",
       "timestamp": "2026-06-15T10:00:00+02:00",
       "transactions": [
         {
@@ -2228,7 +2228,7 @@
           "hour": 10,
           "market": "aggregator",
           "price_eur_kwh": 0.16029117366467502,
-          "quantity_kwh": 0.9545484237115819,
+          "quantity_kwh": 0.9545484237115821,
           "reward_eur": 0.0,
           "seller_id": "H033",
           "transaction_id": "agg-010-00041"
@@ -2244,25 +2244,25 @@
           "transaction_id": "agg-010-00042"
         }
       ],
-      "validator_id": "validator-02"
+      "validator_id": "validator-07"
     },
     {
       "approvals": [
-        "validator-09",
+        "validator-06",
         "validator-01",
         "validator-02",
         "validator-03",
         "validator-04",
         "validator-05",
-        "validator-06",
         "validator-07",
         "validator-08",
+        "validator-09",
         "validator-10"
       ],
       "attempt": 0,
-      "hash": "ae464920a9752b0f4ae4a0bd6daa6efd3ee83fa7a7d936611cb3bd42a11163ef",
+      "hash": "3ed07d9ff7f40f73aa94a1ab49612c3af451cf8cd7be9eefe98b94affe24ce27",
       "hour": 11,
-      "previous_hash": "914388fdc8ecd0c48914d7dc953d66d7ae7ef740d1be3cb84af11d074778a397",
+      "previous_hash": "f23394945b27002f874e68a7b37b63992d85e761b491444f2469583c9e21f1f7",
       "timestamp": "2026-06-15T11:00:00+02:00",
       "transactions": [
         {
@@ -2750,7 +2750,7 @@
           "hour": 11,
           "market": "aggregator",
           "price_eur_kwh": 0.15753694652815914,
-          "quantity_kwh": 11.240715169745762,
+          "quantity_kwh": 11.240715169745759,
           "reward_eur": 0.0,
           "seller_id": "H098",
           "transaction_id": "agg-011-00021"
@@ -3056,11 +3056,11 @@
           "transaction_id": "agg-011-00051"
         }
       ],
-      "validator_id": "validator-09"
+      "validator_id": "validator-06"
     },
     {
       "approvals": [
-        "validator-08",
+        "validator-10",
         "validator-01",
         "validator-02",
         "validator-03",
@@ -3068,13 +3068,13 @@
         "validator-05",
         "validator-06",
         "validator-07",
-        "validator-09",
-        "validator-10"
+        "validator-08",
+        "validator-09"
       ],
       "attempt": 0,
-      "hash": "ee453c37c15848d59952498023f96ec3415d16619fff9011b752aeda3bd52c4e",
+      "hash": "dc7c268f8898950dda060003ed9e8be0d411b0288e5a464288c375b85471b5ec",
       "hour": 12,
-      "previous_hash": "ae464920a9752b0f4ae4a0bd6daa6efd3ee83fa7a7d936611cb3bd42a11163ef",
+      "previous_hash": "3ed07d9ff7f40f73aa94a1ab49612c3af451cf8cd7be9eefe98b94affe24ce27",
       "timestamp": "2026-06-15T12:00:00+02:00",
       "transactions": [
         {
@@ -4022,7 +4022,7 @@
           "hour": 12,
           "market": "aggregator",
           "price_eur_kwh": 0.15738602338542096,
-          "quantity_kwh": 1.2758401189691508,
+          "quantity_kwh": 1.2758401189691517,
           "reward_eur": 0.0,
           "seller_id": "H096",
           "transaction_id": "agg-012-00068"
@@ -4032,7 +4032,7 @@
           "hour": 12,
           "market": "aggregator",
           "price_eur_kwh": 0.1574376408080021,
-          "quantity_kwh": 1.0260171242393705,
+          "quantity_kwh": 1.0260171242393696,
           "reward_eur": 0.0,
           "seller_id": "H017",
           "transaction_id": "agg-012-00069"
@@ -4042,7 +4042,7 @@
           "hour": 12,
           "market": "aggregator",
           "price_eur_kwh": 0.15649176441107537,
-          "quantity_kwh": 1.662810467167595,
+          "quantity_kwh": 1.6628104671675958,
           "reward_eur": 0.0,
           "seller_id": "H017",
           "transaction_id": "agg-012-00070"
@@ -4052,7 +4052,7 @@
           "hour": 12,
           "market": "aggregator",
           "price_eur_kwh": 0.15684226132505175,
-          "quantity_kwh": 5.194241666298788,
+          "quantity_kwh": 5.194241666298787,
           "reward_eur": 0.0,
           "seller_id": "H065",
           "transaction_id": "agg-012-00071"
@@ -4102,7 +4102,7 @@
           "hour": 12,
           "market": "aggregator",
           "price_eur_kwh": 0.1520818456972461,
-          "quantity_kwh": 0.39208242616080424,
+          "quantity_kwh": 0.39208242616080513,
           "reward_eur": 0.0,
           "seller_id": "H065",
           "transaction_id": "agg-012-00076"
@@ -4112,7 +4112,7 @@
           "hour": 12,
           "market": "aggregator",
           "price_eur_kwh": 0.15257860708954077,
-          "quantity_kwh": 1.4629038482955263,
+          "quantity_kwh": 1.4629038482955254,
           "reward_eur": 0.0,
           "seller_id": "H031",
           "transaction_id": "agg-012-00077"
@@ -4122,7 +4122,7 @@
           "hour": 12,
           "market": "aggregator",
           "price_eur_kwh": 0.15231166628177475,
-          "quantity_kwh": 0.46083955701118273,
+          "quantity_kwh": 0.4608395570111836,
           "reward_eur": 0.0,
           "seller_id": "H031",
           "transaction_id": "agg-012-00078"
@@ -4142,7 +4142,7 @@
           "hour": 12,
           "market": "aggregator",
           "price_eur_kwh": 0.15281579263338174,
-          "quantity_kwh": 2.7531975250392495,
+          "quantity_kwh": 2.7531975250392486,
           "reward_eur": 0.0,
           "seller_id": "H010",
           "transaction_id": "agg-012-00080"
@@ -4202,7 +4202,7 @@
           "hour": 12,
           "market": "aggregator",
           "price_eur_kwh": 0.15052003421375515,
-          "quantity_kwh": 8.753074780439338,
+          "quantity_kwh": 8.753074780439341,
           "reward_eur": 0.0,
           "seller_id": "H010",
           "transaction_id": "agg-012-00086"
@@ -4222,7 +4222,7 @@
           "hour": 12,
           "market": "aggregator",
           "price_eur_kwh": 0.15245292567257115,
-          "quantity_kwh": 7.4034954399589985,
+          "quantity_kwh": 7.403495439958995,
           "reward_eur": 0.0,
           "seller_id": "H064",
           "transaction_id": "agg-012-00088"
@@ -4262,7 +4262,7 @@
           "hour": 12,
           "market": "aggregator",
           "price_eur_kwh": 0.1496591404847311,
-          "quantity_kwh": 2.871387254905131,
+          "quantity_kwh": 2.8713872549051347,
           "reward_eur": 0.0,
           "seller_id": "H064",
           "transaction_id": "agg-012-00092"
@@ -4318,15 +4318,15 @@
           "transaction_id": "agg-012-00097"
         }
       ],
-      "validator_id": "validator-08"
+      "validator_id": "validator-10"
     },
     {
       "approvals": [
+        "validator-05",
         "validator-01",
         "validator-02",
         "validator-03",
         "validator-04",
-        "validator-05",
         "validator-06",
         "validator-07",
         "validator-08",
@@ -4334,9 +4334,9 @@
         "validator-10"
       ],
       "attempt": 0,
-      "hash": "010d2f84f37e4f6f402d47881622d40f9cea8fbf398c1391bdc57eade271a5a3",
+      "hash": "2beca9bbd7f6b669fbca32cb4606f4e3ff3ddfc4940b5efe53fc55d98b3c0e40",
       "hour": 13,
-      "previous_hash": "ee453c37c15848d59952498023f96ec3415d16619fff9011b752aeda3bd52c4e",
+      "previous_hash": "dc7c268f8898950dda060003ed9e8be0d411b0288e5a464288c375b85471b5ec",
       "timestamp": "2026-06-15T13:00:00+02:00",
       "transactions": [
         {
@@ -5524,7 +5524,7 @@
           "hour": 13,
           "market": "aggregator",
           "price_eur_kwh": 0.1544137443432156,
-          "quantity_kwh": 1.042498314923821,
+          "quantity_kwh": 1.0424983149238232,
           "reward_eur": 0.0,
           "seller_id": "H074",
           "transaction_id": "agg-013-00094"
@@ -5634,7 +5634,7 @@
           "hour": 13,
           "market": "aggregator",
           "price_eur_kwh": 0.1591960609377323,
-          "quantity_kwh": 1.642075996226323,
+          "quantity_kwh": 1.6420759962263247,
           "reward_eur": 0.0,
           "seller_id": "H080",
           "transaction_id": "agg-013-00105"
@@ -5664,7 +5664,7 @@
           "hour": 13,
           "market": "aggregator",
           "price_eur_kwh": 0.15980669752571594,
-          "quantity_kwh": 0.21138222569989917,
+          "quantity_kwh": 0.2113822256998974,
           "reward_eur": 0.0,
           "seller_id": "H038",
           "transaction_id": "agg-013-00108"
@@ -5680,15 +5680,15 @@
           "transaction_id": "agg-013-00109"
         }
       ],
-      "validator_id": "validator-01"
+      "validator_id": "validator-05"
     },
     {
       "approvals": [
-        "validator-03",
+        "validator-05",
         "validator-01",
         "validator-02",
+        "validator-03",
         "validator-04",
-        "validator-05",
         "validator-06",
         "validator-07",
         "validator-08",
@@ -5696,9 +5696,9 @@
         "validator-10"
       ],
       "attempt": 0,
-      "hash": "c44ee2b692849311279f46afe594bf20ae7250c7934ff6a4fd84285481b1aa3d",
+      "hash": "f5354f4119f31a3af053d04059cf0b10b64ed2a0cae4f5011f76f39f2c199386",
       "hour": 14,
-      "previous_hash": "010d2f84f37e4f6f402d47881622d40f9cea8fbf398c1391bdc57eade271a5a3",
+      "previous_hash": "2beca9bbd7f6b669fbca32cb4606f4e3ff3ddfc4940b5efe53fc55d98b3c0e40",
       "timestamp": "2026-06-15T14:00:00+02:00",
       "transactions": [
         {
@@ -5936,7 +5936,7 @@
           "hour": 14,
           "market": "p2p",
           "price_eur_kwh": 0.18431282763855003,
-          "quantity_kwh": 2.9294831504543333,
+          "quantity_kwh": 2.929483150454333,
           "reward_eur": 0.0,
           "seller_id": "H094",
           "transaction_id": "p2p-014-00023"
@@ -5946,7 +5946,7 @@
           "hour": 14,
           "market": "p2p",
           "price_eur_kwh": 0.18661137833733046,
-          "quantity_kwh": 2.2209897551363986,
+          "quantity_kwh": 2.220989755136398,
           "reward_eur": 0.0,
           "seller_id": "H097",
           "transaction_id": "p2p-014-00024"
@@ -5966,7 +5966,7 @@
           "hour": 14,
           "market": "aggregator",
           "price_eur_kwh": 0.17864349788228628,
-          "quantity_kwh": 1.356530375634179,
+          "quantity_kwh": 1.3565303756341787,
           "reward_eur": 0.0,
           "seller_id": "H023",
           "transaction_id": "agg-014-00001"
@@ -5986,7 +5986,7 @@
           "hour": 14,
           "market": "aggregator",
           "price_eur_kwh": 0.18256277342705907,
-          "quantity_kwh": 2.6494366845075583,
+          "quantity_kwh": 2.649436684507558,
           "reward_eur": 0.0,
           "seller_id": "H087",
           "transaction_id": "agg-014-00003"
@@ -6006,7 +6006,7 @@
           "hour": 14,
           "market": "aggregator",
           "price_eur_kwh": 0.1847865750599571,
-          "quantity_kwh": 2.546235405462996,
+          "quantity_kwh": 2.5462354054629954,
           "reward_eur": 0.0,
           "seller_id": "H070",
           "transaction_id": "agg-014-00005"
@@ -6016,7 +6016,7 @@
           "hour": 14,
           "market": "aggregator",
           "price_eur_kwh": 0.1851254132498787,
-          "quantity_kwh": 15.852070479587672,
+          "quantity_kwh": 15.852070479587676,
           "reward_eur": 0.0,
           "seller_id": "H051",
           "transaction_id": "agg-014-00006"
@@ -6026,7 +6026,7 @@
           "hour": 14,
           "market": "aggregator",
           "price_eur_kwh": 0.18052247036332025,
-          "quantity_kwh": 2.130215469565142,
+          "quantity_kwh": 2.1302154695651385,
           "reward_eur": 0.0,
           "seller_id": "H051",
           "transaction_id": "agg-014-00007"
@@ -6056,7 +6056,7 @@
           "hour": 14,
           "market": "aggregator",
           "price_eur_kwh": 0.18161034683200283,
-          "quantity_kwh": 1.6346830055517558,
+          "quantity_kwh": 1.6346830055517554,
           "reward_eur": 0.0,
           "seller_id": "H083",
           "transaction_id": "agg-014-00010"
@@ -6076,7 +6076,7 @@
           "hour": 14,
           "market": "aggregator",
           "price_eur_kwh": 0.1821466256202574,
-          "quantity_kwh": 1.1380356711802813,
+          "quantity_kwh": 1.1380356711802808,
           "reward_eur": 0.0,
           "seller_id": "H014",
           "transaction_id": "agg-014-00012"
@@ -6096,7 +6096,7 @@
           "hour": 14,
           "market": "aggregator",
           "price_eur_kwh": 0.1828764318384274,
-          "quantity_kwh": 2.8908480667725627,
+          "quantity_kwh": 2.890848066772562,
           "reward_eur": 0.0,
           "seller_id": "H067",
           "transaction_id": "agg-014-00014"
@@ -6106,7 +6106,7 @@
           "hour": 14,
           "market": "aggregator",
           "price_eur_kwh": 0.18296778799207933,
-          "quantity_kwh": 2.532988273099814,
+          "quantity_kwh": 2.5329882730998134,
           "reward_eur": 0.0,
           "seller_id": "H035",
           "transaction_id": "agg-014-00015"
@@ -6116,7 +6116,7 @@
           "hour": 14,
           "market": "aggregator",
           "price_eur_kwh": 0.18299673991023802,
-          "quantity_kwh": 2.97717720533306,
+          "quantity_kwh": 2.977177205333059,
           "reward_eur": 0.0,
           "seller_id": "H063",
           "transaction_id": "agg-014-00016"
@@ -6126,7 +6126,7 @@
           "hour": 14,
           "market": "aggregator",
           "price_eur_kwh": 0.1830950515323513,
-          "quantity_kwh": 2.683770109150008,
+          "quantity_kwh": 2.6837701091500077,
           "reward_eur": 0.0,
           "seller_id": "H053",
           "transaction_id": "agg-014-00017"
@@ -6156,7 +6156,7 @@
           "hour": 14,
           "market": "aggregator",
           "price_eur_kwh": 0.18511960030642527,
-          "quantity_kwh": 3.418442161850373,
+          "quantity_kwh": 3.418442161850372,
           "reward_eur": 0.0,
           "seller_id": "H085",
           "transaction_id": "agg-014-00020"
@@ -6206,7 +6206,7 @@
           "hour": 14,
           "market": "aggregator",
           "price_eur_kwh": 0.17796787725521795,
-          "quantity_kwh": 1.4448368708108796,
+          "quantity_kwh": 1.4448368708108794,
           "reward_eur": 0.0,
           "seller_id": "H013",
           "transaction_id": "agg-014-00025"
@@ -6286,7 +6286,7 @@
           "hour": 14,
           "market": "aggregator",
           "price_eur_kwh": 0.17695080195543936,
-          "quantity_kwh": 2.5291179327113906,
+          "quantity_kwh": 2.52911793271139,
           "reward_eur": 0.0,
           "seller_id": "H054",
           "transaction_id": "agg-014-00033"
@@ -6296,7 +6296,7 @@
           "hour": 14,
           "market": "aggregator",
           "price_eur_kwh": 0.17752127204777685,
-          "quantity_kwh": 2.6319733738905557,
+          "quantity_kwh": 2.6319733738905553,
           "reward_eur": 0.0,
           "seller_id": "H025",
           "transaction_id": "agg-014-00034"
@@ -6336,7 +6336,7 @@
           "hour": 14,
           "market": "aggregator",
           "price_eur_kwh": 0.1782082421334486,
-          "quantity_kwh": 2.1894206847282724,
+          "quantity_kwh": 2.189420684728272,
           "reward_eur": 0.0,
           "seller_id": "H001",
           "transaction_id": "agg-014-00038"
@@ -6346,7 +6346,7 @@
           "hour": 14,
           "market": "aggregator",
           "price_eur_kwh": 0.1782472274262462,
-          "quantity_kwh": 2.661697154007012,
+          "quantity_kwh": 2.6616971540070113,
           "reward_eur": 0.0,
           "seller_id": "H073",
           "transaction_id": "agg-014-00039"
@@ -6376,7 +6376,7 @@
           "hour": 14,
           "market": "aggregator",
           "price_eur_kwh": 0.1803073168719373,
-          "quantity_kwh": 1.4915279410103186,
+          "quantity_kwh": 1.4915279410103177,
           "reward_eur": 0.0,
           "seller_id": "H007",
           "transaction_id": "agg-014-00042"
@@ -6396,7 +6396,7 @@
           "hour": 14,
           "market": "aggregator",
           "price_eur_kwh": 0.18126889993584092,
-          "quantity_kwh": 1.297599599048051,
+          "quantity_kwh": 1.2975995990480504,
           "reward_eur": 0.0,
           "seller_id": "H056",
           "transaction_id": "agg-014-00044"
@@ -6406,7 +6406,7 @@
           "hour": 14,
           "market": "aggregator",
           "price_eur_kwh": 0.18192088284388358,
-          "quantity_kwh": 3.0225405310731523,
+          "quantity_kwh": 3.022540531073152,
           "reward_eur": 0.0,
           "seller_id": "H089",
           "transaction_id": "agg-014-00045"
@@ -6416,7 +6416,7 @@
           "hour": 14,
           "market": "aggregator",
           "price_eur_kwh": 0.18230447606114342,
-          "quantity_kwh": 2.440931602520323,
+          "quantity_kwh": 2.4409316025203225,
           "reward_eur": 0.0,
           "seller_id": "H041",
           "transaction_id": "agg-014-00046"
@@ -6426,7 +6426,7 @@
           "hour": 14,
           "market": "aggregator",
           "price_eur_kwh": 0.18231898097688795,
-          "quantity_kwh": 3.0328085334102437,
+          "quantity_kwh": 3.0328085334102433,
           "reward_eur": 0.0,
           "seller_id": "H009",
           "transaction_id": "agg-014-00047"
@@ -6436,7 +6436,7 @@
           "hour": 14,
           "market": "aggregator",
           "price_eur_kwh": 0.18325485450583212,
-          "quantity_kwh": 3.37259341806546,
+          "quantity_kwh": 3.3725934180654598,
           "reward_eur": 0.0,
           "seller_id": "H044",
           "transaction_id": "agg-014-00048"
@@ -6566,7 +6566,7 @@
           "hour": 14,
           "market": "aggregator",
           "price_eur_kwh": 0.18102688540875966,
-          "quantity_kwh": 1.9999333375565294,
+          "quantity_kwh": 1.999933337556529,
           "reward_eur": 0.0,
           "seller_id": "H076",
           "transaction_id": "agg-014-00061"
@@ -6586,7 +6586,7 @@
           "hour": 14,
           "market": "aggregator",
           "price_eur_kwh": 0.18155333486046293,
-          "quantity_kwh": 1.9489882208732094,
+          "quantity_kwh": 1.948988220873209,
           "reward_eur": 0.0,
           "seller_id": "H058",
           "transaction_id": "agg-014-00063"
@@ -6616,7 +6616,7 @@
           "hour": 14,
           "market": "aggregator",
           "price_eur_kwh": 0.1821038950687261,
-          "quantity_kwh": 3.0865968650266686,
+          "quantity_kwh": 3.086596865026668,
           "reward_eur": 0.0,
           "seller_id": "H046",
           "transaction_id": "agg-014-00066"
@@ -6626,7 +6626,7 @@
           "hour": 14,
           "market": "aggregator",
           "price_eur_kwh": 0.18220552859818273,
-          "quantity_kwh": 2.6950848989982963,
+          "quantity_kwh": 2.695084898998296,
           "reward_eur": 0.0,
           "seller_id": "H100",
           "transaction_id": "agg-014-00067"
@@ -6636,7 +6636,7 @@
           "hour": 14,
           "market": "aggregator",
           "price_eur_kwh": 0.18230057013024364,
-          "quantity_kwh": 1.59067414747167,
+          "quantity_kwh": 1.5906741474716695,
           "reward_eur": 0.0,
           "seller_id": "H052",
           "transaction_id": "agg-014-00068"
@@ -6716,7 +6716,7 @@
           "hour": 14,
           "market": "aggregator",
           "price_eur_kwh": 0.1816899323537242,
-          "quantity_kwh": 2.132044405548809,
+          "quantity_kwh": 2.1320444055488084,
           "reward_eur": 0.0,
           "seller_id": "H026",
           "transaction_id": "agg-014-00076"
@@ -6726,7 +6726,7 @@
           "hour": 14,
           "market": "aggregator",
           "price_eur_kwh": 0.18199207586374339,
-          "quantity_kwh": 2.9478924410120486,
+          "quantity_kwh": 2.9478924410120477,
           "reward_eur": 0.0,
           "seller_id": "H084",
           "transaction_id": "agg-014-00077"
@@ -6736,7 +6736,7 @@
           "hour": 14,
           "market": "aggregator",
           "price_eur_kwh": 0.18226914905999525,
-          "quantity_kwh": 2.296676461408365,
+          "quantity_kwh": 2.2966764614083646,
           "reward_eur": 0.0,
           "seller_id": "H074",
           "transaction_id": "agg-014-00078"
@@ -6746,7 +6746,7 @@
           "hour": 14,
           "market": "aggregator",
           "price_eur_kwh": 0.18233664581900358,
-          "quantity_kwh": 1.0821957419301218,
+          "quantity_kwh": 1.0821957419301214,
           "reward_eur": 0.0,
           "seller_id": "H095",
           "transaction_id": "agg-014-00079"
@@ -6756,7 +6756,7 @@
           "hour": 14,
           "market": "aggregator",
           "price_eur_kwh": 0.18241283091549143,
-          "quantity_kwh": 1.2358274952600743,
+          "quantity_kwh": 1.235827495260077,
           "reward_eur": 0.0,
           "seller_id": "H075",
           "transaction_id": "agg-014-00080"
@@ -6816,7 +6816,7 @@
           "hour": 14,
           "market": "aggregator",
           "price_eur_kwh": 0.1765013470863263,
-          "quantity_kwh": 7.896314707572303,
+          "quantity_kwh": 7.8963147075723,
           "reward_eur": 0.0,
           "seller_id": "H075",
           "transaction_id": "agg-014-00086"
@@ -6826,7 +6826,7 @@
           "hour": 14,
           "market": "aggregator",
           "price_eur_kwh": 0.17657253689576685,
-          "quantity_kwh": 1.348964897600366,
+          "quantity_kwh": 1.3489648976003696,
           "reward_eur": 0.0,
           "seller_id": "H077",
           "transaction_id": "agg-014-00087"
@@ -6856,7 +6856,7 @@
           "hour": 14,
           "market": "aggregator",
           "price_eur_kwh": 0.17417084508015057,
-          "quantity_kwh": 0.21866586624710926,
+          "quantity_kwh": 0.2186658662471057,
           "reward_eur": 0.0,
           "seller_id": "H077",
           "transaction_id": "agg-014-00090"
@@ -6876,7 +6876,7 @@
           "hour": 14,
           "market": "aggregator",
           "price_eur_kwh": 0.17563904875116756,
-          "quantity_kwh": 3.1733407388588355,
+          "quantity_kwh": 3.173340738858835,
           "reward_eur": 0.0,
           "seller_id": "H096",
           "transaction_id": "agg-014-00092"
@@ -6886,7 +6886,7 @@
           "hour": 14,
           "market": "aggregator",
           "price_eur_kwh": 0.17569974378300035,
-          "quantity_kwh": 1.710350115316158,
+          "quantity_kwh": 1.710350115316162,
           "reward_eur": 0.0,
           "seller_id": "H017",
           "transaction_id": "agg-014-00093"
@@ -6916,7 +6916,7 @@
           "hour": 14,
           "market": "aggregator",
           "price_eur_kwh": 0.1754019375727224,
-          "quantity_kwh": 0.5643308663339744,
+          "quantity_kwh": 0.5643308663339696,
           "reward_eur": 0.0,
           "seller_id": "H017",
           "transaction_id": "agg-014-00096"
@@ -6946,7 +6946,7 @@
           "hour": 14,
           "market": "aggregator",
           "price_eur_kwh": 0.1767221212044386,
-          "quantity_kwh": 1.5352548907284926,
+          "quantity_kwh": 1.5352548907284924,
           "reward_eur": 0.0,
           "seller_id": "H047",
           "transaction_id": "agg-014-00099"
@@ -6966,7 +6966,7 @@
           "hour": 14,
           "market": "aggregator",
           "price_eur_kwh": 0.17735705978242522,
-          "quantity_kwh": 1.7060063904836666,
+          "quantity_kwh": 1.7060063904836662,
           "reward_eur": 0.0,
           "seller_id": "H006",
           "transaction_id": "agg-014-00101"
@@ -6976,7 +6976,7 @@
           "hour": 14,
           "market": "aggregator",
           "price_eur_kwh": 0.17893475644245477,
-          "quantity_kwh": 2.3549553074784275,
+          "quantity_kwh": 2.354955307478427,
           "reward_eur": 0.0,
           "seller_id": "H080",
           "transaction_id": "agg-014-00102"
@@ -6986,7 +6986,7 @@
           "hour": 14,
           "market": "aggregator",
           "price_eur_kwh": 0.1792637972604456,
-          "quantity_kwh": 0.05008557789614265,
+          "quantity_kwh": 0.050085577896150646,
           "reward_eur": 0.0,
           "seller_id": "H064",
           "transaction_id": "agg-014-00103"
@@ -7026,7 +7026,7 @@
           "hour": 14,
           "market": "aggregator",
           "price_eur_kwh": 0.17597868784524273,
-          "quantity_kwh": 8.694359660756417,
+          "quantity_kwh": 8.694359660756408,
           "reward_eur": 0.0,
           "seller_id": "H064",
           "transaction_id": "agg-014-00107"
@@ -7036,7 +7036,7 @@
           "hour": 14,
           "market": "aggregator",
           "price_eur_kwh": 0.17604189336283826,
-          "quantity_kwh": 2.545116489899302,
+          "quantity_kwh": 2.5451164898993017,
           "reward_eur": 0.0,
           "seller_id": "H034",
           "transaction_id": "agg-014-00108"
@@ -7076,7 +7076,7 @@
           "hour": 14,
           "market": "aggregator",
           "price_eur_kwh": 0.17809020973411052,
-          "quantity_kwh": 2.5839064225233392,
+          "quantity_kwh": 2.583906422523339,
           "reward_eur": 0.0,
           "seller_id": "H005",
           "transaction_id": "agg-014-00112"
@@ -7092,25 +7092,25 @@
           "transaction_id": "agg-014-00113"
         }
       ],
-      "validator_id": "validator-03"
+      "validator_id": "validator-05"
     },
     {
       "approvals": [
-        "validator-07",
+        "validator-04",
         "validator-01",
         "validator-02",
         "validator-03",
-        "validator-04",
         "validator-05",
         "validator-06",
+        "validator-07",
         "validator-08",
         "validator-09",
         "validator-10"
       ],
       "attempt": 0,
-      "hash": "b1e9364dd22b9bda87c6120b7a7bcd0d967a971016a661e50a64bc460d2e987d",
+      "hash": "ad8815bbff08fd7c6a2bb14d0d56be2affef36e7104e2b8e1034822183013eb6",
       "hour": 15,
-      "previous_hash": "c44ee2b692849311279f46afe594bf20ae7250c7934ff6a4fd84285481b1aa3d",
+      "previous_hash": "f5354f4119f31a3af053d04059cf0b10b64ed2a0cae4f5011f76f39f2c199386",
       "timestamp": "2026-06-15T15:00:00+02:00",
       "transactions": [
         {
@@ -8424,12 +8424,12 @@
           "transaction_id": "agg-015-00106"
         }
       ],
-      "validator_id": "validator-07"
+      "validator_id": "validator-04"
     },
     {
       "approvals": [
-        "validator-01",
         "validator-02",
+        "validator-01",
         "validator-03",
         "validator-04",
         "validator-05",
@@ -8440,9 +8440,9 @@
         "validator-10"
       ],
       "attempt": 0,
-      "hash": "a20b38af2057bbfc69ab20d579d2e40c6dde34e2e73fad36d84df79acd8ccf0c",
+      "hash": "6d936e0efaabe9a8d09c2c942b671b37a775f079e5b873f9fd25be10b8e7f933",
       "hour": 16,
-      "previous_hash": "b1e9364dd22b9bda87c6120b7a7bcd0d967a971016a661e50a64bc460d2e987d",
+      "previous_hash": "ad8815bbff08fd7c6a2bb14d0d56be2affef36e7104e2b8e1034822183013eb6",
       "timestamp": "2026-06-15T16:00:00+02:00",
       "transactions": [
         {
@@ -9190,7 +9190,7 @@
           "hour": 16,
           "market": "aggregator",
           "price_eur_kwh": 0.22234616529366866,
-          "quantity_kwh": 1.1748790342850979,
+          "quantity_kwh": 1.1748790342850977,
           "reward_eur": 0.0,
           "seller_id": "H076",
           "transaction_id": "agg-016-00047"
@@ -9596,7 +9596,7 @@
           "transaction_id": "agg-016-00087"
         }
       ],
-      "validator_id": "validator-01"
+      "validator_id": "validator-02"
     },
     {
       "approvals": [
@@ -9612,9 +9612,9 @@
         "validator-10"
       ],
       "attempt": 0,
-      "hash": "c6d0bd38a23da7a10b85351c15e6a8e2d6667eba96d5284c69ee1af6f18435cf",
+      "hash": "9b121c9da34366e56e7590e214ef932eea73cbb5c78de89c5196428b62e88608",
       "hour": 17,
-      "previous_hash": "a20b38af2057bbfc69ab20d579d2e40c6dde34e2e73fad36d84df79acd8ccf0c",
+      "previous_hash": "6d936e0efaabe9a8d09c2c942b671b37a775f079e5b873f9fd25be10b8e7f933",
       "timestamp": "2026-06-15T17:00:00+02:00",
       "transactions": [
         {
@@ -9632,7 +9632,7 @@
           "hour": 17,
           "market": "p2p",
           "price_eur_kwh": 0.20307714760629553,
-          "quantity_kwh": 2.752712669114775,
+          "quantity_kwh": 2.7527126691147785,
           "reward_eur": 0.0,
           "seller_id": "H004",
           "transaction_id": "p2p-017-00001"
@@ -9702,7 +9702,7 @@
           "hour": 17,
           "market": "p2p",
           "price_eur_kwh": 0.19996483369828819,
-          "quantity_kwh": 2.6572046252303982,
+          "quantity_kwh": 2.6572046252303965,
           "reward_eur": 0.0,
           "seller_id": "H049",
           "transaction_id": "p2p-017-00008"
@@ -9732,7 +9732,7 @@
           "hour": 17,
           "market": "p2p",
           "price_eur_kwh": 0.19925423315509866,
-          "quantity_kwh": 1.7197311573745102,
+          "quantity_kwh": 1.7197311573745067,
           "reward_eur": 0.0,
           "seller_id": "H051",
           "transaction_id": "p2p-017-00011"
@@ -9742,7 +9742,7 @@
           "hour": 17,
           "market": "p2p",
           "price_eur_kwh": 0.20247631421003806,
-          "quantity_kwh": 4.419419259179695,
+          "quantity_kwh": 4.419419259179693,
           "reward_eur": 0.0,
           "seller_id": "H059",
           "transaction_id": "p2p-017-00012"
@@ -9792,7 +9792,7 @@
           "hour": 17,
           "market": "p2p",
           "price_eur_kwh": 0.20625708326944345,
-          "quantity_kwh": 5.902788100616986,
+          "quantity_kwh": 5.902788100616984,
           "reward_eur": 0.0,
           "seller_id": "H071",
           "transaction_id": "p2p-017-00017"
@@ -9812,7 +9812,7 @@
           "hour": 17,
           "market": "p2p",
           "price_eur_kwh": 0.19331594250462392,
-          "quantity_kwh": 0.6368478698472827,
+          "quantity_kwh": 0.6368478698472831,
           "reward_eur": 0.0,
           "seller_id": "H087",
           "transaction_id": "p2p-017-00019"
@@ -9822,7 +9822,7 @@
           "hour": 17,
           "market": "p2p",
           "price_eur_kwh": 0.20177512064202663,
-          "quantity_kwh": 0.026706091147975064,
+          "quantity_kwh": 0.02670609114797462,
           "reward_eur": 0.0,
           "seller_id": "H083",
           "transaction_id": "p2p-017-00020"
@@ -9832,7 +9832,7 @@
           "hour": 17,
           "market": "p2p",
           "price_eur_kwh": 0.20177512064202663,
-          "quantity_kwh": 0.17162301675632674,
+          "quantity_kwh": 0.17162301675632718,
           "reward_eur": 0.0,
           "seller_id": "H083",
           "transaction_id": "p2p-017-00021"
@@ -9842,7 +9842,7 @@
           "hour": 17,
           "market": "p2p",
           "price_eur_kwh": 0.20990695677121785,
-          "quantity_kwh": 1.4750701718855876,
+          "quantity_kwh": 1.475070171885588,
           "reward_eur": 0.0,
           "seller_id": "H085",
           "transaction_id": "p2p-017-00022"
@@ -9852,7 +9852,7 @@
           "hour": 17,
           "market": "p2p",
           "price_eur_kwh": 0.21658487338882904,
-          "quantity_kwh": 3.2893885439302935,
+          "quantity_kwh": 3.28938854393029,
           "reward_eur": 0.0,
           "seller_id": "H086",
           "transaction_id": "p2p-017-00023"
@@ -9872,7 +9872,7 @@
           "hour": 17,
           "market": "p2p",
           "price_eur_kwh": 0.20886930489265962,
-          "quantity_kwh": 41.52194706069938,
+          "quantity_kwh": 41.52194706069937,
           "reward_eur": 0.0,
           "seller_id": "H091",
           "transaction_id": "p2p-017-00025"
@@ -9892,7 +9892,7 @@
           "hour": 17,
           "market": "p2p",
           "price_eur_kwh": 0.21621310052723258,
-          "quantity_kwh": 0.7534434745761619,
+          "quantity_kwh": 0.7534434745761621,
           "reward_eur": 0.0,
           "seller_id": "H097",
           "transaction_id": "p2p-017-00027"
@@ -9902,7 +9902,7 @@
           "hour": 17,
           "market": "aggregator",
           "price_eur_kwh": 0.21008905802662223,
-          "quantity_kwh": 1.8802942894578556,
+          "quantity_kwh": 1.8802942894578538,
           "reward_eur": 0.0,
           "seller_id": "H062",
           "transaction_id": "agg-017-00000"
@@ -9912,7 +9912,7 @@
           "hour": 17,
           "market": "aggregator",
           "price_eur_kwh": 0.21242798641165977,
-          "quantity_kwh": 0.49614973989117317,
+          "quantity_kwh": 0.4961497398911734,
           "reward_eur": 0.0,
           "seller_id": "H039",
           "transaction_id": "agg-017-00001"
@@ -9922,7 +9922,7 @@
           "hour": 17,
           "market": "aggregator",
           "price_eur_kwh": 0.21267318219116205,
-          "quantity_kwh": 2.3148331994472384,
+          "quantity_kwh": 2.3148331994472358,
           "reward_eur": 0.0,
           "seller_id": "H066",
           "transaction_id": "agg-017-00002"
@@ -9932,7 +9932,7 @@
           "hour": 17,
           "market": "aggregator",
           "price_eur_kwh": 0.21409883301595606,
-          "quantity_kwh": 0.9989514748311381,
+          "quantity_kwh": 0.9989514748311383,
           "reward_eur": 0.0,
           "seller_id": "H070",
           "transaction_id": "agg-017-00003"
@@ -9962,7 +9962,7 @@
           "hour": 17,
           "market": "aggregator",
           "price_eur_kwh": 0.21640287753324444,
-          "quantity_kwh": 1.0501929807018033,
+          "quantity_kwh": 1.050192980701798,
           "reward_eur": 0.0,
           "seller_id": "H004",
           "transaction_id": "agg-017-00006"
@@ -9972,7 +9972,7 @@
           "hour": 17,
           "market": "aggregator",
           "price_eur_kwh": 0.2172187851317488,
-          "quantity_kwh": 0.8499765586646421,
+          "quantity_kwh": 0.8499765586646423,
           "reward_eur": 0.0,
           "seller_id": "H067",
           "transaction_id": "agg-017-00007"
@@ -10012,7 +10012,7 @@
           "hour": 17,
           "market": "aggregator",
           "price_eur_kwh": 0.21931834839094966,
-          "quantity_kwh": 1.239292894577427,
+          "quantity_kwh": 1.2392928945774275,
           "reward_eur": 0.0,
           "seller_id": "H002",
           "transaction_id": "agg-017-00011"
@@ -10022,7 +10022,7 @@
           "hour": 17,
           "market": "aggregator",
           "price_eur_kwh": 0.22146894281804652,
-          "quantity_kwh": 0.33663617820807396,
+          "quantity_kwh": 0.3366361782080742,
           "reward_eur": 0.0,
           "seller_id": "H048",
           "transaction_id": "agg-017-00012"
@@ -10032,7 +10032,7 @@
           "hour": 17,
           "market": "aggregator",
           "price_eur_kwh": 0.22169293950553032,
-          "quantity_kwh": 3.6800636899660644,
+          "quantity_kwh": 3.680063689966061,
           "reward_eur": 0.0,
           "seller_id": "H029",
           "transaction_id": "agg-017-00013"
@@ -10042,7 +10042,7 @@
           "hour": 17,
           "market": "aggregator",
           "price_eur_kwh": 0.22519471913507372,
-          "quantity_kwh": 7.223192117129857,
+          "quantity_kwh": 7.223192117129855,
           "reward_eur": 0.0,
           "seller_id": "H037",
           "transaction_id": "agg-017-00014"
@@ -10062,7 +10062,7 @@
           "hour": 17,
           "market": "aggregator",
           "price_eur_kwh": 0.22588017443536998,
-          "quantity_kwh": 0.8365507894485112,
+          "quantity_kwh": 0.8365507894485115,
           "reward_eur": 0.0,
           "seller_id": "H025",
           "transaction_id": "agg-017-00016"
@@ -10072,7 +10072,7 @@
           "hour": 17,
           "market": "aggregator",
           "price_eur_kwh": 0.22588531383976823,
-          "quantity_kwh": 2.221377205457081,
+          "quantity_kwh": 2.2213772054570775,
           "reward_eur": 0.0,
           "seller_id": "H050",
           "transaction_id": "agg-017-00017"
@@ -10082,7 +10082,7 @@
           "hour": 17,
           "market": "aggregator",
           "price_eur_kwh": 0.22658168957411423,
-          "quantity_kwh": 0.8671750304435407,
+          "quantity_kwh": 0.8671750304435409,
           "reward_eur": 0.0,
           "seller_id": "H060",
           "transaction_id": "agg-017-00018"
@@ -10092,7 +10092,7 @@
           "hour": 17,
           "market": "aggregator",
           "price_eur_kwh": 0.22667611696318335,
-          "quantity_kwh": 0.8689713714867262,
+          "quantity_kwh": 0.8689713714867264,
           "reward_eur": 0.0,
           "seller_id": "H001",
           "transaction_id": "agg-017-00019"
@@ -10112,7 +10112,7 @@
           "hour": 17,
           "market": "aggregator",
           "price_eur_kwh": 0.22756262721449294,
-          "quantity_kwh": 26.127833018906202,
+          "quantity_kwh": 26.127833018906188,
           "reward_eur": 0.0,
           "seller_id": "H079",
           "transaction_id": "agg-017-00021"
@@ -10132,7 +10132,7 @@
           "hour": 17,
           "market": "aggregator",
           "price_eur_kwh": 0.2287127381474524,
-          "quantity_kwh": 3.9856401068409504,
+          "quantity_kwh": 3.985640106840947,
           "reward_eur": 0.0,
           "seller_id": "H045",
           "transaction_id": "agg-017-00023"
@@ -10142,7 +10142,7 @@
           "hour": 17,
           "market": "aggregator",
           "price_eur_kwh": 0.22910816296965258,
-          "quantity_kwh": 0.5516805427263952,
+          "quantity_kwh": 0.5516805427263954,
           "reward_eur": 0.0,
           "seller_id": "H007",
           "transaction_id": "agg-017-00024"
@@ -10152,7 +10152,7 @@
           "hour": 17,
           "market": "aggregator",
           "price_eur_kwh": 0.23021316739871067,
-          "quantity_kwh": 0.7978063753925877,
+          "quantity_kwh": 0.7978063753925859,
           "reward_eur": 0.0,
           "seller_id": "H093",
           "transaction_id": "agg-017-00025"
@@ -10172,7 +10172,7 @@
           "hour": 17,
           "market": "aggregator",
           "price_eur_kwh": 0.23142212680397,
-          "quantity_kwh": 0.9230016421552583,
+          "quantity_kwh": 0.9230016421552585,
           "reward_eur": 0.0,
           "seller_id": "H041",
           "transaction_id": "agg-017-00027"
@@ -10182,7 +10182,7 @@
           "hour": 17,
           "market": "aggregator",
           "price_eur_kwh": 0.2314389326002401,
-          "quantity_kwh": 1.3262961013216892,
+          "quantity_kwh": 1.3262961013216896,
           "reward_eur": 0.0,
           "seller_id": "H009",
           "transaction_id": "agg-017-00028"
@@ -10192,7 +10192,7 @@
           "hour": 17,
           "market": "aggregator",
           "price_eur_kwh": 0.23252326153664937,
-          "quantity_kwh": 0.595314630587529,
+          "quantity_kwh": 0.595314630587555,
           "reward_eur": 0.0,
           "seller_id": "H044",
           "transaction_id": "agg-017-00029"
@@ -10202,7 +10202,7 @@
           "hour": 17,
           "market": "aggregator",
           "price_eur_kwh": 0.2307158731472174,
-          "quantity_kwh": 0.8409968759768434,
+          "quantity_kwh": 0.8409968759768174,
           "reward_eur": 0.0,
           "seller_id": "H044",
           "transaction_id": "agg-017-00030"
@@ -10212,7 +10212,7 @@
           "hour": 17,
           "market": "aggregator",
           "price_eur_kwh": 0.2314618160177942,
-          "quantity_kwh": 1.2769355570434033,
+          "quantity_kwh": 1.2769355570434036,
           "reward_eur": 0.0,
           "seller_id": "H068",
           "transaction_id": "agg-017-00031"
@@ -10222,7 +10222,7 @@
           "hour": 17,
           "market": "aggregator",
           "price_eur_kwh": 0.23305710736225776,
-          "quantity_kwh": 0.21057208870304267,
+          "quantity_kwh": 0.2105720887030429,
           "reward_eur": 0.0,
           "seller_id": "H069",
           "transaction_id": "agg-017-00032"
@@ -10232,7 +10232,7 @@
           "hour": 17,
           "market": "aggregator",
           "price_eur_kwh": 0.23359320131834888,
-          "quantity_kwh": 4.161529711138941,
+          "quantity_kwh": 4.161529711138969,
           "reward_eur": 0.0,
           "seller_id": "H027",
           "transaction_id": "agg-017-00033"
@@ -10242,7 +10242,7 @@
           "hour": 17,
           "market": "aggregator",
           "price_eur_kwh": 0.23229850944031133,
-          "quantity_kwh": 0.3198135284970318,
+          "quantity_kwh": 0.3198135284970025,
           "reward_eur": 0.0,
           "seller_id": "H027",
           "transaction_id": "agg-017-00034"
@@ -10252,7 +10252,7 @@
           "hour": 17,
           "market": "aggregator",
           "price_eur_kwh": 0.23335556286639927,
-          "quantity_kwh": 2.973587955553354,
+          "quantity_kwh": 2.9735879555533504,
           "reward_eur": 0.0,
           "seller_id": "H028",
           "transaction_id": "agg-017-00035"
@@ -10262,7 +10262,7 @@
           "hour": 17,
           "market": "aggregator",
           "price_eur_kwh": 0.23358742561370774,
-          "quantity_kwh": 5.662891684047702,
+          "quantity_kwh": 5.662891684047736,
           "reward_eur": 0.0,
           "seller_id": "H081",
           "transaction_id": "agg-017-00036"
@@ -10282,7 +10282,7 @@
           "hour": 17,
           "market": "aggregator",
           "price_eur_kwh": 0.2244282718709305,
-          "quantity_kwh": 26.525776295677446,
+          "quantity_kwh": 26.525776295677403,
           "reward_eur": 0.0,
           "seller_id": "H081",
           "transaction_id": "agg-017-00038"
@@ -10292,7 +10292,7 @@
           "hour": 17,
           "market": "aggregator",
           "price_eur_kwh": 0.22454771324940254,
-          "quantity_kwh": 0.6038358430148582,
+          "quantity_kwh": 0.6038358430148585,
           "reward_eur": 0.0,
           "seller_id": "H076",
           "transaction_id": "agg-017-00039"
@@ -10302,7 +10302,7 @@
           "hour": 17,
           "market": "aggregator",
           "price_eur_kwh": 0.22515767213421323,
-          "quantity_kwh": 0.7868606947675643,
+          "quantity_kwh": 0.7868606947675645,
           "reward_eur": 0.0,
           "seller_id": "H058",
           "transaction_id": "agg-017-00040"
@@ -10312,7 +10312,7 @@
           "hour": 17,
           "market": "aggregator",
           "price_eur_kwh": 0.22576467186334967,
-          "quantity_kwh": 1.0020826507928993,
+          "quantity_kwh": 1.0020826507928997,
           "reward_eur": 0.0,
           "seller_id": "H030",
           "transaction_id": "agg-017-00041"
@@ -10352,7 +10352,7 @@
           "hour": 17,
           "market": "aggregator",
           "price_eur_kwh": 0.22662199433873845,
-          "quantity_kwh": 1.4505075393341684,
+          "quantity_kwh": 1.4505075393341667,
           "reward_eur": 0.0,
           "seller_id": "H003",
           "transaction_id": "agg-017-00045"
@@ -10362,7 +10362,7 @@
           "hour": 17,
           "market": "aggregator",
           "price_eur_kwh": 0.22730750421228188,
-          "quantity_kwh": 0.2498521086131681,
+          "quantity_kwh": 0.2498521086131683,
           "reward_eur": 0.0,
           "seller_id": "H016",
           "transaction_id": "agg-017-00046"
@@ -10372,7 +10372,7 @@
           "hour": 17,
           "market": "aggregator",
           "price_eur_kwh": 0.2274093525866931,
-          "quantity_kwh": 0.08164425310428036,
+          "quantity_kwh": 0.08164425310433876,
           "reward_eur": 0.0,
           "seller_id": "H082",
           "transaction_id": "agg-017-00047"
@@ -10382,7 +10382,7 @@
           "hour": 17,
           "market": "aggregator",
           "price_eur_kwh": 0.22654585719022308,
-          "quantity_kwh": 2.237432321877206,
+          "quantity_kwh": 2.2374323218772076,
           "reward_eur": 0.0,
           "seller_id": "H082",
           "transaction_id": "agg-017-00048"
@@ -10402,7 +10402,7 @@
           "hour": 17,
           "market": "aggregator",
           "price_eur_kwh": 0.2228822760014587,
-          "quantity_kwh": 4.288523351017329,
+          "quantity_kwh": 4.2885233510172664,
           "reward_eur": 0.0,
           "seller_id": "H082",
           "transaction_id": "agg-017-00050"
@@ -10432,7 +10432,7 @@
           "hour": 17,
           "market": "aggregator",
           "price_eur_kwh": 0.2239414499700662,
-          "quantity_kwh": 0.7292860105378727,
+          "quantity_kwh": 0.7292860105378729,
           "reward_eur": 0.0,
           "seller_id": "H074",
           "transaction_id": "agg-017-00053"
@@ -10442,7 +10442,7 @@
           "hour": 17,
           "market": "aggregator",
           "price_eur_kwh": 0.22401965358053605,
-          "quantity_kwh": 0.585900248241466,
+          "quantity_kwh": 0.5859002482414662,
           "reward_eur": 0.0,
           "seller_id": "H095",
           "transaction_id": "agg-017-00054"
@@ -10452,7 +10452,7 @@
           "hour": 17,
           "market": "aggregator",
           "price_eur_kwh": 0.22410792373893887,
-          "quantity_kwh": 6.108803247510951,
+          "quantity_kwh": 6.108803247510948,
           "reward_eur": 0.0,
           "seller_id": "H075",
           "transaction_id": "agg-017-00055"
@@ -10462,7 +10462,7 @@
           "hour": 17,
           "market": "aggregator",
           "price_eur_kwh": 0.2241904062197084,
-          "quantity_kwh": 0.22661404371474458,
+          "quantity_kwh": 0.2266140437147448,
           "reward_eur": 0.0,
           "seller_id": "H077",
           "transaction_id": "agg-017-00056"
@@ -10482,7 +10482,7 @@
           "hour": 17,
           "market": "aggregator",
           "price_eur_kwh": 0.22589150757132168,
-          "quantity_kwh": 1.1578940463195535,
+          "quantity_kwh": 1.1578940463195542,
           "reward_eur": 0.0,
           "seller_id": "H096",
           "transaction_id": "agg-017-00058"
@@ -10492,7 +10492,7 @@
           "hour": 17,
           "market": "aggregator",
           "price_eur_kwh": 0.22596183051269902,
-          "quantity_kwh": 0.6821094746712819,
+          "quantity_kwh": 0.6821094746712824,
           "reward_eur": 0.0,
           "seller_id": "H017",
           "transaction_id": "agg-017-00059"
@@ -10502,7 +10502,7 @@
           "hour": 17,
           "market": "aggregator",
           "price_eur_kwh": 0.22643934319547096,
-          "quantity_kwh": 19.094681822374515,
+          "quantity_kwh": 19.09468182237451,
           "reward_eur": 0.0,
           "seller_id": "H065",
           "transaction_id": "agg-017-00060"
@@ -10522,7 +10522,7 @@
           "hour": 17,
           "market": "aggregator",
           "price_eur_kwh": 0.22749143175578443,
-          "quantity_kwh": 0.18680919782708627,
+          "quantity_kwh": 0.1868091978270865,
           "reward_eur": 0.0,
           "seller_id": "H047",
           "transaction_id": "agg-017-00062"
@@ -10532,7 +10532,7 @@
           "hour": 17,
           "market": "aggregator",
           "price_eur_kwh": 0.22822708914074133,
-          "quantity_kwh": 0.5870391911458079,
+          "quantity_kwh": 0.5870391911458082,
           "reward_eur": 0.0,
           "seller_id": "H006",
           "transaction_id": "agg-017-00063"
@@ -10542,7 +10542,7 @@
           "hour": 17,
           "market": "aggregator",
           "price_eur_kwh": 0.23005505209560367,
-          "quantity_kwh": 1.0716360346590512,
+          "quantity_kwh": 1.0716360346590514,
           "reward_eur": 0.0,
           "seller_id": "H080",
           "transaction_id": "agg-017-00064"
@@ -10552,7 +10552,7 @@
           "hour": 17,
           "market": "aggregator",
           "price_eur_kwh": 0.23043628788139384,
-          "quantity_kwh": 1.977813138960137,
+          "quantity_kwh": 1.9778131389601352,
           "reward_eur": 0.0,
           "seller_id": "H064",
           "transaction_id": "agg-017-00065"
@@ -10562,7 +10562,7 @@
           "hour": 17,
           "market": "aggregator",
           "price_eur_kwh": 0.23050951954096102,
-          "quantity_kwh": 1.1190624751532354,
+          "quantity_kwh": 1.1190624751532356,
           "reward_eur": 0.0,
           "seller_id": "H034",
           "transaction_id": "agg-017-00066"
@@ -10572,7 +10572,7 @@
           "hour": 17,
           "market": "aggregator",
           "price_eur_kwh": 0.23130867607600875,
-          "quantity_kwh": 0.4407733995203038,
+          "quantity_kwh": 0.44077339952030403,
           "reward_eur": 0.0,
           "seller_id": "H033",
           "transaction_id": "agg-017-00067"
@@ -10602,7 +10602,7 @@
           "hour": 17,
           "market": "aggregator",
           "price_eur_kwh": 0.23315322137055958,
-          "quantity_kwh": 4.087953506862117,
+          "quantity_kwh": 4.087953506862116,
           "reward_eur": 0.0,
           "seller_id": "H036",
           "transaction_id": "agg-017-00070"
@@ -10612,9 +10612,9 @@
     },
     {
       "approvals": [
+        "validator-03",
         "validator-01",
         "validator-02",
-        "validator-03",
         "validator-04",
         "validator-05",
         "validator-06",
@@ -10624,9 +10624,9 @@
         "validator-10"
       ],
       "attempt": 0,
-      "hash": "c69f1e32940c5549dcaeec44f8afa5416e847dfb9f5e48669501fe74748dd870",
+      "hash": "fe272072b77bd26bc7f2800623f4f81f52632ea2c2d40263335055b2e7a04eb7",
       "hour": 18,
-      "previous_hash": "c6d0bd38a23da7a10b85351c15e6a8e2d6667eba96d5284c69ee1af6f18435cf",
+      "previous_hash": "9b121c9da34366e56e7590e214ef932eea73cbb5c78de89c5196428b62e88608",
       "timestamp": "2026-06-15T18:00:00+02:00",
       "transactions": [
         {
@@ -11100,12 +11100,12 @@
           "transaction_id": "agg-018-00020"
         }
       ],
-      "validator_id": "validator-01"
+      "validator_id": "validator-03"
     },
     {
       "approvals": [
-        "validator-02",
         "validator-01",
+        "validator-02",
         "validator-03",
         "validator-04",
         "validator-05",
@@ -11116,9 +11116,9 @@
         "validator-10"
       ],
       "attempt": 0,
-      "hash": "516404e347f001449af517b7cec98b84330bbd524b37e3df31c40e91a700eb15",
+      "hash": "049c249971b73563c8fb02740105e8061a55f64673b60a0c1c9962d0b418c24f",
       "hour": 19,
-      "previous_hash": "c69f1e32940c5549dcaeec44f8afa5416e847dfb9f5e48669501fe74748dd870",
+      "previous_hash": "fe272072b77bd26bc7f2800623f4f81f52632ea2c2d40263335055b2e7a04eb7",
       "timestamp": "2026-06-15T19:00:00+02:00",
       "transactions": [
         {
@@ -11166,7 +11166,7 @@
           "hour": 19,
           "market": "p2p",
           "price_eur_kwh": 0.22314553739335657,
-          "quantity_kwh": 3.7450265543006642,
+          "quantity_kwh": 3.7450265543006678,
           "reward_eur": 0.0,
           "seller_id": "H091",
           "transaction_id": "p2p-019-00004"
@@ -11196,7 +11196,7 @@
           "hour": 19,
           "market": "aggregator",
           "price_eur_kwh": 0.25286725118545395,
-          "quantity_kwh": 7.274382822782647,
+          "quantity_kwh": 7.274382822782648,
           "reward_eur": 0.0,
           "seller_id": "H081",
           "transaction_id": "agg-019-00002"
@@ -11206,13 +11206,13 @@
           "hour": 19,
           "market": "aggregator",
           "price_eur_kwh": 0.2598522819904051,
-          "quantity_kwh": 4.203603637151133,
+          "quantity_kwh": 4.203603637151134,
           "reward_eur": 0.0,
           "seller_id": "H065",
           "transaction_id": "agg-019-00003"
         }
       ],
-      "validator_id": "validator-02"
+      "validator_id": "validator-01"
     },
     {
       "approvals": [
@@ -11228,9 +11228,9 @@
         "validator-10"
       ],
       "attempt": 0,
-      "hash": "d51b8cf07c546a6644f179948549f5d2304fd8897218914ce9606393f14f59e1",
+      "hash": "c1086b70996ea8eaf57599d4a36e08076560f00ba0288648e4a14b5e91d359c4",
       "hour": 20,
-      "previous_hash": "516404e347f001449af517b7cec98b84330bbd524b37e3df31c40e91a700eb15",
+      "previous_hash": "049c249971b73563c8fb02740105e8061a55f64673b60a0c1c9962d0b418c24f",
       "timestamp": "2026-06-15T20:00:00+02:00",
       "transactions": [
         {
@@ -11238,7 +11238,7 @@
           "hour": 20,
           "market": "p2p",
           "price_eur_kwh": 0.2260600934069929,
-          "quantity_kwh": 0.5598625350812054,
+          "quantity_kwh": 0.5598625350812072,
           "reward_eur": 0.0,
           "seller_id": "H091",
           "transaction_id": "p2p-020-00000"
@@ -11248,7 +11248,7 @@
           "hour": 20,
           "market": "aggregator",
           "price_eur_kwh": 0.25647489316419536,
-          "quantity_kwh": 0.218809570894273,
+          "quantity_kwh": 0.21880957089427433,
           "reward_eur": 0.0,
           "seller_id": "H081",
           "transaction_id": "agg-020-00000"
@@ -11258,66 +11258,66 @@
     },
     {
       "approvals": [
-        "validator-08",
+        "validator-05",
         "validator-01",
         "validator-02",
         "validator-03",
         "validator-04",
-        "validator-05",
         "validator-06",
         "validator-07",
+        "validator-08",
         "validator-09",
         "validator-10"
       ],
       "attempt": 0,
-      "hash": "594a01ca28da6a68334e812799b1d71f230582c91863740e793f05b33d542dfc",
+      "hash": "f1e9b41d28398f370e3cc5f69a480e16017955efd4974d0c4ebb778a90b51d9b",
       "hour": 21,
-      "previous_hash": "d51b8cf07c546a6644f179948549f5d2304fd8897218914ce9606393f14f59e1",
+      "previous_hash": "c1086b70996ea8eaf57599d4a36e08076560f00ba0288648e4a14b5e91d359c4",
       "timestamp": "2026-06-15T21:00:00+02:00",
       "transactions": [],
-      "validator_id": "validator-08"
+      "validator_id": "validator-05"
     },
     {
       "approvals": [
-        "validator-02",
+        "validator-06",
         "validator-01",
+        "validator-02",
         "validator-03",
         "validator-04",
         "validator-05",
-        "validator-06",
         "validator-07",
         "validator-08",
         "validator-09",
         "validator-10"
       ],
       "attempt": 0,
-      "hash": "5d124b80c71a1722eee3e921db95712eed55aa245d4ee534c971877e8c5a5799",
+      "hash": "e39b8c4c2c2f13fc2bbdd29c4478368cdb73ac75acd6bf45b5d2f2ea6f3c100d",
       "hour": 22,
-      "previous_hash": "594a01ca28da6a68334e812799b1d71f230582c91863740e793f05b33d542dfc",
+      "previous_hash": "f1e9b41d28398f370e3cc5f69a480e16017955efd4974d0c4ebb778a90b51d9b",
       "timestamp": "2026-06-15T22:00:00+02:00",
       "transactions": [],
-      "validator_id": "validator-02"
+      "validator_id": "validator-06"
     },
     {
       "approvals": [
-        "validator-08",
+        "validator-04",
         "validator-01",
         "validator-02",
         "validator-03",
-        "validator-04",
         "validator-05",
         "validator-06",
         "validator-07",
+        "validator-08",
         "validator-09",
         "validator-10"
       ],
       "attempt": 0,
-      "hash": "5fd2293e882549a3c14182ce6b7d390e7a5aeee1f024c5a05e66c8f83cf8ab24",
+      "hash": "6a5a5c0d1ad34728dc432acd65d0f88b035c0ac9d2897e6ccc243b143d976b47",
       "hour": 23,
-      "previous_hash": "5d124b80c71a1722eee3e921db95712eed55aa245d4ee534c971877e8c5a5799",
+      "previous_hash": "e39b8c4c2c2f13fc2bbdd29c4478368cdb73ac75acd6bf45b5d2f2ea6f3c100d",
       "timestamp": "2026-06-15T23:00:00+02:00",
       "transactions": [],
-      "validator_id": "validator-08"
+      "validator_id": "validator-04"
     }
   ],
   "final_stakes": {

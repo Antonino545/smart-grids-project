@@ -150,8 +150,7 @@
     "experiment": {
       "batteries_enabled": true,
       "battery_strategy": "p2p_priority",
-      "regulation_enabled": false,
-      "regulator_overrides": {}
+      "regulation_enabled": false
     },
     "forecast": {
       "clear_sky_transmittance": 0.66,
@@ -234,7 +233,7 @@
       "timestep_hours": 1.0
     }
   },
-  "input_sha256": "6e0b87864adc0bb228f2c61f5af30d8d59878f04ad27ccc73e98e0c9eb4aa65d",
+  "input_sha256": "c50662c6f421aaeb5cd1146c3e37f20e157add51cc0cc2cfd45d46fbb29738c6",
   "input_sources": {
     "demand_source": [
       "synthetic_building_profile",
@@ -259,15 +258,15 @@
     "blockchain_valid": true,
     "community_including_regulator_net_cost_eur": 4468.0478964911445,
     "demand_kwh": 28885.450765056947,
-    "energy_reconciliation_error_kwh": 1.5916157281026244e-12,
+    "energy_reconciliation_error_kwh": 1.5347723092418164e-12,
     "external_grid_net_cost_eur": 4468.0478964911445,
     "financial_reconciliation_error_eur": 0.0,
-    "grid_exports_kwh": 46.302998984334096,
+    "grid_exports_kwh": 46.3029989843341,
     "grid_imports_kwh": 14902.753588100684,
     "household_net_cost_eur": 4468.0478964911445,
     "p2p_energy_kwh": 891.3105549976704,
     "p2p_share_pct": 18.76660812636531,
-    "p2p_to_grid_exports_ratio": 19.24952107960073,
+    "p2p_to_grid_exports_ratio": 19.249521079600726,
     "p2p_transaction_count": 313,
     "pv_direct_self_consumption_kwh": 9455.717493436323,
     "pv_generation_kwh": 14205.166882457579,

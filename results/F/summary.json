@@ -150,8 +150,7 @@
     "experiment": {
       "batteries_enabled": true,
       "battery_strategy": "p2p_priority",
-      "regulation_enabled": true,
-      "regulator_overrides": {}
+      "regulation_enabled": true
     },
     "forecast": {
       "clear_sky_transmittance": 0.66,
@@ -234,7 +233,7 @@
       "timestep_hours": 1.0
     }
   },
-  "input_sha256": "c3078b7e72412154377c8b7df238038328b233b9c9b9151f65a059a73ec4e40d",
+  "input_sha256": "0b12fcba9568c0b3b5c4aa1c400101f366c37cfd48fe4f6bac7d4e6627c680fc",
   "input_sources": {
     "demand_source": [
       "synthetic_building_profile"
@@ -248,8 +247,8 @@
   },
   "metrics": {
     "active_battery_count": 55,
-    "aggregator_energy_kwh": 1616.3774821682116,
-    "battery_charge_kwh": 652.4537161406461,
+    "aggregator_energy_kwh": 1616.3774821682114,
+    "battery_charge_kwh": 652.453716140646,
     "battery_discharge_kwh": 554.9625158658175,
     "battery_final_stored_kwh": 333.65996100117417,
     "battery_initial_stored_kwh": 298.0,
@@ -261,12 +260,12 @@
     "energy_reconciliation_error_kwh": -1.8829382497642655e-12,
     "external_grid_net_cost_eur": 4449.857028747784,
     "financial_reconciliation_error_eur": 9.094947017729282e-13,
-    "grid_exports_kwh": 68.85209952302233,
+    "grid_exports_kwh": 68.85209952302232,
     "grid_imports_kwh": 14846.627182397218,
     "household_net_cost_eur": 4545.3725968688705,
     "p2p_energy_kwh": 2681.9612349058307,
     "p2p_share_pct": 53.42930594814631,
-    "p2p_to_grid_exports_ratio": 38.95249750530924,
+    "p2p_to_grid_exports_ratio": 38.952497505309246,
     "p2p_transaction_count": 950,
     "pv_direct_self_consumption_kwh": 9185.522349719868,
     "pv_generation_kwh": 14205.166882457579,

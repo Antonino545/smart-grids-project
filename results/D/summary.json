@@ -150,8 +150,7 @@
     "experiment": {
       "batteries_enabled": false,
       "battery_strategy": "self_consumption_first",
-      "regulation_enabled": true,
-      "regulator_overrides": {}
+      "regulation_enabled": true
     },
     "forecast": {
       "clear_sky_transmittance": 0.66,
@@ -234,7 +233,7 @@
       "timestep_hours": 1.0
     }
   },
-  "input_sha256": "c3078b7e72412154377c8b7df238038328b233b9c9b9151f65a059a73ec4e40d",
+  "input_sha256": "0b12fcba9568c0b3b5c4aa1c400101f366c37cfd48fe4f6bac7d4e6627c680fc",
   "input_sources": {
     "demand_source": [
       "synthetic_building_profile"
@@ -274,7 +273,7 @@
     "regulator_fee_revenue_eur": 154.69532932131014,
     "regulator_initial_funds_eur": 0.0,
     "regulator_refund_eur": 0,
-    "regulator_remaining_funds_eur": 100.67758997786349,
+    "regulator_remaining_funds_eur": 100.67758997786348,
     "regulator_reward_expenditure_eur": 54.01773934344677,
     "surplus_available_after_self_balancing_kwh": 5019.644532737711
   },
