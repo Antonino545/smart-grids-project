@@ -27,9 +27,8 @@ class Block:
 
     def calculate_hash(self) -> str:
         """Hash every field except the hash itself and the approvals, which are given after hashing."""
-        payload = asdict(self)
-        del payload["hash"]
-        del payload["approvals"]
+        payload = {"hour": self.hour, "timestamp": self.timestamp, "previous_hash": self.previous_hash,
+                   "transactions": self.transactions, "validator_id": self.validator_id, "attempt": self.attempt}
         encoded = json.dumps(payload, sort_keys=True, separators=(",", ":"), allow_nan=False).encode()
         return hashlib.sha256(encoded).hexdigest()
 

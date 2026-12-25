@@ -22,6 +22,7 @@ class CashMovement:
 class Ledger:
     def __init__(self) -> None:
         self.movements: list[CashMovement] = []
+        self._amounts: dict[str, list[float]] = {}  # signed movements of each account
 
     def transfer(self, hour: int, kind: str, payer: str, payee: str,
                  amount_eur: float, transaction_id: str) -> None:
@@ -29,6 +30,8 @@ class Ledger:
             raise ValueError("Invalid cash transfer.")
         self.movements.append(CashMovement(
             f"cash-{len(self.movements):07d}", hour, kind, payer, payee, amount_eur, transaction_id))
+        self._amounts.setdefault(payer, []).append(-amount_eur)
+        self._amounts.setdefault(payee, []).append(amount_eur)
 
     def record_trade(self, transaction: Transaction) -> None:
         self.transfer(transaction.hour, transaction.market, transaction.buyer_id,
@@ -40,12 +43,17 @@ class Ledger:
                           transaction.reward_eur, transaction.transaction_id)
 
     def balance(self, account: str) -> float:
-        return sum((m.amount_eur if m.payee == account else 0)
-                   - (m.amount_eur if m.payer == account else 0) for m in self.movements)
+        return sum(self._amounts.get(account, ()))
 
     def verify(self) -> None:
-        accounts = {m.payer for m in self.movements} | {m.payee for m in self.movements}
-        if abs(sum(self.balance(account) for account in accounts)) > 1e-7:
+        # Rebuild the accounts from the journal, so the per-account lists are checked too.
+        rebuilt: dict[str, list[float]] = {}
+        for m in self.movements:
+            rebuilt.setdefault(m.payer, []).append(-m.amount_eur)
+            rebuilt.setdefault(m.payee, []).append(m.amount_eur)
+        if rebuilt != self._amounts:
+            raise ValueError("Account balances disagree with the cash journal.")
+        if abs(sum(self.balance(account) for account in rebuilt)) > 1e-7:
             raise ValueError("Cash ledger does not conserve money.")
 
     def as_dicts(self) -> list[dict]:

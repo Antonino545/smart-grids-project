@@ -1,6 +1,6 @@
 """Shared market records; positive balances sell, negative balances buy."""
 
-from dataclasses import asdict, dataclass
+from dataclasses import dataclass
 from math import isfinite
 
 from src.config import MarketSettings
@@ -46,7 +46,7 @@ class Transaction:
         return self.quantity_kwh * self.price_eur_kwh
 
     def as_dict(self) -> dict:
-        return asdict(self)
+        return {name: getattr(self, name) for name in self.__dataclass_fields__}
 
 
 def make_offer(household: Household, balance_kwh: float, reference_price: float,

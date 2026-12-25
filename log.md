@@ -2,6 +2,23 @@
 
 Code changes only (no results, docs or report). Newest first.
 
+## 2026-12-26 — Seven-day runs and faster simulation
+
+**Why.** The slides now show one week. The price forecast was computed once at the start, and long runs were slow because the same records were scanned again and again.
+
+**Files.**
+- `presets/week.json` — new. 168 hours, 11-17 May. May instead of June because lessons in Piedmont end around 10 June, while the model keeps schools open on weekdays. No holidays; sunlight close to the May average.
+- `src/forecasting.py` — with the price-year file, a new forecast is made every midnight from the previous 14 days.
+- `src/output.py`, `src/ledger.py`, `scripts/verify_results.py` — records are grouped once instead of rescanned.
+- `src/market.py`, `src/blockchain.py` — records are built directly instead of deep-copied.
+- `src/simulator.py` — validators still check every block when it is minted; the whole chain is replayed once at the end instead of every hour.
+- `src/experiments.py` — runs longer than one day use one process per scenario.
+- `docs/smart_grids_team_guide/main.tex` — new section on the May week; code excerpts and validation text updated.
+
+**Checked.** Week: 212 s to 15 s; its verification: 402 s to 2 s. All numeric outputs are identical to the slow version, and the one-day results are unchanged. All six week scenarios pass `verify_results.py`, which still rejects an altered payment.
+
+**May and June differ.** Without the regulator the P2P share is 39% in the May week and 18% in the June week. In May the midday reference price (0.035-0.048 EUR/kWh) is below the 0.06 floor, so bids and offers meet at the floor. The May week with June prices gives 18% again. With the regulator the share is 66% in May and 63% in June.
+
 ## 2026-12-25 — Home consumption and prices from 2025 data
 
 **Why.** Home demand and price history were synthetic. They now come from ARERA (province of Turin) and from the GME day-ahead market (NORD zone).

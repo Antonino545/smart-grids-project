@@ -83,6 +83,13 @@ def _unique_mapping(rows, key_function, value_field):
     return result
 
 
+def _price_history(price_year: PriceYear, day_start: datetime, days: int) -> list[tuple[datetime, float]]:
+    """Hourly prices of the `days` days before `day_start`."""
+    moments = [day_start - timedelta(days=day) + timedelta(hours=hour)
+               for day in range(1, days + 1) for hour in range(24)]
+    return [(moment, price_year.at(moment)) for moment in moments]
+
+
 def generate_inputs(households: list[Household], settings: SimulationSettings,
                     forecast: ForecastSettings | None = None) -> list[HourlyInput]:
     forecast = forecast or ForecastSettings()
@@ -104,12 +111,13 @@ def generate_inputs(households: list[Household], settings: SimulationSettings,
                                  "site and run: python scripts/extract_gme_prices.py Anno2025.zip")
             price_year = PriceYear(forecast.price_year_csv)
             price_source = f"{Path(forecast.price_year_csv).stem}_hourly_mean"
+        if price_year is not None:
+            history = _price_history(price_year, start, forecast.historical_days)
         for day in range(1, forecast.historical_days + 1):
+            if price_year is not None:
+                break
             for hour in range(24):
                 timestamp = start - timedelta(days=day) + timedelta(hours=hour)
-                if price_year is not None:
-                    history.append((timestamp, price_year.at(timestamp)))
-                    continue
                 price = (forecast.price_base_eur_kwh
                          + forecast.price_amplitude_eur_kwh * sin((hour - 14) * pi / 12)
                          + rng.uniform(-forecast.historical_price_noise_eur_kwh, forecast.historical_price_noise_eur_kwh))
@@ -117,6 +125,7 @@ def generate_inputs(households: list[Household], settings: SimulationSettings,
     if len({timestamp for timestamp, _ in history}) != len(history):
         raise ValueError("Duplicate historical price timestamp.")
     prices = hourly_price_forecast(history, start)
+    forecast_date = start.date()
     weather = None if not forecast.weather_csv else _unique_mapping(
         _read_csv(forecast.weather_csv), lambda r: parse_timestamp(r["timestamp"]), "irradiance_w_m2")
     epw = None
@@ -137,6 +146,11 @@ def generate_inputs(households: list[Household], settings: SimulationSettings,
         # Advance absolute time so DST transitions do not duplicate/miss instants.
         timestamp = (start.astimezone(timezone.utc) + timedelta(hours=hour)).astimezone(start.tzinfo)
         clock_hour = timestamp.hour
+        # Longer runs: a new forecast every midnight, from the days before that midnight only.
+        if not forecast.historical_prices_csv and price_year is not None and timestamp.date() != forecast_date:
+            forecast_date = timestamp.date()
+            prices = hourly_price_forecast(
+                _price_history(price_year, timestamp, forecast.historical_days), timestamp)
         # One shared sky per hour: EPW radiation (default), horizontal irradiance (CSV) or cloud factor (synthetic).
         # Synthetic skies draw one factor per day and add a small hourly change, so a sunny
         # day does not jump between clear and cloudy from one hour to the next.

@@ -61,7 +61,7 @@ F & 55 owners & On & P2P before charging \\ \addlinespace[3pt]
 \subsection*{Actual result for the new community}
 \par\medskip
 
-With storage, regulation changes P2P energy from \textbf{675.749 to 2,469.765 kWh}, and its share from 19.667\% to 71.879\%. Cost effects differ by scenario and accounting boundary; all values below come from the recorded execution.
+With storage, regulation changes P2P energy from \textbf{675.749 to 2,469.765 kWh}, and its share from 19.667\% to 71.879\%. Cost effects differ by scenario and accounting boundary; all values below come from the recorded execution. These numbers are for one day, 15 June. The slides show the week 11--17 May, in section \ref{sec:week}.
 \par\medskip
 
 \textbf{Evidence boundary:} weather, home consumption and price history are real 2025 data: Open-Meteo reanalysis for Turin, ARERA mean hourly consumption for the province of Turin, and day-ahead prices of the Italy North zone. Building geometry and the demand of supermarkets and schools (83\% of the total) are engineering assumptions, not measured data. This mixed community is a new experiment and cannot be treated as a like-for-like improvement over the previous residential-only community.
@@ -187,7 +187,7 @@ The area is Turin (45.07 N, 7.686 E, 240 m). Sunlight comes from the file \nolin
 PV kWh = installed kW x panel irradiance / 1000 x performance factor x hourly duration, capped at installed capacity. Nighttime production is zero.
 \end{lstlisting}
 
-Performance factor 0.75 = PVGIS June output / panel irradiance for Turin (4.87 / 6.54 kWh), covering cable/inverter losses (14\%), hot-module losses and reflection. The June 2025 weather gives 4.82 kWh per installed kW per day on a 20 deg tilt, close to the PVGIS long-term value (4.87); 15 June gives 4.69. The optimum fixed tilt in Turin is 40 deg (1,368 kWh/kW per year), but in June flatter panels yield slightly more, and flat-roof racks at 10-15 deg allow closer rows. The default day starts 15 June 2026 at UTC+02:00. Reference prices use only pre-start hourly observations: the Italy North day-ahead prices of 1-14 June 2025, averaged by clock hour (source: Gestore dei Mercati Energetici S.p.A., NORD zone). Forecast adapters reject missing coverage, duplicate keys and non-finite inputs.
+Performance factor 0.75 = PVGIS June output / panel irradiance for Turin (4.87 / 6.54 kWh), covering cable/inverter losses (14\%), hot-module losses and reflection. The June 2025 weather gives 4.82 kWh per installed kW per day on a 20 deg tilt, close to the PVGIS long-term value (4.87); 15 June gives 4.69. The optimum fixed tilt in Turin is 40 deg (1,368 kWh/kW per year), but in June flatter panels yield slightly more, and flat-roof racks at 10-15 deg allow closer rows. The default day starts 15 June 2026 at UTC+02:00. Reference prices use only earlier hourly observations: the Italy North day-ahead prices of 1-14 June 2025, averaged by clock hour (source: Gestore dei Mercati Energetici S.p.A., NORD zone). In runs longer than one day the forecast is made again every midnight from the previous 14 days. Forecast adapters reject missing coverage, duplicate keys and non-finite inputs.
 \par\medskip
 
 \clearpage
@@ -383,13 +383,56 @@ The simulator requires Python 3.11+ and was exercised on Python 3.14.10. Use --c
 \subsection*{Scope and evidence}
 \par\medskip
 
-The model has no physical feeder limits, voltage/power-flow equations, land parcels, weather-sensitive HVAC, holiday/term calendar, battery aging or investment analysis. Hourly energy settlement and aggregate building meters are simplifying choices. A single simulated day supports a demonstration, not a statistical or real-world performance claim. The presentation slides are prepared separately; ZIP packaging remains to be done.
+The model has no physical feeder limits, voltage/power-flow equations, land parcels, weather-sensitive HVAC, holiday/term calendar, battery aging or investment analysis. Hourly energy settlement and aggregate building meters are simplifying choices. One simulated day, or the week in section \ref{sec:week}, supports a demonstration, not a statistical or real-world performance claim. The presentation slides are prepared separately; ZIP packaging remains to be done.
 \par\medskip
 
 {\small Sources: supplied project brief and accepted building-meter revision; src/config.py; docs/building\_model.md; results/comparison.json and saved chart data.\par}
 \par\medskip
 
 {\small Input SHA-256: \texttt{0b12fcba\allowbreak{}9568c0b3\allowbreak{}b5c4aa1c\allowbreak{}400101f3\allowbreak{}66c37cfd\allowbreak{}48fe4f6b\allowbreak{}ac7d4e66\allowbreak{}27c680fc}\par}
+\par\medskip
+
+\clearpage
+
+\section{The seven-day run: 11--17 May}\label{sec:week}
+\par\medskip
+
+The presentation uses a full week, Monday 11 to Sunday 17 May 2026, with the 2025 data of the same dates. May is used because the model keeps schools open on weekdays, while in Piedmont lessons end around 10 June. The week has no public holidays and its sunlight is close to the May average. The community, tariffs and rules are the same as in the one-day run.
+\par\medskip
+
+\begin{lstlisting}
+python main.py --config presets/week.json --include-priority --output results/week
+python scripts/verify_results.py results/week
+\end{lstlisting}
+
+\begingroup\small
+\begin{longtable}{>{\RaggedRight\arraybackslash}p{\dimexpr0.10\linewidth-2\tabcolsep\relax}>{\RaggedRight\arraybackslash}p{\dimexpr0.15\linewidth-2\tabcolsep\relax}>{\RaggedRight\arraybackslash}p{\dimexpr0.15\linewidth-2\tabcolsep\relax}>{\RaggedRight\arraybackslash}p{\dimexpr0.15\linewidth-2\tabcolsep\relax}>{\RaggedRight\arraybackslash}p{\dimexpr0.15\linewidth-2\tabcolsep\relax}>{\RaggedRight\arraybackslash}p{\dimexpr0.15\linewidth-2\tabcolsep\relax}>{\RaggedRight\arraybackslash}p{\dimexpr0.15\linewidth-2\tabcolsep\relax}}
+\toprule
+\textbf{Scenario} & \textbf{P2P kWh} & \textbf{P2P share} & \textbf{Imports kWh} & \textbf{Exports kWh} & \textbf{Meters EUR} & \textbf{Meters + regulator EUR} \\ \midrule
+\endhead
+A & 10,805 & 39.1\% & 94,152 & 2,120 & 28,118 & 28,118 \\ \addlinespace[3pt]
+B & 18,118 & 65.6\% & 94,152 & 2,120 & 28,719 & 28,118 \\ \addlinespace[3pt]
+C & 12,899 & 39.1\% & 94,731 & 3,597 & 28,203 & 28,203 \\ \addlinespace[3pt]
+D & 21,929 & 66.5\% & 94,731 & 3,597 & 28,748 & 28,203 \\ \addlinespace[3pt]
+E & 12,813 & 38.9\% & 94,149 & 2,306 & 28,106 & 28,106 \\ \addlinespace[3pt]
+F & 21,827 & 66.2\% & 93,451 & 1,939 & 28,436 & 27,919 \\ \addlinespace[3pt]
+\bottomrule
+\end{longtable}
+\endgroup
+
+\textbf{F is the cheapest, but not by much.} With the regulator included it costs 0.7\% less than A. It also has the lowest imports and exports.
+\par\medskip
+
+\textbf{The regulator raises P2P, not savings.} P2P energy grows about 1.7 times (A to B, C to D, E to F). A and B still cost the same: the regulator changes who trades with whom, not how much is bought from the grid.
+\par\medskip
+
+\textbf{Prices explain the high share without the regulator.} During the week the midday forecast (mean of the previous 14 days) is EUR 0.035--0.048/kWh, below the minimum offer of EUR 0.06. Bids and asks are both raised to the minimum, so they match. The same May week with the prices of 1--14 June gives 18.3\% in A instead of 39.1\%, while B stays at 64.6\%.
+\par\medskip
+
+\textbf{Weekend.} Demand is about 13\% lower on Saturday and Sunday, because schools are closed and supermarkets use less.
+\par\medskip
+
+\textbf{Limits.} It is one week. Supermarkets (76\%) and schools (8\%) are still estimated. The 0.75 performance factor comes from June, so May output may be slightly underestimated because panels are cooler. All six scenarios pass \nolinkurl{scripts/verify_results.py}.
 \par\medskip
 
 \clearpage
@@ -1107,7 +1150,7 @@ if not (self.grid_export_tariff_eur_kwh <= self.minimum_offer_eur_kwh
 A scenario is only three switches: batteries on or off, regulation on or off, and what a battery owner does first with surplus PV.
 \par\medskip
 
-{\small\textbf{\nolinkurl{src/experiments.py}}, lines 16--23\par}
+{\small\textbf{\nolinkurl{src/experiments.py}}, lines 18--25\par}
 \begin{lstlisting}[style=source]
 SCENARIOS = {
     "A": (True, False, "self_consumption_first"),
@@ -1195,7 +1238,7 @@ return min(capacity_kw, capacity_kw * irradiance_w_m2 / 1000 * performance_facto
 \end{lstlisting}
 \par\medskip
 
-that is, panel power $\times$ light $\times$ 0.75 for losses, never above the installed power. Demand is the load shape multiplied by one random factor per day. The reference price of an hour is the average of past prices at the same clock hour. Prices from the start of the simulation onwards are ignored, so the forecast never looks into the future:
+that is, panel power $\times$ light $\times$ 0.75 for losses, never above the installed power. Demand is the load shape multiplied by one random factor per day. The reference price of an hour is the average of past prices at the same clock hour. Prices from the start of the simulation onwards are ignored, so the forecast never looks into the future. In longer runs this is repeated at every midnight, with that midnight as the cutoff:
 \par\medskip
 
 {\small\textbf{\nolinkurl{src/forecasting.py}}, lines 56--57\par}
@@ -1230,7 +1273,7 @@ if timestamp < cutoff:
 \item \textbf{Grid.} Whatever is left is bought or sold at the tariffs (\nolinkurl{settle_grid}).
 \item \textbf{Checks and payments.} \nolinkurl{verify_hour} checks the energy of every meter; the ledger records each payment.
 \item \textbf{Regulator closes the hour.} It collects grid fees, which can be spent only from the next hour (\nolinkurl{end_hour}).
-\item \textbf{Block.} P2P and aggregator trades go into a new block (\nolinkurl{mint_hour}) and the whole chain is validated.
+\item \textbf{Block.} P2P and aggregator trades go into a new block (\nolinkurl{mint_hour}) after the validators check it. The whole chain is replayed once, after the last hour.
 \end{enumerate}
 
 The market part of the loop in the source:
@@ -1452,7 +1495,7 @@ Scenarios A--F in this report use the defaults.
 \nolinkurl{BalanceResult.verify} & PV + discharge = demand + charge + balance, and the battery content matches its flows. \\ \addlinespace[3pt]
 \nolinkurl{verify_hour} & Every meter's balance is exactly covered by its trades; no trade has zero or negative energy. \\ \addlinespace[3pt]
 Fund against ledger & After each hour the regulator's own total equals its ledger account. \\ \addlinespace[3pt]
-\nolinkurl{Blockchain.validate} & Runs after each new block over the whole chain. \\ \addlinespace[3pt]
+\nolinkurl{Blockchain.validate} & Replays the whole chain once, after the last hour. Each block is also checked by the validators when it is added. \\ \addlinespace[3pt]
 \nolinkurl{calculate_metrics} & Community energy and money add up before the scenario summary is saved. \\ \addlinespace[3pt]
 \nolinkurl{verify_results.py} & Reads the saved files and repeats the hash, chain, payment, energy and fund checks. \\ \addlinespace[3pt]
 \bottomrule
@@ -1477,11 +1520,10 @@ The chain is a record of trades. It does not decide who trades or at what price.
 A hash is a fingerprint of the block. Changing any trade gives a completely different hash. Each block also stores the previous block's hash, so changing an old block breaks every link after it.
 \par\medskip
 
-{\small\textbf{\nolinkurl{src/blockchain.py}}, lines 30--34\par}
+{\small\textbf{\nolinkurl{src/blockchain.py}}, lines 30--33\par}
 \begin{lstlisting}[style=source]
-payload = asdict(self)
-del payload["hash"]
-del payload["approvals"]
+payload = {"hour": self.hour, "timestamp": self.timestamp, "previous_hash": self.previous_hash,
+           "transactions": self.transactions, "validator_id": self.validator_id, "attempt": self.attempt}
 encoded = json.dumps(payload, sort_keys=True, separators=(",", ":"), allow_nan=False).encode()
 return hashlib.sha256(encoded).hexdigest()
 \end{lstlisting}
@@ -1494,7 +1536,7 @@ return hashlib.sha256(encoded).hexdigest()
 Ten validators hold stakes from EUR 100 down to EUR 10. One is drawn to propose the block, and a larger stake means a higher chance: \nolinkurl{validator-01} has 100 of the 550 EUR in total, about 18 percent. The draw starts from the previous hash, so anyone can repeat it and get the same name.
 \par\medskip
 
-{\small\textbf{\nolinkurl{src/blockchain.py}}, lines 73--77\par}
+{\small\textbf{\nolinkurl{src/blockchain.py}}, lines 72--76\par}
 \begin{lstlisting}[style=source]
 seed_text = f"{previous_hash}:{hour}:{attempt}"
 seed = int(hashlib.sha256(seed_text.encode()).hexdigest(), 16)
@@ -1511,7 +1553,7 @@ return chosen
 The other validators check the proposer, the link, the hash and the trades (\nolinkurl{verify_proposal}). The block is added when the validators who approve hold at least two thirds of the stake. Otherwise the proposer loses half of its stake (\emph{slashing}) and another proposer is drawn:
 \par\medskip
 
-{\small\textbf{\nolinkurl{src/blockchain.py}}, lines 124--133\par}
+{\small\textbf{\nolinkurl{src/blockchain.py}}, lines 123--132\par}
 \begin{lstlisting}[style=source]
 approving_stake = sum(self.stakes[validator] for validator in approvals)
 if approving_stake >= APPROVAL_THRESHOLD * sum(self.stakes.values()):
@@ -1686,8 +1728,8 @@ Decide quantity, price and partner & Quotes = forecast reference price x a fixed
 Regulator: an objective and rules & Objective: more self-organised (P2P) trading. Rules: EUR 0.01/kWh grid fee, funded P2P seller rewards, price guidance. & P2P 676 kWh in A, 2,470 kWh in B on identical inputs. \\ \addlinespace[3pt]
 Every bilateral and local-market trade on a blockchain & One block per hour holds every P2P and aggregator trade exactly once; grid settlements stay off-chain. & 1,140 trades on B's chain; every chain passes the independent verifier. \\ \addlinespace[3pt]
 PoW (000) or PoS, at least 10 miners/validators & Proof-of-stake: stake-weighted proposer, 2/3-of-stake approval, slashing of refused proposers. & 10 validators; 7-10 different proposers per scenario; 0 slashing events; every block approved by at least 10. \\ \addlinespace[3pt]
-At least 24 time steps & 24 hourly steps starting 15 June 2026 00:00. & 24 blocks per scenario. \\ \addlinespace[3pt]
-Fewer than 10 slides, live demo, ZIP with code and run instructions by 8 January 2027 & Presentation prepared separately; README gives setup and run commands; main.py runs live in about a minute. & To package: slides + code, without results caches. \\ \addlinespace[3pt]
+At least 24 time steps & 24 hourly steps starting 15 June 2026 00:00; the slides use 168 steps, 11--17 May (section \ref{sec:week}). & 24 blocks per scenario, 168 in the week. \\ \addlinespace[3pt]
+Fewer than 10 slides, live demo, ZIP with code and run instructions by 8 January 2027 & Presentation prepared separately; README gives setup and run commands; main.py runs live: about 2 seconds for one day, about 15 for the week. & To package: slides + code, without results caches. \\ \addlinespace[3pt]
 \bottomrule
 \end{longtable}
 \endgroup

@@ -97,11 +97,12 @@ def run_simulation(households: list[Household], inputs: list[HourlyInput],
                 raise ValueError("Regulator fund disagrees with cash ledger.")
         if blockchain:
             blockchain.mint_hour(hour, balances[0].timestamp, [t for t in trades if t.market != "grid"])
-            if not blockchain.validate(all_transactions + trades, hour + 1):
-                raise ValueError("Hourly blockchain validation failed.")
         all_balances.extend(balances)
         all_transactions.extend(trades)
     ledger.verify()
+    # The validators check each block when it is minted; the whole chain is replayed once at the end.
+    if blockchain and not blockchain.validate(all_transactions, settings.hours):
+        raise ValueError("Blockchain validation failed.")
     return SimulationResult(name, all_balances, all_transactions, ledger, surplus_available, regulator, blockchain, battery_strategy)
 
 

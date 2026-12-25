@@ -38,6 +38,10 @@ python main.py --scenario all --no-charts --output results/numerical_run
 # Override defaults using a JSON configuration:
 python main.py --config presets/demand_response.json --include-priority
 
+# Simulate 7 days (Monday 11 to Sunday 17 May, schools open), as shown in the slides; about 15 seconds:
+python main.py --config presets/week.json --include-priority --output results/week
+python scripts/verify_results.py results/week
+
 # Reproduce the original 100-prosumer community, without the 50 additions:
 python main.py --config presets/mixed_100_baseline.json --include-priority --output results/baseline_100
 ```

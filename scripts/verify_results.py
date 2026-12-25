@@ -55,14 +55,16 @@ def verify_results(directory: Path) -> dict:
             raise ValueError(f"Invalid exported chain/journal: {name}")
         with (folder / "cash_ledger.csv").open() as handle:
             movements = list(csv.DictReader(handle))
+        by_transaction = {}
+        for movement in movements:
+            by_transaction.setdefault((movement["transaction_id"], movement["kind"]), []).append(movement)
         for transaction in transactions:
-            payments = [m for m in movements if m["transaction_id"] == transaction.transaction_id
-                        and m["kind"] == transaction.market]
+            payments = by_transaction.get((transaction.transaction_id, transaction.market), [])
             if (len(payments) != 1 or payments[0]["payer"] != transaction.buyer_id
                     or payments[0]["payee"] != transaction.seller_id
                     or abs(float(payments[0]["amount_eur"]) - transaction.value_eur) > 1e-8):
                 raise ValueError("Transaction payment disagrees with cash ledger")
-            rewards = [m for m in movements if m["transaction_id"] == transaction.transaction_id and m["kind"] == "reward"]
+            rewards = by_transaction.get((transaction.transaction_id, "reward"), [])
             if len(rewards) != int(transaction.reward_eur > 0) or abs(sum(float(m["amount_eur"]) for m in rewards) - transaction.reward_eur) > 1e-8:
                 raise ValueError("Transaction reward disagrees with cash ledger")
         balances = {}

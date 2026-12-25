@@ -127,7 +127,8 @@ The self-consumption/P2P-priority policy and PV-only charging rule are unchanged
   weekdays. Weekend operating activity is disabled and total daily energy is 15%
   of the weekday baseline. This is a weekday/weekend calendar, not a holiday or
   school-term calendar. In Piedmont lessons end around 10 June, so a 15 June run
-  overstates school use (exams still keep many schools open); this is a simplification.
+  overstates school use (exams still keep many schools open); this is a simplification. The seven-day preset uses 11-17 May, when
+lessons are on.
 - Within each type, roof size, floor count, daily energy intensity, profile timing
   and hourly variation differ by building. Each calendar day gets a seeded
   multiplier within +/-8%, while retaining its type-specific hourly shape.

@@ -17,3 +17,6 @@ docs/smart_grids_team_guide/main.synctex.gz
 # GME price archives: personal use only, do not redistribute
 Anno20*.zip
 data/raw/gme_*.csv
+
+# 7-day run (about 100 MB): regenerate with presets/week.json
+results/week/

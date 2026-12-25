@@ -3,6 +3,7 @@
 import csv
 import hashlib
 import json
+from collections import defaultdict
 from dataclasses import asdict
 from pathlib import Path
 
@@ -30,18 +31,20 @@ def export_result(result: SimulationResult, inputs: list[HourlyInput], directory
                   configuration: dict | None = None) -> dict:
     directory.mkdir(parents=True, exist_ok=True)
     rows = []
+    # Group once by hour and building, so that long runs do not rescan every record for every row.
+    bought, sold, cash = defaultdict(list), defaultdict(list), defaultdict(list)
+    for t in result.transactions:
+        bought[t.hour, t.buyer_id, t.market].append(t.quantity_kwh)
+        sold[t.hour, t.seller_id, t.market].append(t.quantity_kwh)
+    for m in result.ledger.movements:
+        cash[m.hour, m.payer].append(m.amount_eur)
+        cash[m.hour, m.payee].append(-m.amount_eur)
     for balance in result.balances:
         row = balance.as_dict()
-        trades = [t for t in result.transactions if t.hour == balance.hour]
         for market in ("p2p", "aggregator", "grid"):
-            for direction, participant in (("buy", "buyer_id"), ("sell", "seller_id")):
-                row[f"{market}_{direction}_kwh"] = sum(
-                    t.quantity_kwh for t in trades if t.market == market
-                    and getattr(t, participant) == balance.household_id)
-        row["net_cost_eur"] = sum(
-            (m.amount_eur if m.payer == balance.household_id else 0)
-            - (m.amount_eur if m.payee == balance.household_id else 0)
-            for m in result.ledger.movements if m.hour == balance.hour)
+            for direction, quantities in (("buy", bought), ("sell", sold)):
+                row[f"{market}_{direction}_kwh"] = sum(quantities.get((balance.hour, balance.household_id, market), ()))
+        row["net_cost_eur"] = sum(cash.get((balance.hour, balance.household_id), ()))
         rows.append(row)
     write_csv(directory / "household_hourly.csv", rows)
     write_csv(directory / "transactions.csv", [t.as_dict() for t in result.transactions],

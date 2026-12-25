@@ -1,5 +1,7 @@
 """Controlled scenario comparison using one immutable community and one input dataset."""
 
+import os
+from concurrent.futures import ProcessPoolExecutor
 from dataclasses import asdict, replace
 from pathlib import Path
 
@@ -24,6 +26,20 @@ SCENARIOS = {
 PRIORITY_SCENARIOS = ["E", "F"]
 
 
+def run_scenario(name: str, households: list, inputs: list, config: dict, output: Path):
+    """Simulate and export one scenario; returns its result and summary."""
+    battery, regulated, strategy = SCENARIOS[name]
+    result = run_simulation(
+        households, inputs, replace(config["simulation"], household_count=len(households)), config["market"], name,
+        batteries_enabled=battery, regulation_enabled=regulated,
+        regulator_settings=config["regulator"], blockchain_settings=config["blockchain"],
+        battery_strategy=strategy)
+    configuration = {key: asdict(value) for key, value in config.items()}
+    configuration["experiment"] = {"batteries_enabled": battery, "regulation_enabled": regulated,
+                                    "battery_strategy": strategy}
+    return result, export_result(result, inputs, output / name, configuration)
+
+
 def run_experiments(config: dict, output: Path, scenario_names: list[str], charts: bool = True) -> dict:
     settings = config["simulation"]
     households = generate_households(settings, config["households"], config.get("buildings"),
@@ -44,19 +60,15 @@ def run_experiments(config: dict, output: Path, scenario_names: list[str], chart
             writer.writerows(shifts)
     export_households(households, output / "inputs" / "households.csv")
     export_inputs(inputs, output / "inputs" / "hourly_inputs.csv")
-    results, summaries = [], []
-    for name in scenario_names:
-        battery, regulated, strategy = SCENARIOS[name]
-        result = run_simulation(
-            households, inputs, replace(settings, household_count=len(households)), config["market"], name,
-            batteries_enabled=battery, regulation_enabled=regulated,
-            regulator_settings=config["regulator"], blockchain_settings=config["blockchain"],
-            battery_strategy=strategy)
-        configuration = {key: asdict(value) for key, value in config.items()}
-        configuration["experiment"] = {"batteries_enabled": battery, "regulation_enabled": regulated,
-                                        "battery_strategy": strategy}
-        summaries.append(export_result(result, inputs, output / name, configuration))
-        results.append(result)
+    jobs = [(name, households, inputs, config, output) for name in scenario_names]
+    if settings.hours > 24 and len(jobs) > 1:
+        # Scenarios are independent and seeded, so long runs use one process each.
+        with ProcessPoolExecutor(max_workers=min(len(jobs), max(1, (os.cpu_count() or 2) - 2))) as pool:
+            outcomes = list(pool.map(run_scenario, *zip(*jobs)))
+    else:
+        outcomes = [run_scenario(*job) for job in jobs]
+    results = [result for result, _ in outcomes]
+    summaries = [summary for _, summary in outcomes]
     if len({s["input_sha256"] for s in summaries}) != 1:
         raise ValueError("Scenarios do not share identical hourly inputs.")
     from collections import Counter
@@ -91,6 +103,8 @@ def run_experiments(config: dict, output: Path, scenario_names: list[str], chart
 
 def write_discussion(comparison: dict, path: Path) -> None:
     metrics = {s["scenario"]: s["metrics"] for s in comparison["scenarios"]}
+    hours = comparison["scenarios"][0]["configuration"]["simulation"]["hours"]
+    period = "day" if hours == 24 else f"run of {hours} hours"
     lines = ["# Experiment discussion", "", "These are model outputs for the recorded inputs and assumptions, not evidence of real-world performance.", "",
              "| Scenario | P2P kWh | P2P share % | Imports kWh | Exports kWh | Household net cost EUR |", 
              "|---|---:|---:|---:|---:|---:|"]
@@ -109,5 +123,6 @@ def write_discussion(comparison: dict, path: Path) -> None:
               "", "Initial stored battery energy is an exogenous inventory. Final stored energy can differ between strategies. Costs exclude inventory valuation, battery investment, degradation, taxes and network charges other than the modeled regulator fee.",
               "", "## Accounting and limits", "",
               "Internal payments transfer money between households. Fees transfer money to the regulator, and rewards transfer it back. Household net costs include these transfers. Household-plus-regulator net costs equal net external-grid payments. Every summary reports numerical energy and financial reconciliation errors.",
-              "", "The model uses copper-plate energy settlement without feeder limits, voltage, power flow, battery aging or strategic learning. A single deterministic day supports a demonstration, not a statistical claim. No improvement is forced."]
+              "", "The model uses copper-plate energy settlement without feeder limits, voltage, power flow, battery aging or strategic learning. A single deterministic "
+              f"{period} supports a demonstration, not a statistical claim. No improvement is forced."]
     path.write_text("\n".join(lines) + "\n")
