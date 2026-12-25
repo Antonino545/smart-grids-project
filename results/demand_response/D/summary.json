@@ -9,6 +9,7 @@
     },
     "buildings": {
       "consumer_count": 50,
+      "domestic_load_csv": "data/raw/arera_torino_2025_domestic_hourly.csv",
       "enabled": true,
       "pv_density_kw_m2": 0.2,
       "types": {
@@ -35,6 +36,7 @@
           "roof_usable_fraction_max": 0.45,
           "roof_usable_fraction_min": 0.3,
           "share": 0.3,
+          "supply_class_kw": "1.5-3",
           "weekend_multiplier": 1.05,
           "weekend_open": true
         },
@@ -61,6 +63,7 @@
           "roof_usable_fraction_max": 0.45,
           "roof_usable_fraction_min": 0.3,
           "share": 0.04,
+          "supply_class_kw": null,
           "weekend_multiplier": 0.15,
           "weekend_open": false
         },
@@ -87,6 +90,7 @@
           "roof_usable_fraction_max": 0.21,
           "roof_usable_fraction_min": 0.16,
           "share": 0.56,
+          "supply_class_kw": "3-4.5",
           "weekend_multiplier": 1.05,
           "weekend_open": true
         },
@@ -113,6 +117,7 @@
           "roof_usable_fraction_max": 0.55,
           "roof_usable_fraction_min": 0.4,
           "share": 0.1,
+          "supply_class_kw": null,
           "weekend_multiplier": 0.9,
           "weekend_open": true
         }
@@ -167,9 +172,11 @@
       "performance_factor": 0.75,
       "price_amplitude_eur_kwh": 0.045,
       "price_base_eur_kwh": 0.17,
+      "price_year_csv": "data/raw/gme_nord_2025_day_ahead_prices.csv",
       "site_altitude_m": 240.0,
       "start_timestamp": "2026-06-15T00:00:00+02:00",
-      "weather_csv": null
+      "weather_csv": null,
+      "weather_epw": "data/raw/Turin_2025_openmeteo.epw"
     },
     "households": {
       "ask_multiplier_max": 1.35,
@@ -233,22 +240,24 @@
       "timestep_hours": 1.0
     }
   },
-  "input_sha256": "c50662c6f421aaeb5cd1146c3e37f20e157add51cc0cc2cfd45d46fbb29738c6",
+  "input_sha256": "7c8ec20960d09bb24cea052ad4acfe609b8195fdb680246ef4b770419586d3f1",
   "input_sources": {
     "demand_source": [
+      "arera_turin_2025_domestic",
+      "arera_turin_2025_domestic_demand_shifted",
       "synthetic_building_profile",
       "synthetic_building_profile_demand_shifted"
     ],
     "price_source": [
-      "synthetic_history_hourly_mean"
+      "gme_nord_2025_day_ahead_prices_hourly_mean"
     ],
     "weather_source": [
-      "synthetic_weather_forecast"
+      "epw_weather_year"
     ]
   },
   "metrics": {
     "active_battery_count": 0,
-    "aggregator_energy_kwh": 1893.5416894130267,
+    "aggregator_energy_kwh": 1104.493611356757,
     "battery_charge_kwh": 0.0,
     "battery_discharge_kwh": 0.0,
     "battery_final_stored_kwh": 0.0,
@@ -256,27 +265,27 @@
     "battery_loss_kwh": 0.0,
     "block_count": 24,
     "blockchain_valid": true,
-    "community_including_regulator_net_cost_eur": 4463.471379300885,
-    "demand_kwh": 28885.450765056947,
-    "energy_reconciliation_error_kwh": 1.1937117960769683e-12,
-    "external_grid_net_cost_eur": 4463.471379300886,
-    "financial_reconciliation_error_eur": -9.094947017729282e-13,
-    "grid_exports_kwh": 247.44256050448047,
-    "grid_imports_kwh": 14927.72644310385,
-    "household_net_cost_eur": 4563.053766554894,
-    "p2p_energy_kwh": 2608.465139103748,
-    "p2p_share_pct": 54.921421947003594,
-    "p2p_to_grid_exports_ratio": 10.54169959196052,
-    "p2p_transaction_count": 956,
-    "pv_direct_self_consumption_kwh": 9455.717493436323,
-    "pv_generation_kwh": 14205.166882457579,
-    "pv_surplus_before_battery_charging_kwh": 4749.449389021255,
-    "regulator_fee_revenue_eur": 151.7516900360833,
+    "community_including_regulator_net_cost_eur": 4389.054566101076,
+    "demand_kwh": 26999.26341003529,
+    "energy_reconciliation_error_kwh": 2.1458390619955026e-12,
+    "external_grid_net_cost_eur": 4389.054566101076,
+    "financial_reconciliation_error_eur": 0.0,
+    "grid_exports_kwh": 126.40301171916657,
+    "grid_imports_kwh": 14655.46248934742,
+    "household_net_cost_eur": 4476.666834735265,
+    "p2p_energy_kwh": 3010.3193188237938,
+    "p2p_share_pct": 70.97774223387968,
+    "p2p_to_grid_exports_ratio": 23.815249952365946,
+    "p2p_transaction_count": 1142,
+    "pv_direct_self_consumption_kwh": 8228.987990507323,
+    "pv_generation_kwh": 12470.203932407041,
+    "pv_surplus_before_battery_charging_kwh": 4241.215941899717,
+    "regulator_fee_revenue_eur": 147.81865501066585,
     "regulator_initial_funds_eur": 0.0,
     "regulator_refund_eur": 0,
-    "regulator_remaining_funds_eur": 99.58238725400835,
-    "regulator_reward_expenditure_eur": 52.16930278207496,
-    "surplus_available_after_self_balancing_kwh": 4749.449389021255
+    "regulator_remaining_funds_eur": 87.61226863419,
+    "regulator_reward_expenditure_eur": 60.206386376475876,
+    "surplus_available_after_self_balancing_kwh": 4241.215941899718
   },
   "scenario": "D"
 }

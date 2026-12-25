@@ -6,7 +6,7 @@ from pathlib import Path
 from src.charts import generate_charts
 from src.community_map import generate_community_map
 from src.building_charts import generate_building_charts
-from src.forecasting import export_inputs, generate_inputs
+from src.forecasting import export_inputs, generate_inputs, parse_timestamp
 from src.households import export_households, generate_households
 from src.output import export_result, write_csv, write_json
 from src.simulator import run_simulation
@@ -26,7 +26,8 @@ PRIORITY_SCENARIOS = ["E", "F"]
 
 def run_experiments(config: dict, output: Path, scenario_names: list[str], charts: bool = True) -> dict:
     settings = config["simulation"]
-    households = generate_households(settings, config["households"], config.get("buildings"))
+    households = generate_households(settings, config["households"], config.get("buildings"),
+                                     month=parse_timestamp(config["forecast"].start_timestamp).month)
     inputs = generate_inputs(households, settings, config["forecast"])
     response = config.get("demand_response", DemandResponseSettings())
     baseline_inputs = inputs
@@ -69,7 +70,9 @@ def run_experiments(config: dict, output: Path, scenario_names: list[str], chart
                   "demand_response": {"enabled": response.enabled, "shifted_energy_kwh": sum(s["quantity_kwh"] for s in shifts),
                                       "shifted_meter_count": len({s["household_id"] for s in shifts}),
                                       "eligibility": "PV prosumers without battery ownership, unchanged across A-F"},
-                  "notes": ["Default weather, demand and price history are synthetic, not measurements.",
+                  "notes": [f"Input sources: weather {inputs[0].weather_source}, demand "
+                            f"{', '.join(sorted({row.demand_source for row in inputs}))}, "
+                            f"prices {inputs[0].price_source}. Sources named synthetic are not measurements.",
                             "Building archetypes and parameter ranges are illustrative engineering assumptions.",
                             "C and D retain ownership metadata but disable all battery operations.",
                             "E and F sell PV via P2P before charging remaining owner PV.",

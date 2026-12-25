@@ -2,6 +2,32 @@
 
 Code changes only (no results, docs or report). Newest first.
 
+## 2026-12-25 — Home consumption and prices from 2025 data
+
+**Why.** Home demand and price history were synthetic. They now come from ARERA (province of Turin) and from the GME day-ahead market (NORD zone).
+
+**Files.**
+- `data/raw/arera_torino_2025_domestic_hourly.csv` — new default data; sources in `data/raw/PROVENANCE.md`.
+- `scripts/extract_gme_prices.py` — new. Builds the local, git-ignored GME price file, which is the default price source; without it the simulation stops with an explanation.
+- `src/reference_data.py` — new. Reads both files; the price year is looked up by month, day and hour.
+- `src/building_profiles.py`, `src/households.py` — homes use the ARERA level and shape for the start month; seeded draws keep buildings different and all other building properties unchanged. New `demand_source` per meter.
+- `src/forecasting.py`, `src/experiments.py` — price history from the price year; source labels per meter.
+- `src/config.py` — new `forecast.price_year_csv`, `buildings.domestic_load_csv` and `supply_class_kw` per building type; `null` restores the synthetic data.
+
+**Checked.** With both paths set to `null` the inputs are identical to the previous version (same SHA-256). All 12 scenarios pass `scripts/verify_results.py`.
+
+## 2026-12-25 — Weather from the Turin 2025 EPW file
+
+**Why.** Sunlight was synthetic (clear sky times a random cloud factor). It now comes from hourly 2025 data for Turin.
+
+**Files.**
+- `data/raw/Turin_2025_openmeteo.epw` — new default weather; source in `data/raw/PROVENANCE.md`.
+- `src/weather.py` — new. Reads the EPW radiation and finds the hour by month, day and time.
+- `src/solar.py` — `hourly_plane_from_radiation` moves direct and diffuse light onto a tilted panel.
+- `src/forecasting.py` — uses the EPW by default (`weather_source = epw_weather_year`); a weather CSV still takes precedence.
+- `src/config.py` — new `forecast.weather_epw`; `null` restores the synthetic weather.
+- `src/experiments.py`, `src/building_charts.py` — notes no longer call the weather synthetic.
+
 ## 2026-12-21 — Settings merged into `src/config.py`, tests removed
 
 **Files.** (commit `0b85945`)

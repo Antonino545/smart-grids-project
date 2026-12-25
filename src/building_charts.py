@@ -53,7 +53,7 @@ def generate_building_charts(households, inputs, directory: Path):
     for axis, title in zip(axes, ("Demand by building type", "PV generation by building type")):
         axis.set(title=title, xlabel="Simulation hour", ylabel="Mean kWh per building per hourly step", ylim=(0,None))
         axis.legend(frameon=False, fontsize=9)
-    fig.text(.02,.015,"Synthetic inputs. Type means include both roles (consumer PV = 0); not type totals. Shared across scenarios.",fontsize=9,color="#555555")
+    fig.text(.02,.015,"Simulated demand and PV. Type means include both roles (consumer PV = 0); not type totals. Shared across scenarios.",fontsize=9,color="#555555")
     fig.tight_layout(rect=(0,.05,1,1))
     for extension in ("png","svg"):
         fig.savefig(directory / f"building_type_profiles.{extension}",dpi=180,

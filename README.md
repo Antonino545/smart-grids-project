@@ -83,11 +83,11 @@ Every block has one roof
 and aggregates the consumption of all its flats. Roof area limits PV; floors and
 flat count increase residential demand without multiplying roof area.
 
-Houses/blocks have morning and evening peaks. Supermarkets have a persistent base
+Houses/blocks follow the ARERA hourly consumption for Turin. Supermarkets have a persistent base
 load plus opening-hour activity. Schools have weekday daytime loads and reduced
 weekend operation. All types have seeded building-specific values and daily
 variation. Battery capacity/power is also configurable by type, with exactly 55
-owners. These are **synthetic, configurable engineering defaults**. See
+owners. Apart from home consumption, these are **configurable engineering defaults**. See
 [the building model](docs/building_model.md) for values, equations and limitations.
 
 Technical CSV/config names such as `household_id` and `household_count` remain for
@@ -144,28 +144,40 @@ All prices are EUR/kWh, quantities kWh, power kW and SOC a fraction of capacity.
 
 ## Inputs and forecasting
 
-**The shipped experiment uses synthetic data, not real measurements.** No
-historical datasets were supplied. Synthetic weather, synthetic household demand
-and synthetic price history each have explicit source labels in every input row.
-The area is **Turin (Torino)**, 45.07 N 7.69 E. The default day is 15 June 2026
-with a fixed UTC+02:00 offset. Weather is synthetic but calibrated to JRC PVGIS
-data for Turin; it is not a forecast for that specific date.
+**Weather, home consumption and prices are 2025 data; supermarkets and schools are
+estimates.** Every input row carries an explicit source label. Sources and licences are
+in [data/raw/PROVENANCE.md](data/raw/PROVENANCE.md):
 
-Each hour, the sun position over Turin and the clear-sky light on every panel are
-computed from the panel tilt (houses 20°, blocks/schools 15°, supermarkets 10°,
-all facing south). A seeded cloud factor (one per day, 0.65–1.0, with at most ±0.05 change from hour to hour) scales the light. PV energy =
+- weather: Open-Meteo reanalysis for Turin (EPW file);
+- houses and flats: ARERA mean hourly consumption, province of Turin, by month and day type;
+- prices: day-ahead market, NORD zone (source: Gestore dei Mercati Energetici S.p.A.).
+  The GME file is not in the repository: download `Anno2025.zip` from the GME site, then run
+  `python scripts/extract_gme_prices.py Anno2025.zip` once (needs `openpyxl`);
+- supermarkets and schools: engineering estimates, because no official hourly data was
+  found. They are 83% of the demand on the default day.
+
+The area is **Turin (Torino)**, 45.07 N 7.69 E. The default day is 15 June 2026
+with a fixed UTC+02:00 offset. Sunlight comes from
+`data/raw/Turin_2025_openmeteo.epw` (Open-Meteo, hourly): the simulator takes the
+hour with the same month, day and time, so 15 June 2026 uses the light of 15 June
+2025. It is not a forecast for that date, nor a weather-station measurement.
+
+Each hour, the direct and diffuse light of the file is moved onto every panel from
+the sun position and the panel tilt (houses 20°, blocks/schools 15°, supermarkets 10°,
+all facing south). With `"forecast": {"weather_epw": null}` the simulator uses the
+synthetic clear-sky model with a seeded cloud factor instead. PV energy =
 installed kW × panel light / 1000 × 0.75 × step hours, capped at installed
-capacity. This gives about 4.9 kWh per kW per day in June, as PVGIS does for
-Turin. See `docs/building_model.md` for sources.
-Demand depends on building type, size, residential units or floor area, opening
+capacity. June 2025 gives 4.82 kWh per kW per day at 20° (PVGIS long-term: 4.87),
+and the default day 4.69. See `docs/building_model.md` for sources.
+Supermarket and school demand depends on building type, size, residential units or floor area, opening
 hours, weekdays/weekends and seeded daily variation. See the building-model guide.
 School holidays and weather-sensitive HVAC demand are not modeled.
 Reference prices are averages of **only pre-start historical observations** for
-each hour of day. The default 14-day price history is synthetic. At least one
+each hour of day: by default the 14 days before the start, from the same days of 2025. At least one
 pre-start observation for every hour of day is required; future observations
 cannot affect forecasts.
 
-To use real data, supply `forecast.weather_csv`, `forecast.demand_csv`, and/or
+To use other data, supply `forecast.weather_epw` or `forecast.weather_csv`, `forecast.demand_csv`, and/or
 `forecast.historical_prices_csv`. Mixed real/synthetic inputs keep separate source
 labels. See [input formats](docs/input_formats.md) for columns, units, coverage and
 forecast provenance requirements. This version does not automatically download

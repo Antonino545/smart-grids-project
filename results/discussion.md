@@ -4,17 +4,17 @@ These are model outputs for the recorded inputs and assumptions, not evidence of
 
 | Scenario | P2P kWh | P2P share % | Imports kWh | Exports kWh | Household net cost EUR |
 |---|---:|---:|---:|---:|---:|
-| A | 698.534 | 17.497 | 15120.908 | 185.990 | 4525.113 |
-| B | 2058.761 | 51.569 | 15120.908 | 185.990 | 4637.007 |
-| C | 929.440 | 18.516 | 15074.908 | 394.625 | 4498.795 |
-| D | 2700.887 | 53.806 | 15074.908 | 394.625 | 4599.473 |
-| E | 908.288 | 18.095 | 15023.454 | 157.842 | 4497.566 |
-| F | 2681.961 | 53.429 | 14846.627 | 68.852 | 4545.373 |
+| A | 675.749 | 19.667 | 15023.510 | 78.052 | 4502.370 |
+| B | 2469.765 | 71.879 | 15023.510 | 78.052 | 4603.990 |
+| C | 857.042 | 19.335 | 14765.098 | 236.038 | 4415.367 |
+| D | 3082.638 | 69.545 | 14765.098 | 236.038 | 4503.726 |
+| E | 850.918 | 19.197 | 14923.306 | 68.243 | 4472.897 |
+| F | 3073.183 | 69.331 | 14667.786 | 31.443 | 4483.978 |
 
 ## Regulation comparisons
-- B versus A: regulation increased P2P energy (difference +1360.228 kWh).
-- D versus C: regulation increased P2P energy (difference +1771.447 kWh).
-- F versus E: regulation increased P2P energy (difference +1773.673 kWh).
+- B versus A: regulation increased P2P energy (difference +1794.017 kWh).
+- D versus C: regulation increased P2P energy (difference +2225.596 kWh).
+- F versus E: regulation increased P2P energy (difference +2222.265 kWh).
 
 Price guidance and funded discounts can make more offers compatible. A reward cannot create PV surplus or demand, and does not guarantee improvement for other seeds or inputs.
 

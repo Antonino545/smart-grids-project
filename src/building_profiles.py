@@ -5,6 +5,7 @@ from math import exp
 from random import Random
 
 from src.config import BuildingSettings
+from src.reference_data import load_domestic_profiles
 from src.config import BatterySettings, HouseholdSettings, SimulationSettings
 
 TYPE_LABELS = {"small_house": "Small house", "apartment_block": "Apartment block",
@@ -45,8 +46,21 @@ def roof_pv_capacity(roof_area_m2: float, usable_fraction: float, density_kw_m2:
     return min(roof_area_m2 * usable_fraction * density_kw_m2, limit_kw)
 
 
+def load_domestic_load(buildings: BuildingSettings, month: int) -> dict | None:
+    return load_domestic_profiles(buildings.domestic_load_csv, month) if buildings.domestic_load_csv else None
+
+
+def _shifted(curve: tuple[float, ...], hour: int, shift: float) -> float:
+    """Value of a 24-hour curve moved later by shift hours (linear between hours)."""
+    position = (hour - shift) % 24
+    before = int(position)
+    fraction = position - before
+    return curve[before % 24] * (1 - fraction) + curve[(before + 1) % 24] * fraction
+
+
 def building_attributes(kind: str, buildings: BuildingSettings, parameters: HouseholdSettings,
-                        base_battery: BatterySettings | None, rng: Random) -> dict:
+                        base_battery: BatterySettings | None, rng: Random,
+                        domestic_load: dict | None = None) -> dict:
     spec = buildings.types[kind]
     roof_area = rng.uniform(spec.roof_min_m2, spec.roof_max_m2)
     floors = rng.randint(spec.floors_min, spec.floors_max)
@@ -61,12 +75,24 @@ def building_attributes(kind: str, buildings: BuildingSettings, parameters: Hous
     usable_fraction = rng.uniform(spec.roof_usable_fraction_min, spec.roof_usable_fraction_max)
     energy_unit = rng.uniform(spec.daily_energy_min, spec.daily_energy_max)
     daily_energy = energy_unit * (homes if spec.energy_basis == "per_home" else floor_area)
+    weekend_energy = daily_energy * spec.weekend_multiplier
+    measured = None
+    if spec.profile == "residential" and domestic_load is not None and spec.supply_class_kw is not None:
+        if spec.supply_class_kw not in domestic_load:
+            raise ValueError(f"No domestic consumption for supply class {spec.supply_class_kw}.")
+        # Mean level and hourly shape are measured; the seeded draw keeps buildings different.
+        measured = domestic_load[spec.supply_class_kw]
+        relative = energy_unit / ((spec.daily_energy_min + spec.daily_energy_max) / 2)
+        daily_energy = relative * homes * sum(measured["weekday"])
+        weekend_energy = relative * homes * sum(measured["weekend"])
     shift = rng.uniform(-parameters.profile_shift_max_hours, parameters.profile_shift_max_hours)
 
     def weights(weekend: bool):
         result = []
         for hour in range(24):
-            if spec.profile == "residential":
+            if measured is not None:
+                weight = _shifted(measured["weekend" if weekend else "weekday"], hour, shift)
+            elif spec.profile == "residential":
                 weight = (spec.base_load_weight
                           + parameters.morning_peak_weight * exp(-((hour - parameters.morning_peak_hour - shift)
                                                                   / parameters.morning_peak_width_hours) ** 2)
@@ -90,7 +116,7 @@ def building_attributes(kind: str, buildings: BuildingSettings, parameters: Hous
         "pv_capacity_kw": roof_pv_capacity(roof_area, usable_fraction, buildings.pv_density_kw_m2, spec.pv_limit_kw),
         "battery": battery,
         "demand_profile_kwh": tuple(daily_energy * w / sum(weekday_weights) for w in weekday_weights),
-        "weekend_demand_profile_kwh": tuple(daily_energy * spec.weekend_multiplier * w / sum(weekend_weights)
-                                            for w in weekend_weights),
+        "weekend_demand_profile_kwh": tuple(weekend_energy * w / sum(weekend_weights) for w in weekend_weights),
+        "demand_source": "arera_turin_2025_domestic" if measured is not None else "synthetic_building_profile",
         "daily_variation_fraction": spec.daily_variation_fraction,
     }

@@ -13,3 +13,7 @@ docs/smart_grids_team_guide/*.fls
 docs/smart_grids_team_guide/*.log
 docs/smart_grids_team_guide/*.out
 docs/smart_grids_team_guide/main.synctex.gz
+
+# GME price archives: personal use only, do not redistribute
+Anno20*.zip
+data/raw/gme_*.csv

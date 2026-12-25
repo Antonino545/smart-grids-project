@@ -5,6 +5,9 @@ Clear-sky beam irradiance uses the Meinel air-mass model with Kasten-Young air m
 site-altitude correction; clear-sky diffuse uses the Liu-Jordan relation. The panel plane
 receives beam x cos(incidence) + isotropic sky diffuse + ground-reflected light.
 
+Measured or reanalysis radiation (EPW) replaces the clear-sky light through
+hourly_plane_from_radiation, which uses the same sun position and panel geometry.
+
 With the default transmittance (0.66) the June clear-sky day in Turin matches the PVGIS
 clear-sky profile (JRC PVGIS 5.2, 45.07 N 7.69 E) within about 1% at 10-30 degree tilts.
 """
@@ -76,3 +79,33 @@ def hourly_clear_sky(hour_start_utc: datetime, latitude_deg: float, longitude_de
         plane_total += plane_irradiance(dni, dhi, ghi, zenith, sun_azimuth, tilt_deg, panel_azimuth_deg, albedo)
         horizontal_total += ghi
     return plane_total / SUBSTEPS_PER_HOUR, horizontal_total / SUBSTEPS_PER_HOUR
+
+
+@lru_cache(maxsize=4096)
+def hourly_plane_from_radiation(hour_start_utc: datetime, latitude_deg: float, longitude_deg: float,
+                                ghi: float, dni: float, dhi: float, albedo: float,
+                                tilt_deg: float, panel_azimuth_deg: float) -> float:
+    """Hourly-mean light on a tilted panel (W/m2) from hourly-mean GHI, DNI and DHI.
+
+    The beam part (GHI - DHI) is moved onto the panel with the ratio of the mean incidence
+    cosine to the mean zenith cosine over the hour, and can never exceed the direct normal light.
+    """
+    if hour_start_utc.tzinfo is None:
+        raise ValueError("Solar timestamps must be timezone-aware.")
+    hour_start_utc = hour_start_utc.astimezone(timezone.utc)
+    tilt, facing = radians(tilt_deg), radians(panel_azimuth_deg)
+    incidence_total = zenith_total = 0.0
+    for step in range(SUBSTEPS_PER_HOUR):
+        moment = hour_start_utc + timedelta(hours=(step + 0.5) / SUBSTEPS_PER_HOUR)
+        zenith, sun_azimuth, _ = sun_position(moment, latitude_deg, longitude_deg)
+        if zenith < pi / 2:
+            zenith_total += cos(zenith)
+            incidence_total += max(0.0, cos(zenith) * cos(tilt)
+                                   + sin(zenith) * sin(tilt) * cos(sun_azimuth - facing))
+    if zenith_total == 0:
+        if ghi > 1.0:
+            raise ValueError("Nonzero irradiance while the sun is below the horizon: "
+                             "check timezone/site settings.")
+        return 0.0
+    beam = min(dni, max(0.0, ghi - dhi) * incidence_total / zenith_total)
+    return beam + dhi * (1 + cos(tilt)) / 2 + ghi * albedo * (1 - cos(tilt)) / 2

@@ -45,8 +45,8 @@ behind one meter.
 
 | Type | Count | Roof m2 | Floors | Homes | Base energy | Panel tilt | Roof covered | PV kW (roof-based) | PV limit | Battery |
 |---|---:|---:|---:|---|---|---:|---:|---:|---:|---|
-| Small house | 84 | 80-140 | 1-2 | 1 | 7-12 kWh/home/day | 20 deg | 16-21% | 2.6-5.9 (mean about 4) | 6 kW | 10 kWh / 3 kW |
-| Apartment block | 45 | 250-500 | 4-8 | 80% of footprint / 70-110 m2, per floor | 5-8 kWh/home/day | 15 deg | 30-45% | 15-45 | 50 kW | 40 kWh / 12 kW |
+| Small house | 84 | 80-140 | 1-2 | 1 | ARERA mean +/-26% (about 7.7 kWh/home/day) | 20 deg | 16-21% | 2.6-5.9 (mean about 4) | 6 kW | 10 kWh / 3 kW |
+| Apartment block | 45 | 250-500 | 4-8 | 80% of footprint / 70-110 m2, per floor | ARERA mean +/-23% (about 4.5 kWh/home/day) | 15 deg | 30-45% | 15-45 | 50 kW | 40 kWh / 12 kW |
 | Supermarket | 15 | 800-1600 | 1 | 0 | 0.8-1.3 kWh/m2/day | 10 deg | 40-55% | 64-176 | 200 kW | 100 kWh / 30 kW |
 | School | 6 | 700-1600 | 2-4 | 0 | 0.08-0.15 kWh/m2/day | 15 deg | 30-45% | 42-144 | 150 kW | 60 kWh / 18 kW |
 
@@ -67,9 +67,10 @@ Why these values:
 - **Homes in a block** follow from the footprint: 80% of each floor is living
   space, divided by a home size drawn between 70 and 110 m2 (city average 93.5 m2).
   This keeps floor area, home count and demand consistent with each other.
-- **Home demand.** About 1,800-2,900 kWh/yr per flat (5-8 kWh/day) and 2,600-4,400
-  kWh/yr for a detached house (7-12 kWh/day), bracketing the ARERA reference values
-  with some summer cooling.
+- **Home demand.** Level and hourly shape come from ARERA (see below).
+  `daily_energy_min/max` of the two home types only set the spread around that mean.
+- **Shop and school demand** is an engineering estimate: no official hourly profile was
+  found. On the default day these two types are 83% of the community demand.
 
 The roof is an approximate building footprint. Total floor area = roof area x
 floors. Each building has **one roof regardless of its height**. PV installed kW is:
@@ -83,20 +84,26 @@ enter the PV formula.
 
 ## Solar production
 
-Every hour, `src/solar.py` computes the sun position over Turin (NOAA formulas),
-the clear-sky light (Meinel beam model with air mass and altitude, Liu-Jordan
-diffuse) and the light reaching each panel from its tilt and direction (beam +
-sky diffuse + ground reflection, albedo 0.20), averaged over 5-minute steps.
-`forecast.clear_sky_transmittance = 0.66` makes the clear June day match PVGIS
-within about 1% at 10-30 deg. One seeded cloud factor per day (0.65-1.0, mean
-0.825), plus at most +/-0.05 hour-to-hour change, is shared by all buildings and reproduces the PVGIS average/clear June
-ratio (0.83). PV kWh = kW x panel light / 1000 x 0.75, capped at the installed kW;
-0.75 is the PVGIS June output/light ratio for Turin. The expected June yield is
-about 4.9 kWh per installed kW per day, as in PVGIS. On 15 June the sun rises at
+Sunlight comes from `data/raw/Turin_2025_openmeteo.epw` (Open-Meteo reanalysis, year
+2025, hourly global, direct and diffuse radiation). `src/weather.py` takes the hour
+with the same month, day and time in UTC+1; the year is ignored, so 15 June 2026 uses
+15 June 2025. `src/solar.py` computes the sun position (NOAA formulas, 5-minute steps)
+and moves the light onto each panel from its tilt and direction: direct light, sky
+diffuse, and ground reflection (albedo 0.20).
+
+PV kWh = kW x panel light / 1000 x 0.75, capped at the installed kW; 0.75 is the PVGIS
+June output/light ratio for Turin and already includes average June heat losses, so the
+air temperature of the file is not used. June 2025 gives 4.82 kWh per installed kW per
+day at 20 deg, against 4.87 in PVGIS; 15 June gives 4.69. That day the sun rises at
 about 05:40 and sets at about 21:15 local time; solar noon is about 13:30.
 
-A `forecast.weather_csv` file gives **horizontal** light (GHI). Each hour it is
-moved onto every panel tilt using the clear-sky ratio of panel to horizontal light.
+Other weather sources:
+
+- `forecast.weather_csv` (takes precedence) gives **horizontal** light (GHI), moved onto
+  every panel tilt with the clear-sky ratio of panel to horizontal light.
+- `forecast.weather_epw: null` without a CSV uses synthetic weather: clear-sky light
+  (Meinel beam model, Liu-Jordan diffuse, `clear_sky_transmittance = 0.66`) times one
+  seeded cloud factor per day (0.65-1.0, at most +/-0.05 change per hour).
 
 Battery-owning buildings scale the configured base battery's capacity **and**
 power by 1/4/10/6 for house/block/supermarket/school. All retain 95% efficiency
@@ -105,7 +112,13 @@ The self-consumption/P2P-priority policy and PV-only charging rule are unchanged
 
 ## Time-dependent electricity demand
 
-- Houses and blocks use household-specific morning and evening peaks. Block
+- Houses and blocks use the mean hourly consumption per home measured by ARERA in the
+  province of Turin in 2025, for the month of the start date: resident customers with a
+  3-4.5 kW contract for houses and 1.5-3 kW for flats; weekday, or mean of Saturday and
+  Sunday. A seeded level, a time shift up to one hour and hourly variation keep buildings
+  different. ARERA counts energy taken from the grid, so homes with PV slightly lower
+  the midday values. With `buildings.domestic_load_csv: null` homes use synthetic
+  morning and evening peaks with 7-12 (house) or 5-8 (flat) kWh/day. Block
   demand is the sum over its homes, not an independent roof per flat.
 - Supermarkets have a nonzero all-day base load (illustrating refrigeration and
   essential equipment), plus an operating load during 07:00-22:00. Weekend daily

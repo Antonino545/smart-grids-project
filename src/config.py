@@ -138,8 +138,14 @@ class ForecastSettings:
     historical_price_noise_eur_kwh: float = 0.01
     price_base_eur_kwh: float = 0.17
     price_amplitude_eur_kwh: float = 0.045
+    # Weather source, in order: weather_csv if set, else weather_epw, else (both null) synthetic clouds.
+    weather_epw: str | None = "data/raw/Turin_2025_openmeteo.epw"
     weather_csv: str | None = None
     demand_csv: str | None = None
+    # Price history, in order: historical_prices_csv if set, else price_year_csv (the historical_days
+    # before the start, same calendar days), else (both null) synthetic prices.
+    # The GME file is local only (its terms forbid redistribution): scripts/extract_gme_prices.py builds it.
+    price_year_csv: str | None = "data/raw/gme_nord_2025_day_ahead_prices.csv"
     historical_prices_csv: str | None = None
 
     def __post_init__(self) -> None:
@@ -317,6 +323,8 @@ class BuildingTypeSettings:
     panel_azimuth_deg: float = 0.0
     battery_scale: float = 1.0
     daily_variation_fraction: float = 0.08
+    # Homes only: ARERA contract-power class whose measured consumption is used.
+    supply_class_kw: str | None = None
 
     def __post_init__(self) -> None:
         for name in ("share", "roof_min_m2", "roof_max_m2", "daily_energy_min", "daily_energy_max",
@@ -360,13 +368,14 @@ def default_types() -> dict[str, BuildingTypeSettings]:
         "small_house": BuildingTypeSettings(
             .56, 80, 140, 1, 2, daily_energy_min=7, daily_energy_max=12,
             roof_usable_fraction_min=.16, roof_usable_fraction_max=.21, pv_limit_kw=6,
-            panel_tilt_deg=20),
+            panel_tilt_deg=20, supply_class_kw="3-4.5"),
         # Condominium: flat roof with lift room and vents; panels on 15 deg racks in rows.
         # 250-500 m2 x 30-45 % x 0.20 = 15-45 kW. Homes per floor = 80 % of footprint / home size.
         "apartment_block": BuildingTypeSettings(
             .30, 250, 500, 4, 8, home_area_m2_min=70, home_area_m2_max=110,
             daily_energy_min=5, daily_energy_max=8, roof_usable_fraction_min=.30,
-            roof_usable_fraction_max=.45, pv_limit_kw=50, panel_tilt_deg=15, battery_scale=4),
+            roof_usable_fraction_max=.45, pv_limit_kw=50, panel_tilt_deg=15, battery_scale=4,
+            supply_class_kw="1.5-3"),
         # Neighbourhood supermarket: large flat roof, low 10 deg racks for dense coverage.
         # 800-1600 m2 x 40-55 % x 0.20 = 64-176 kW. Load 0.8-1.3 kWh/m2/day (~290-475 kWh/m2/yr).
         "supermarket": BuildingTypeSettings(
@@ -389,6 +398,9 @@ class BuildingSettings:
     enabled: bool = True
     consumer_count: int = 50
     pv_density_kw_m2: float = 0.20
+    # Measured consumption per home (ARERA, province of Turin). With it, daily_energy_min/max of the
+    # homes only set how much buildings differ from the mean. null uses those values and synthetic peaks.
+    domestic_load_csv: str | None = "data/raw/arera_torino_2025_domestic_hourly.csv"
     types: dict[str, BuildingTypeSettings] = field(default_factory=default_types)
 
     def __post_init__(self) -> None:

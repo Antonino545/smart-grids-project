@@ -9,7 +9,9 @@ from random import Random
 
 from src.config import ForecastSettings, SimulationSettings
 from src.households import Household
-from src.solar import hourly_clear_sky
+from src.reference_data import PriceYear, resolve_data_path
+from src.solar import hourly_clear_sky, hourly_plane_from_radiation
+from src.weather import EpwWeather
 
 
 @dataclass(frozen=True)
@@ -95,19 +97,34 @@ def generate_inputs(households: list[Household], settings: SimulationSettings,
         price_source = "historical_csv_hourly_mean"
     else:
         history = []
+        price_year, price_source = None, "synthetic_history_hourly_mean"
+        if forecast.price_year_csv:
+            if not resolve_data_path(forecast.price_year_csv).exists():
+                raise ValueError(f"Missing price file {forecast.price_year_csv}. Download Anno2025.zip from the GME "
+                                 "site and run: python scripts/extract_gme_prices.py Anno2025.zip")
+            price_year = PriceYear(forecast.price_year_csv)
+            price_source = f"{Path(forecast.price_year_csv).stem}_hourly_mean"
         for day in range(1, forecast.historical_days + 1):
             for hour in range(24):
                 timestamp = start - timedelta(days=day) + timedelta(hours=hour)
+                if price_year is not None:
+                    history.append((timestamp, price_year.at(timestamp)))
+                    continue
                 price = (forecast.price_base_eur_kwh
                          + forecast.price_amplitude_eur_kwh * sin((hour - 14) * pi / 12)
                          + rng.uniform(-forecast.historical_price_noise_eur_kwh, forecast.historical_price_noise_eur_kwh))
                 history.append((timestamp, price))
-        price_source = "synthetic_history_hourly_mean"
     if len({timestamp for timestamp, _ in history}) != len(history):
         raise ValueError("Duplicate historical price timestamp.")
     prices = hourly_price_forecast(history, start)
     weather = None if not forecast.weather_csv else _unique_mapping(
         _read_csv(forecast.weather_csv), lambda r: parse_timestamp(r["timestamp"]), "irradiance_w_m2")
+    epw = None
+    if weather is None and forecast.weather_epw:
+        epw = EpwWeather(forecast.weather_epw)
+        epw.check_site(forecast.latitude_deg, forecast.longitude_deg)
+    weather_source = ("weather_csv_forecast" if weather is not None
+                      else "epw_weather_year" if epw is not None else "synthetic_weather_forecast")
     demands = None if not forecast.demand_csv else _unique_mapping(
         _read_csv(forecast.demand_csv),
         lambda r: (parse_timestamp(r["timestamp"]), r["household_id"]), "demand_kwh")
@@ -120,10 +137,12 @@ def generate_inputs(households: list[Household], settings: SimulationSettings,
         # Advance absolute time so DST transitions do not duplicate/miss instants.
         timestamp = (start.astimezone(timezone.utc) + timedelta(hours=hour)).astimezone(start.tzinfo)
         clock_hour = timestamp.hour
-        # One shared sky per hour: cloud factor (synthetic) or measured horizontal irradiance (CSV).
+        # One shared sky per hour: EPW radiation (default), horizontal irradiance (CSV) or cloud factor (synthetic).
         # Synthetic skies draw one factor per day and add a small hourly change, so a sunny
         # day does not jump between clear and cloudy from one hour to the next.
-        if weather is None:
+        if epw is not None:
+            sky = epw.at(timestamp)
+        elif weather is None:
             if timestamp.date() not in daily_sky:
                 daily_sky[timestamp.date()] = rng.uniform(forecast.cloud_factor_min, forecast.cloud_factor_max)
             sky = min(forecast.cloud_factor_max, max(forecast.cloud_factor_min, daily_sky[timestamp.date()]
@@ -136,7 +155,11 @@ def generate_inputs(households: list[Household], settings: SimulationSettings,
 
         def plane_irradiance(household: Household) -> float:
             orientation = (household.panel_tilt_deg, household.panel_azimuth_deg)
-            if orientation not in plane_cache:
+            if orientation not in plane_cache and epw is not None:
+                plane_cache[orientation] = hourly_plane_from_radiation(
+                    timestamp, forecast.latitude_deg, forecast.longitude_deg, *sky,
+                    forecast.ground_albedo, *orientation)
+            elif orientation not in plane_cache:
                 clear_plane, clear_horizontal = hourly_clear_sky(
                     timestamp, forecast.latitude_deg, forecast.longitude_deg, forecast.site_altitude_m,
                     forecast.clear_sky_transmittance, forecast.ground_albedo, *orientation)
@@ -173,9 +196,8 @@ def generate_inputs(households: list[Household], settings: SimulationSettings,
                 hour, timestamp.isoformat(), household.household_id, irradiance,
                 pv_forecast(household.pv_capacity_kw, irradiance, forecast.performance_factor, 1),
                 demand, prices[clock_hour],
-                "synthetic_weather_forecast" if weather is None else "weather_csv_forecast",
-                ("synthetic_household_profile" if household.building_type == "legacy_house" else "synthetic_building_profile")
-                if demands is None else "demand_csv_forecast",
+                weather_source,
+                household.demand_source if demands is None else "demand_csv_forecast",
                 price_source,
             ))
     return records
