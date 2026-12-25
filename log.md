@@ -2,6 +2,18 @@
 
 Code changes only (no results, docs or report). Newest first.
 
+## 2026-12-21 — Settings merged into `src/config.py`, tests removed
+
+**Files.** (commit `0b85945`)
+- `src/config.py` — new home of all settings and defaults, from `config/settings.py`, `config/buildings.py`, `config/demand_response.py` and `config/default.json`, which were removed.
+- `presets/` — the three JSON presets moved here from `config/`.
+- `main.py` — builds the defaults from the dataclasses, then merges the optional JSON override.
+- `tests/` — removed, so the test files named in older entries no longer exist.
+
+## 2026-12-20/21 — Scenarios G–L removed
+
+**Files.** Only scenarios A–F remain in `src/experiments.py` (commits `3311b00`, `4126d69`, `c1ebf8c`). Older entries that mention G–L describe the code before this change.
+
 ## 2026-12-04 — Stale comment in experiments.py corrected
 
 **Files.** `src/experiments.py` — the comment above `REGULATOR_OVERRIDES` gave B's grid energy as 17,959 kWh; after the local-market change it is 15,307 kWh (15,121 imported + 186 exported). Comment only; no behaviour change.

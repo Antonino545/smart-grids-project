@@ -10,6 +10,9 @@
 \definecolor{navy}{HTML}{19364F}
 \hypersetup{colorlinks=true,linkcolor=navy,urlcolor=navy,pdftitle={Smart Grids Team Guide}}
 \lstset{basicstyle=\ttfamily\small,breaklines=true,columns=fullflexible,keepspaces=true}
+\lstdefinestyle{source}{language=Python,basicstyle=\ttfamily\footnotesize,keywordstyle=\color{navy}\bfseries,commentstyle=\color{gray},showstringspaces=false,frame=leftline,framesep=6pt,xleftmargin=10pt,rulecolor=\color{navy}}
+% Start a new page when less than #1 is left, so headings stay with their content.
+\newcommand{\needspace}[1]{\par\ifdim\pagegoal=\maxdimen\else\ifdim\dimexpr\pagegoal-\pagetotal\relax<\dimexpr#1\relax\newpage\fi\fi}
 \setlength{\parindent}{0pt}
 \setlength{\emergencystretch}{3em}
 \setlength{\tabcolsep}{4pt}
@@ -21,13 +24,13 @@
 {\LARGE\bfseries Prosumer community simulator\newline{}with heterogeneous buildings\par}\medskip
 \par\medskip
 
-{\small 21 December 2026\par}
+{\small 25 December 2026\par}
 \par\medskip
 
 The design contains \textbf{150 aggregate building meters: 100 prosumers and 50 consumers}. The original PV-equipped buildings remain unchanged; the added consumers have no PV or batteries. There are 84 small houses, 45 blocks, 15 supermarkets and 6 schools, including \textbf{1005 homes}. Exactly 55 prosumers own batteries. Each block shares one roof and one meter.
 \par\medskip
 
-{\small \textbf{For the team:} sections \ref{sec:11}--\ref{sec:22} explain every parameter. The demand-response comparison, hourly behavior, worked example and limitations are explained on sections \ref{sec:23}--\ref{sec:25}. The final two sections check the results against the project directives and the course theory, and describe the design choices that affect them.\par}
+{\small \textbf{For the team:} sections \ref{sec:11}--\ref{sec:22} explain every parameter. The demand-response comparison, hourly behavior, worked example and limitations are explained on sections \ref{sec:23}--\ref{sec:25}. Sections \ref{sec:c1}--\ref{sec:c9} explain the code, file by file and step by step. The final two sections check the results against the project directives and the course theory, and describe the design choices that affect them.\par}
 \par\medskip
 
 \section{Community and main result}\label{sec:1}
@@ -69,7 +72,7 @@ With storage, regulation changes P2P energy from \textbf{698.534 to 2,058.761 kW
 \section{Neighborhood layout and building types}\label{sec:2}
 \par\medskip
 
-Every row contains 10 original prosumers and 5 new consumers: all ten neighborhoods are mixed. H001-H100 retain their original groups, PV, profiles and battery ownership; H101-H150 are consumer-only meters. The additions comprise 25 houses, 15 blocks, 5 supermarkets and 5 schools, shuffled across groups with five consumers per group.
+Every row contains 10 original prosumers and 5 new consumers: all ten neighborhoods are mixed. H001-H100 retain their original groups, PV, profiles and battery ownership; H101-H150 are consumer-only meters. The additions comprise 28 houses, 15 blocks, 5 supermarkets and 2 schools, shuffled across groups with five consumers per group.
 \par\medskip
 
 \begin{center}\includegraphics[width=\linewidth,height=0.45\textheight,keepaspectratio]{images/community_map.png}\end{center}
@@ -358,7 +361,7 @@ B, D and F keep the fund at the end of the day. Changes to fees, reward tiers or
 \subsection*{Recorded checks}
 \par\medskip
 
-The recorded full suite passed \textbf{92 tests} on 21 December 2026. All 6 saved scenarios passed independent energy, cash and blockchain verification. Tests include unchanged battery ownership, type allocation, one-roof sizing, increased block demand with floors, school weekend reduction, commercial night load, losses/SOC, rewards and forecast cutoff.
+On 25 December 2026 a fresh run reproduced the saved metrics of all scenarios A--F exactly, with fixed demand and with demand shifting. Both sets of saved results also passed the separate energy, cash and blockchain verification in scripts/verify\_results.py. The simulator itself checks every meter in every hour; section \ref{sec:c6} lists the checks.
 \par\medskip
 
 Maximum absolute community energy residual: 1.88e-12 kWh. Maximum financial residual: 9.09e-13 EUR. Numerical residuals are checked at explicit tolerances.
@@ -409,6 +412,9 @@ Sections \ref{sec:1}--\ref{sec:5} & Community, building types, physical models a
 Sections \ref{sec:6}--\ref{sec:10} & Actual outcomes and numerical verification. \\ \addlinespace[3pt]
 Sections \ref{sec:12}--\ref{sec:20} and \ref{sec:22} & Exact parameter names, values, units and implemented effects. \\ \addlinespace[3pt]
 Section \ref{sec:21} & Worked shared-roof example and steps for a controlled team experiment. \\ \addlinespace[3pt]
+Sections \ref{sec:23}--\ref{sec:25} & Demand shifting: results, rules and worked example. \\ \addlinespace[3pt]
+Sections \ref{sec:c1}--\ref{sec:c9} & How the code works, with excerpts, one real purchase and likely questions. \\ \addlinespace[3pt]
+Sections \ref{sec:34}--\ref{sec:35} & Project directives, course theory and limitations. \\ \addlinespace[3pt]
 \bottomrule
 \end{longtable}
 \endgroup
@@ -984,6 +990,670 @@ Higher direct self-consumption can leave less PV for neighbors, reducing P2P kWh
 
 Fixed outputs remain in results/; shifted outputs are in results/demand\_response/. The paired CSV/JSON is demand\_response\_comparison. Inspect inputs/demand\_shifts.csv and hourly\_inputs\_baseline.csv in the shifted folder to trace each transfer. The model uses supplied forecasts, not future actual measurements; incomplete calendar days remain unchanged.
 \par\medskip
+
+% --- BEGIN code guide ---
+\clearpage
+
+\section{Code guide: how the program is organised}\label{sec:c1}
+\par\medskip
+
+The next sections explain the code itself: which file does what, in which order things run, and why each step is written the way it is. Code excerpts are copied from the project files; line numbers refer to the version of 25 December 2026. The program is plain Python. Apart from the charts, which use numpy and matplotlib, it needs only the standard library.
+\par\medskip
+
+\needspace{9\baselineskip}
+\subsection*{The path from command to results}
+\par\medskip
+
+\begin{enumerate}
+\item \nolinkurl{main.py} reads the command line and builds the configuration.
+\item \nolinkurl{src/experiments.py} creates the community and the hourly inputs \textbf{once}, so every scenario sees identical data.
+\item \nolinkurl{src/simulator.py} runs one scenario, hour by hour: battery, P2P, aggregator, grid, payments, block.
+\item \nolinkurl{src/metrics.py} computes the result figures and \nolinkurl{src/output.py} writes the files.
+\item The chart modules draw the figures from the results held in memory.
+\item \nolinkurl{scripts/verify_results.py} reads the saved files again and checks them separately.
+\end{enumerate}
+
+\needspace{9\baselineskip}
+\subsection*{One job per file}
+\par\medskip
+
+\begingroup\small
+\begin{longtable}{>{\RaggedRight\arraybackslash}p{\dimexpr0.300\linewidth-2\tabcolsep\relax}>{\RaggedRight\arraybackslash}p{\dimexpr0.700\linewidth-2\tabcolsep\relax}}
+\toprule
+\textbf{File} & \textbf{What it does} \\ \midrule
+\endfirsthead
+\toprule
+\textbf{File} & \textbf{What it does} \\ \midrule
+\endhead
+\nolinkurl{main.py} & Command-line options, defaults plus JSON overrides, error handling. \\ \addlinespace[3pt]
+\nolinkurl{src/config.py} & Every setting and its default value, with validity checks. \\ \addlinespace[3pt]
+\nolinkurl{src/households.py} & The \nolinkurl{Household} record; creates prosumers and consumers; chooses battery owners. \\ \addlinespace[3pt]
+\nolinkurl{src/building_profiles.py} & Building types, roof, floors, homes, PV size and 24-hour load shape. \\ \addlinespace[3pt]
+\nolinkurl{src/solar.py} & Sun position and clear-sky light on a tilted panel. \\ \addlinespace[3pt]
+\nolinkurl{src/forecasting.py} & Hourly PV, demand and reference price for each meter; reads optional CSV data. \\ \addlinespace[3pt]
+\nolinkurl{src/demand_response.py} & Optional shift of flexible demand towards the owner's own PV surplus. \\ \addlinespace[3pt]
+\nolinkurl{src/battery.py} & Battery state: how much can be charged or discharged, and the losses. \\ \addlinespace[3pt]
+\nolinkurl{src/balancing.py} & Each meter first uses its own PV and battery. What is left is its balance. \\ \addlinespace[3pt]
+\nolinkurl{src/market.py} & The \nolinkurl{Offer} and \nolinkurl{Transaction} records, price limits and safe energy transfer. \\ \addlinespace[3pt]
+\nolinkurl{src/p2p_market.py} & Trading between neighbours in the same group. \\ \addlinespace[3pt]
+\nolinkurl{src/aggregator.py} & Local market across all groups, for what P2P left over. \\ \addlinespace[3pt]
+\nolinkurl{src/external_grid.py} & Buys or sells everything still unsettled at the grid tariffs. \\ \addlinespace[3pt]
+\nolinkurl{src/regulator.py} & Price guidance, rewards, grid fees and the fund. \\ \addlinespace[3pt]
+\nolinkurl{src/ledger.py} & Every payment, with one payer and one payee. \\ \addlinespace[3pt]
+\nolinkurl{src/blockchain.py} & One proof-of-stake block per hour. \\ \addlinespace[3pt]
+\nolinkurl{src/simulator.py} & The hourly loop that calls all of the above in order. \\ \addlinespace[3pt]
+\nolinkurl{src/experiments.py} & Definition of scenarios A--F and the shared run. \\ \addlinespace[3pt]
+\nolinkurl{src/metrics.py}, \nolinkurl{src/output.py} & Result figures; CSV and JSON files. \\ \addlinespace[3pt]
+\nolinkurl{src/charts.py}, \nolinkurl{src/result_charts.py}, \nolinkurl{src/building_charts.py}, \nolinkurl{src/demand_response_charts.py}, \nolinkurl{src/community_map.py} & Figures and the data behind them. \\ \addlinespace[3pt]
+\nolinkurl{scripts/verify_results.py} & Independent check of the saved files. \\ \addlinespace[3pt]
+\bottomrule
+\end{longtable}
+\endgroup
+
+\needspace{9\baselineskip}
+\subsection*{The records that move through the program}
+\par\medskip
+
+\begingroup\small
+\begin{longtable}{>{\RaggedRight\arraybackslash}p{\dimexpr0.240\linewidth-2\tabcolsep\relax}>{\RaggedRight\arraybackslash}p{\dimexpr0.200\linewidth-2\tabcolsep\relax}>{\RaggedRight\arraybackslash}p{\dimexpr0.560\linewidth-2\tabcolsep\relax}}
+\toprule
+\textbf{Record} & \textbf{Defined in} & \textbf{Content} \\ \midrule
+\endfirsthead
+\toprule
+\textbf{Record} & \textbf{Defined in} & \textbf{Content} \\ \midrule
+\endhead
+\nolinkurl{Household} & \nolinkurl{households.py} & One meter: group, role, building, PV size, battery, load shape, bid and ask multipliers. Never changes during a run. \\ \addlinespace[3pt]
+\nolinkurl{HourlyInput} & \nolinkurl{forecasting.py} & One meter in one hour: light, PV, demand, reference price and data source. \\ \addlinespace[3pt]
+\nolinkurl{BalanceResult} & \nolinkurl{balancing.py} & What the meter did with its own PV and battery, and the remaining balance. \\ \addlinespace[3pt]
+\nolinkurl{Offer} & \nolinkurl{market.py} & The meter's balance on the market. \textbf{Positive means energy to sell, negative means energy to buy.} \\ \addlinespace[3pt]
+\nolinkurl{Transaction} & \nolinkurl{market.py} & A finished trade: seller, buyer, kWh, price, market and reward. Cannot be edited. \\ \addlinespace[3pt]
+\nolinkurl{CashMovement} & \nolinkurl{ledger.py} & One payment in EUR. \\ \addlinespace[3pt]
+\nolinkurl{Block} & \nolinkurl{blockchain.py} & The internal trades of one hour, linked to the previous block. \\ \addlinespace[3pt]
+\bottomrule
+\end{longtable}
+\endgroup
+
+\needspace{12\baselineskip}
+
+\section{Code guide: start-up, settings and scenarios}\label{sec:c2}
+\par\medskip
+
+\needspace{9\baselineskip}
+\subsection*{Settings}
+\par\medskip
+
+\nolinkurl{src/config.py} holds one dataclass per topic, such as \nolinkurl{BatterySettings} or \nolinkurl{MarketSettings}. They are \emph{frozen}: once created, a setting cannot change by accident during a run. Each class checks its own values in \nolinkurl{__post_init__}, so a wrong value stops the program before any result is produced. For example, the market settings require every offer to lie between the export and the import tariff:
+\par\medskip
+
+{\small\textbf{\nolinkurl{src/config.py}}, lines 183--185\par}
+\begin{lstlisting}[style=source]
+if not (self.grid_export_tariff_eur_kwh <= self.minimum_offer_eur_kwh
+        <= self.maximum_offer_eur_kwh <= self.grid_import_tariff_eur_kwh):
+    raise ValueError("Offer bounds must lie between grid export and import tariffs.")
+\end{lstlisting}
+\par\medskip
+
+\nolinkurl{load_configuration} in \nolinkurl{main.py} starts from these defaults and copies a JSON file over them, field by field. A JSON file therefore needs only the values that change. Unknown names are refused, so a spelling mistake cannot pass unnoticed. \nolinkurl{main()} returns 0 when the run succeeds and 1, with a message, when it fails.
+\par\medskip
+
+\needspace{9\baselineskip}
+\subsection*{Scenarios}
+\par\medskip
+
+A scenario is only three switches: batteries on or off, regulation on or off, and what a battery owner does first with surplus PV.
+\par\medskip
+
+{\small\textbf{\nolinkurl{src/experiments.py}}, lines 16--23\par}
+\begin{lstlisting}[style=source]
+SCENARIOS = {
+    "A": (True, False, "self_consumption_first"),
+    "B": (True, True, "self_consumption_first"),
+    "C": (False, False, "self_consumption_first"),
+    "D": (False, True, "self_consumption_first"),
+    "E": (True, False, "p2p_priority"),
+    "F": (True, True, "p2p_priority"),
+}
+\end{lstlisting}
+\par\medskip
+
+\nolinkurl{run_experiments} creates the households and inputs once and passes the same objects to every scenario. It then checks that all scenarios report the same input hash. This is why a difference between A and B can only come from the regulator, not from different weather or demand.
+\par\medskip
+
+\needspace{9\baselineskip}
+\subsection*{Controlled randomness}
+\par\medskip
+
+The program uses random draws but always gives the same result, because every draw starts from the seed (42 by default). Each topic has its own generator, so changing one part does not disturb the others.
+\par\medskip
+
+\begingroup\small
+\begin{longtable}{>{\RaggedRight\arraybackslash}p{\dimexpr0.300\linewidth-2\tabcolsep\relax}>{\RaggedRight\arraybackslash}p{\dimexpr0.700\linewidth-2\tabcolsep\relax}}
+\toprule
+\textbf{Generator} & \textbf{Used for} \\ \midrule
+\endfirsthead
+\toprule
+\textbf{Generator} & \textbf{Used for} \\ \midrule
+\endhead
+seed & Which prosumers own a battery. \\ \addlinespace[3pt]
+seed + 1000 & Noise of past prices, then cloud factors. \\ \addlinespace[3pt]
+seed + 2000 + hour & Order in which buyers take their turn in P2P. The same in every scenario. \\ \addlinespace[3pt]
+seed + 3000 & Building types of the prosumers. \\ \addlinespace[3pt]
+seed + 4000 & Size, load and price multipliers of the prosumers. \\ \addlinespace[3pt]
+seed + 5000 / 5001 & Daily demand variation of prosumers / consumers. \\ \addlinespace[3pt]
+seed + 6000 & All properties of the added consumers. \\ \addlinespace[3pt]
+\bottomrule
+\end{longtable}
+\endgroup
+
+\needspace{12\baselineskip}
+
+\section{Code guide: creating the community and its inputs}\label{sec:c3}
+\par\medskip
+
+\needspace{9\baselineskip}
+\subsection*{Households and buildings}
+\par\medskip
+
+\nolinkurl{generate_households} first spreads the 55 batteries: each group gets five, and five groups drawn at random get one more. \nolinkurl{assign_building_types} turns the shares (56, 30, 10 and 4 percent) into whole buildings and deals them to the groups like cards. \nolinkurl{building_attributes} then draws roof, floors, homes and daily energy for each building. \nolinkurl{generate_consumers} does the same for the 50 consumers and sets their PV to zero.
+\par\medskip
+
+PV size depends only on the single roof, never on the number of floors:
+\par\medskip
+
+{\small\textbf{\nolinkurl{src/building_profiles.py}}, lines 43--45\par}
+\begin{lstlisting}[style=source]
+def roof_pv_capacity(roof_area_m2: float, usable_fraction: float, density_kw_m2: float, limit_kw: float) -> float:
+    """A building has one roof. Floors and home counts deliberately do not enter."""
+    return min(roof_area_m2 * usable_fraction * density_kw_m2, limit_kw)
+\end{lstlisting}
+\par\medskip
+
+The load shape is a list of 24 weights. Homes have a constant base plus a morning and an evening peak. Shops and schools have a base plus an extra load during opening hours. The weights are scaled so that their sum equals the building's daily energy; the shape can therefore change without changing the daily total.
+\par\medskip
+
+\needspace{9\baselineskip}
+\subsection*{Sunlight}
+\par\medskip
+
+\nolinkurl{src/solar.py} works in three steps. \nolinkurl{sun_position} finds where the sun is over Turin. \nolinkurl{clear_sky} computes the light without clouds: direct, diffuse and total horizontal. \nolinkurl{plane_irradiance} moves that light onto the tilted panel by adding direct light, light from the sky and light reflected by the ground. \nolinkurl{hourly_clear_sky} repeats this every five minutes and averages the hour. Its results are cached, because many roofs share the same tilt.
+\par\medskip
+
+\needspace{9\baselineskip}
+\subsection*{Hourly inputs}
+\par\medskip
+
+\nolinkurl{generate_inputs} builds one row per meter and hour: 150 meters $\times$ 24 hours = 3,600 rows. PV energy is
+\par\medskip
+
+{\small\textbf{\nolinkurl{src/forecasting.py}}, line 65\par}
+\begin{lstlisting}[style=source]
+return min(capacity_kw, capacity_kw * irradiance_w_m2 / 1000 * performance_factor) * timestep_hours
+\end{lstlisting}
+\par\medskip
+
+that is, panel power $\times$ light $\times$ 0.75 for losses, never above the installed power. Demand is the load shape multiplied by one random factor per day. The reference price of an hour is the average of past prices at the same clock hour. Prices from the start of the simulation onwards are ignored, so the forecast never looks into the future:
+\par\medskip
+
+{\small\textbf{\nolinkurl{src/forecasting.py}}, lines 54--55\par}
+\begin{lstlisting}[style=source]
+if timestamp < cutoff:
+    prices[timestamp.astimezone(cutoff.tzinfo).hour].append(price)
+\end{lstlisting}
+\par\medskip
+
+\needspace{9\baselineskip}
+\subsection*{Optional demand shift}
+\par\medskip
+
+\nolinkurl{shift_demand} runs before the simulation and only when enabled. It looks at prosumers without a battery, starts from the hours with the largest shortage and moves part of that demand to hours of the same day with spare PV. It returns new rows and a journal of every move; the original inputs stay untouched. Section \ref{sec:24} explains the limits.
+\par\medskip
+
+\needspace{12\baselineskip}
+
+\section{Code guide: one simulated hour}\label{sec:c4}
+\par\medskip
+
+\nolinkurl{run_simulation} in \nolinkurl{src/simulator.py} is the heart of the program. For every hour it performs these steps, always in this order:
+\par\medskip
+
+\begin{enumerate}
+\item \textbf{Self-balancing.} Each meter uses its own PV, then its battery (\nolinkurl{self_balance}).
+\item \textbf{Offers.} The remaining balance becomes an offer with a bid and an ask price (\nolinkurl{make_offer}).
+\item \textbf{Regulator opens the hour.} It fixes the reward rate and adjusts prices (\nolinkurl{begin_hour}, \nolinkurl{guide}). Only in B, D and F.
+\item \textbf{P2P.} Neighbours in the same group trade (\nolinkurl{trade_p2p}).
+\item \textbf{Late charging.} Only in E and F: PV that was not sold now charges the owner's battery.
+\item \textbf{Aggregator.} Prices return to the original ones; leftovers are matched across groups (\nolinkurl{trade_aggregator}).
+\item \textbf{Grid.} Whatever is left is bought or sold at the tariffs (\nolinkurl{settle_grid}).
+\item \textbf{Checks and payments.} \nolinkurl{verify_hour} checks the energy of every meter; the ledger records each payment.
+\item \textbf{Regulator closes the hour.} It collects grid fees, which can be spent only from the next hour (\nolinkurl{end_hour}).
+\item \textbf{Block.} P2P and aggregator trades go into a new block (\nolinkurl{mint_hour}) and the whole chain is validated.
+\end{enumerate}
+
+The market part of the loop in the source:
+\par\medskip
+
+{\small\textbf{\nolinkurl{src/simulator.py}}, lines 69--87\par}
+\begin{lstlisting}[style=source]
+# Independent hourly streams prevent scenario-specific trade counts changing later order.
+trades = trade_p2p(offers, hour, Random(settings.random_seed + 2000 + hour), regulator)
+if battery_strategy == "p2p_priority":
+    # Only unsold owner PV can charge here; purchased energy never enters storage.
+    for balance, offer in zip(balances, offers):
+        battery = batteries.get(balance.household_id)
+        if battery and offer.balance_kwh > 0:
+            flow = battery.operate(offer.balance_kwh, settings.timestep_hours)
+            offer.balance_kwh -= flow.charge_kwh
+            balance.balance_kwh -= flow.charge_kwh
+            balance.charge_kwh += flow.charge_kwh
+            balance.battery_loss_kwh += flow.loss_kwh
+            balance.stored_end_kwh, balance.soc = battery.stored_kwh, battery.soc
+# Guidance targets P2P only; aggregator offers revert to original parameters.
+for offer in offers:
+    offer.bid_eur_kwh = offer.original_bid_eur_kwh
+    offer.ask_eur_kwh = offer.original_ask_eur_kwh
+trades += trade_aggregator(offers, hour)
+trades += settle_grid(offers, hour, market)
+\end{lstlisting}
+\par\medskip
+
+\needspace{9\baselineskip}
+\subsection*{Self-balancing}
+\par\medskip
+
+\nolinkurl{self_balance} computes PV minus demand. If the meter has a battery, a positive result charges it and a negative one discharges it. In E and F charging is postponed until after P2P. The function also verifies that energy going in equals energy going out before it returns.
+\par\medskip
+
+\needspace{9\baselineskip}
+\subsection*{Battery}
+\par\medskip
+
+\nolinkurl{operate} chooses the smallest of three limits: the energy available or needed, the power limit, and the room or content left in the battery. Part of the energy is lost in conversion, both when charging and when discharging:
+\par\medskip
+
+{\small\textbf{\nolinkurl{src/battery.py}}, lines 35--43\par}
+\begin{lstlisting}[style=source]
+if balance_kwh > 0:
+    charge = min(balance_kwh, s.max_charge_power_kw * timestep_hours,
+                 max(0.0, s.capacity_kwh * s.max_soc - self.stored_kwh) / s.charge_efficiency)
+    self.stored_kwh += charge * s.charge_efficiency
+    return BatteryFlow(charge_kwh=charge, loss_kwh=charge * (1 - s.charge_efficiency))
+discharge = min(-balance_kwh, s.max_discharge_power_kw * timestep_hours,
+                max(0.0, self.stored_kwh - s.capacity_kwh * s.min_soc) * s.discharge_efficiency)
+self.stored_kwh -= discharge / s.discharge_efficiency
+return BatteryFlow(discharge_kwh=discharge, loss_kwh=discharge * (1 / s.discharge_efficiency - 1))
+\end{lstlisting}
+\par\medskip
+
+Example: a house battery has 1 kWh of spare PV. It takes 1 kWh from the PV, stores 0.95 kWh and loses 0.05 kWh. The battery never charges from the grid or from neighbours, and never sells its energy.
+\par\medskip
+
+\needspace{12\baselineskip}
+
+\section{Code guide: the three markets}\label{sec:c5}
+\par\medskip
+
+\needspace{9\baselineskip}
+\subsection*{Offers}
+\par\medskip
+
+\nolinkurl{make_offer} multiplies the reference price by the meter's personal bid and ask multipliers and keeps the result between EUR 0.06 and 0.30 per kWh. A bid is the most a buyer will pay; an ask is the least a seller will accept. \nolinkurl{transfer_energy} moves energy between two offers. It refuses trades with oneself and trades larger than what the buyer needs or the seller has.
+\par\medskip
+
+\needspace{9\baselineskip}
+\subsection*{P2P: neighbours trade first}
+\par\medskip
+
+Groups are handled one at a time. Buyers take turns in random order; sellers are sorted from the cheapest. Each buyer buys from the first seller with energy left, then from the next. A trade happens only when the bid is at least the price, and the buyer pays the seller's ask:
+\par\medskip
+
+{\small\textbf{\nolinkurl{src/p2p_market.py}}, lines 22--40\par}
+\begin{lstlisting}[style=source]
+for buyer in buyers:
+    for seller in sellers:
+        quantity = min(-buyer.balance_kwh, seller.balance_kwh)
+        if quantity <= TOLERANCE:
+            continue
+        price, reward, reservation = seller.ask_eur_kwh, 0.0, None
+        bid = buyer.bid_eur_kwh
+        if regulator is not None:
+            bid, price, reward, reservation = regulator.quote(buyer, seller, quantity)
+        if bid + TOLERANCE < price:
+            if reservation is not None:
+                regulator.release(reservation)
+            continue
+        transfer_energy(buyer, seller, quantity)
+        transaction = Transaction(f"p2p-{hour:03d}-{len(transactions):05d}", hour, "p2p",
+                                  seller.household_id, buyer.household_id, quantity, price, reward)
+        if reservation is not None:
+            regulator.pay(reservation, transaction.transaction_id)
+        transactions.append(transaction)
+\end{lstlisting}
+\par\medskip
+
+\nolinkurl{quote} is where the regulator can lower the price and promise a reward. If the bid is still too low, \nolinkurl{release} gives the promised money back to the fund and the buyer tries the next seller.
+\par\medskip
+
+\needspace{9\baselineskip}
+\subsection*{Aggregator: leftovers across groups}
+\par\medskip
+
+The highest bid is matched with the lowest ask, whatever the group, at the average of the two prices. There is no check that the bid reaches the ask. This is deliberate: both prices lie between the grid tariffs, so their average is never worse than the grid for either side.
+\par\medskip
+
+{\small\textbf{\nolinkurl{src/aggregator.py}}, lines 23--35\par}
+\begin{lstlisting}[style=source]
+for buyer in buyers:
+    while buyer.balance_kwh < -TOLERANCE and seller_index < len(sellers):
+        seller = sellers[seller_index]
+        quantity = min(-buyer.balance_kwh, seller.balance_kwh)
+        transfer_energy(buyer, seller, quantity)
+        transactions.append(Transaction(
+            f"agg-{hour:03d}-{len(transactions):05d}", hour, "aggregator",
+            seller.household_id, buyer.household_id, quantity,
+            (buyer.bid_eur_kwh + seller.ask_eur_kwh) / 2,
+        ))
+        if seller.balance_kwh <= TOLERANCE:
+            seller_index += 1
+return transactions
+\end{lstlisting}
+\par\medskip
+
+The matching ends when there are no buyers or no sellers left. For this reason the community never imports and exports in the same hour.
+\par\medskip
+
+\needspace{9\baselineskip}
+\subsection*{External grid}
+\par\medskip
+
+\nolinkurl{settle_grid} closes every remaining balance: shortages pay EUR 0.30 per kWh, surpluses earn EUR 0.06. After this step every balance is zero.
+\par\medskip
+
+\needspace{12\baselineskip}
+
+\section{Code guide: regulator, payments and checks}\label{sec:c6}
+\par\medskip
+
+\needspace{9\baselineskip}
+\subsection*{Life of the fund in one hour}
+\par\medskip
+
+At the start of the hour, \nolinkurl{begin_hour} chooses the reward rate from the money in the fund. The rate stays the same for the whole hour:
+\par\medskip
+
+{\small\textbf{\nolinkurl{src/regulator.py}}, lines 66--67\par}
+\begin{lstlisting}[style=source]
+s.upper_reward_eur_kwh if self._opening >= s.upper_tier_budget_eur else
+s.lower_reward_eur_kwh if self._opening >= s.lower_tier_budget_eur else 0.0)
+\end{lstlisting}
+\par\medskip
+
+\nolinkurl{guide} moves every price 65 percent of the way towards a target close to the reference price: 1.04 times the reference for bids and 0.96 times for asks. The bid target is above the ask target, so more pairs become compatible.
+\par\medskip
+
+{\small\textbf{\nolinkurl{src/regulator.py}}, lines 73--75\par}
+\begin{lstlisting}[style=source]
+def guided(original, multiplier):
+    value = (1 - s.guidance_strength) * original + s.guidance_strength * reference * multiplier
+    return max(market.minimum_offer_eur_kwh, min(market.maximum_offer_eur_kwh, value))
+\end{lstlisting}
+\par\medskip
+
+\nolinkurl{quote} reserves the \emph{full} reward before offering a discount, so the fund can never promise money it does not have. The buyer's price falls by half of the reward rate and the seller receives the whole reward. If the fund is too low, the guided prices still apply but there is no reward. \nolinkurl{pay} spends the reservation when the trade is done.
+\par\medskip
+
+\nolinkurl{end_hour} charges EUR 0.01 for each kWh exchanged with the grid. The money enters the fund after trading, so it can only pay rewards from the following hour.
+\par\medskip
+
+\needspace{9\baselineskip}
+\subsection*{Optional rules, off by default}
+\par\medskip
+
+\begingroup\small
+\begin{longtable}{>{\RaggedRight\arraybackslash}p{\dimexpr0.260\linewidth-2\tabcolsep\relax}>{\RaggedRight\arraybackslash}p{\dimexpr0.740\linewidth-2\tabcolsep\relax}}
+\toprule
+\textbf{Setting} & \textbf{Effect} \\ \midrule
+\endfirsthead
+\toprule
+\textbf{Setting} & \textbf{Effect} \\ \midrule
+\endhead
+\nolinkurl{fee_scope} & \nolinkurl{all_grid} charges every grid kWh. \nolinkurl{missed_local} charges only the part that a neighbour in the same group could have traded in that hour. \\ \addlinespace[3pt]
+\nolinkurl{reward_mode} & \nolinkurl{tiered} uses the fixed rates. \nolinkurl{budget_sized} divides the fund by the P2P energy possible in the hour, up to \nolinkurl{max_reward_eur_kwh}. \\ \addlinespace[3pt]
+\nolinkurl{refund_leftover} & When true, the fund is returned at the end of the day to those who traded P2P, in proportion to their kWh. \\ \addlinespace[3pt]
+\bottomrule
+\end{longtable}
+\endgroup
+
+Scenarios A--F in this report use the defaults.
+\par\medskip
+
+\needspace{9\baselineskip}
+\subsection*{Ledger}
+\par\medskip
+
+\nolinkurl{Ledger.transfer} writes one payment with one payer and one payee. An account's balance is what it received minus what it paid. Since each euro leaves one account and enters another, the sum of all accounts must be zero; \nolinkurl{verify} checks this.
+\par\medskip
+
+\needspace{9\baselineskip}
+\subsection*{Where mistakes are caught}
+\par\medskip
+
+\begingroup\small
+\begin{longtable}{>{\RaggedRight\arraybackslash}p{\dimexpr0.320\linewidth-2\tabcolsep\relax}>{\RaggedRight\arraybackslash}p{\dimexpr0.680\linewidth-2\tabcolsep\relax}}
+\toprule
+\textbf{Check} & \textbf{What it guarantees} \\ \midrule
+\endfirsthead
+\toprule
+\textbf{Check} & \textbf{What it guarantees} \\ \midrule
+\endhead
+\nolinkurl{BalanceResult.verify} & PV + discharge = demand + charge + balance, and the battery content matches its flows. \\ \addlinespace[3pt]
+\nolinkurl{verify_hour} & Every meter's balance is exactly covered by its trades; no trade has zero or negative energy. \\ \addlinespace[3pt]
+Fund against ledger & After each hour the regulator's own total equals its ledger account. \\ \addlinespace[3pt]
+\nolinkurl{Blockchain.validate} & Runs after each new block over the whole chain. \\ \addlinespace[3pt]
+\nolinkurl{calculate_metrics} & Community energy and money add up before the scenario summary is saved. \\ \addlinespace[3pt]
+\nolinkurl{verify_results.py} & Reads the saved files and repeats the hash, chain, payment, energy and fund checks. \\ \addlinespace[3pt]
+\bottomrule
+\end{longtable}
+\endgroup
+
+Tolerances are tiny, such as $10^{-8}$ kWh, and exist only because computers round decimal numbers. If a check fails, the program stops with an error instead of reporting success.
+\par\medskip
+
+\needspace{12\baselineskip}
+
+\section{Code guide: the blockchain}\label{sec:c7}
+\par\medskip
+
+The chain is a record of trades. It does not decide who trades or at what price. Each hour adds one block with all P2P and aggregator trades; grid trades are not included.
+\par\medskip
+
+\needspace{9\baselineskip}
+\subsection*{1. The hash}
+\par\medskip
+
+A hash is a fingerprint of the block. Changing any trade gives a completely different hash. Each block also stores the previous block's hash, so changing an old block breaks every link after it.
+\par\medskip
+
+{\small\textbf{\nolinkurl{src/blockchain.py}}, lines 30--34\par}
+\begin{lstlisting}[style=source]
+payload = asdict(self)
+del payload["hash"]
+del payload["approvals"]
+encoded = json.dumps(payload, sort_keys=True, separators=(",", ":"), allow_nan=False).encode()
+return hashlib.sha256(encoded).hexdigest()
+\end{lstlisting}
+\par\medskip
+
+\needspace{9\baselineskip}
+\subsection*{2. Choosing the proposer}
+\par\medskip
+
+Ten validators hold stakes from EUR 100 down to EUR 10. One is drawn to propose the block, and a larger stake means a higher chance: \nolinkurl{validator-01} has 100 of the 550 EUR in total, about 18 percent. The draw starts from the previous hash, so anyone can repeat it and get the same name.
+\par\medskip
+
+{\small\textbf{\nolinkurl{src/blockchain.py}}, lines 73--77\par}
+\begin{lstlisting}[style=source]
+seed_text = f"{previous_hash}:{hour}:{attempt}"
+seed = int(hashlib.sha256(seed_text.encode()).hexdigest(), 16)
+weights = [stakes[validator] for validator in self.validator_ids]
+chosen = Random(seed).choices(self.validator_ids, weights=weights)[0]
+return chosen
+\end{lstlisting}
+\par\medskip
+
+\needspace{9\baselineskip}
+\subsection*{3. Approval}
+\par\medskip
+
+The other validators check the proposer, the link, the hash and the trades (\nolinkurl{verify_proposal}). The block is added when the validators who approve hold at least two thirds of the stake. Otherwise the proposer loses half of its stake (\emph{slashing}) and another proposer is drawn:
+\par\medskip
+
+{\small\textbf{\nolinkurl{src/blockchain.py}}, lines 124--133\par}
+\begin{lstlisting}[style=source]
+approving_stake = sum(self.stakes[validator] for validator in approvals)
+if approving_stake >= APPROVAL_THRESHOLD * sum(self.stakes.values()):
+    block.approvals = approvals
+    self.blocks.append(block)
+    return block
+# Refused proposal: the proposer loses part of its stake and a new proposer is drawn.
+penalty = self.stakes[block.validator_id] * self.settings.slash_fraction
+self.stakes[block.validator_id] -= penalty
+self.slashing_events.append({"hour": hour, "attempt": attempt,
+                             "validator_id": block.validator_id, "amount_eur": penalty})
+\end{lstlisting}
+\par\medskip
+
+\needspace{9\baselineskip}
+\subsection*{4. Validation}
+\par\medskip
+
+\nolinkurl{validate} replays the chain from the first block: draws, stakes, hashes, links, times and approvals. It also checks that the trades on the chain are exactly the internal trades of the simulation, with none missing, added or repeated.
+\par\medskip
+
+\needspace{9\baselineskip}
+\subsection*{What it is not}
+\par\medskip
+
+All validators run inside the same program and are honest, so no block is refused in the saved runs. There are no digital signatures and no network. Stakes are separate from the electricity payments and never enter the ledger.
+\par\medskip
+
+\needspace{12\baselineskip}
+
+\section{Code guide: following one real purchase}\label{sec:c8}
+\par\medskip
+
+This example is taken from the saved results of scenario B, 15 June, 13:00--14:00 (hour 13). The buyer is \textbf{H124}, an apartment block in group 4 without PV. It needs 5.000 kWh. The reference price is EUR 0.15719 per kWh.
+\par\medskip
+
+\begingroup\small
+\begin{longtable}{>{\RaggedRight\arraybackslash}p{\dimexpr0.300\linewidth-2\tabcolsep\relax}>{\RaggedRight\arraybackslash}p{\dimexpr0.420\linewidth-2\tabcolsep\relax}>{\RaggedRight\arraybackslash}p{\dimexpr0.280\linewidth-2\tabcolsep\relax}}
+\toprule
+\textbf{Step} & \textbf{Calculation} & \textbf{Result} \\ \midrule
+\endfirsthead
+\toprule
+\textbf{Step} & \textbf{Calculation} & \textbf{Result} \\ \midrule
+\endhead
+Original bid of H124 & 0.15719 $\times$ 0.75326 & EUR 0.11841 \\ \addlinespace[3pt]
+Original ask of H035, a house in group 4 & 0.15719 $\times$ 1.01975 & EUR 0.16030 \\ \addlinespace[3pt]
+Without a regulator & 0.11841 is below 0.16030 & No P2P trade \\ \addlinespace[3pt]
+Guided bid & 0.35 $\times$ 0.11841 + 0.65 $\times$ 1.04 $\times$ 0.15719 & EUR 0.14771 \\ \addlinespace[3pt]
+Guided ask & 0.35 $\times$ 0.16030 + 0.65 $\times$ 0.96 $\times$ 0.15719 & EUR 0.15419 \\ \addlinespace[3pt]
+Discount: half of the EUR 0.02 reward & 0.15419 - 0.01000 & EUR 0.14419 \\ \addlinespace[3pt]
+With the regulator & 0.14771 is above 0.14419 & Trade accepted \\ \addlinespace[3pt]
+P2P purchase & 1.760 kWh $\times$ 0.14419 & EUR 0.2538 \\ \addlinespace[3pt]
+Reward paid to H035 by the fund & 1.760 kWh $\times$ 0.02 & EUR 0.0352 \\ \addlinespace[3pt]
+\bottomrule
+\end{longtable}
+\endgroup
+
+The two guided prices alone were not enough: the discount made the trade possible. H035 had 1.760 kWh to sell to this buyer, and no other seller in the group had both energy left and a suitable price. H124 still needs 3.240 kWh, so it moves on to the aggregator, where prices return to the original values:
+\par\medskip
+
+\begingroup\small
+\begin{longtable}{>{\RaggedRight\arraybackslash}p{\dimexpr0.300\linewidth-2\tabcolsep\relax}>{\RaggedRight\arraybackslash}p{\dimexpr0.420\linewidth-2\tabcolsep\relax}>{\RaggedRight\arraybackslash}p{\dimexpr0.280\linewidth-2\tabcolsep\relax}}
+\toprule
+\textbf{Step} & \textbf{Calculation} & \textbf{Result} \\ \midrule
+\endfirsthead
+\toprule
+\textbf{Step} & \textbf{Calculation} & \textbf{Result} \\ \midrule
+\endhead
+Seller H027, a block in group 3 & original ask = 0.15719 $\times$ 1.19965 & EUR 0.18858 \\ \addlinespace[3pt]
+Midpoint price & (0.11841 + 0.18858) / 2 & EUR 0.15349 \\ \addlinespace[3pt]
+Aggregator purchase & 3.240 kWh $\times$ 0.15349 & EUR 0.4973 \\ \addlinespace[3pt]
+Total cost of the hour & 0.2538 + 0.4973 & EUR 0.7512 \\ \addlinespace[3pt]
+Same energy from the grid, with fee & 5.000 kWh $\times$ 0.31 & EUR 1.5501 \\ \addlinespace[3pt]
+\bottomrule
+\end{longtable}
+\endgroup
+
+Both trades (\nolinkurl{p2p-013-00027} and \nolinkurl{agg-013-00035}) are in block 13 together with the other 119 internal trades of that hour. The block was proposed by \nolinkurl{validator-02}. H124 bought nothing from the grid, so it paid no fee.
+\par\medskip
+
+\needspace{12\baselineskip}
+
+\section{Code guide: outputs, changes and likely questions}\label{sec:c9}
+\par\medskip
+
+\needspace{9\baselineskip}
+\subsection*{From results to files and charts}
+\par\medskip
+
+\nolinkurl{calculate_metrics} sums the saved balances, trades and payments. The main figure is P2P energy divided by the surplus left after self-balancing. \nolinkurl{export_result} writes one folder per scenario. \nolinkurl{summary.json} also stores the full configuration and the input hash, so a result can always be traced to the settings that produced it. Chart modules only read results; they never change them.
+\par\medskip
+
+\needspace{9\baselineskip}
+\subsection*{Where to make a change}
+\par\medskip
+
+\begingroup\small
+\begin{longtable}{>{\RaggedRight\arraybackslash}p{\dimexpr0.440\linewidth-2\tabcolsep\relax}>{\RaggedRight\arraybackslash}p{\dimexpr0.560\linewidth-2\tabcolsep\relax}}
+\toprule
+\textbf{To change} & \textbf{Edit} \\ \midrule
+\endfirsthead
+\toprule
+\textbf{To change} & \textbf{Edit} \\ \midrule
+\endhead
+A value, for one experiment & A JSON file passed with \nolinkurl{--config}; no code change. \\ \addlinespace[3pt]
+A default value & \nolinkurl{src/config.py} \\ \addlinespace[3pt]
+What a scenario switches on & \nolinkurl{SCENARIOS} in \nolinkurl{src/experiments.py} \\ \addlinespace[3pt]
+How neighbours choose each other & \nolinkurl{trade_p2p} in \nolinkurl{src/p2p_market.py} \\ \addlinespace[3pt]
+The aggregator price & \nolinkurl{trade_aggregator} in \nolinkurl{src/aggregator.py} \\ \addlinespace[3pt]
+Rewards, guidance or fees & \nolinkurl{src/regulator.py} \\ \addlinespace[3pt]
+When a battery charges & \nolinkurl{self_balance} in \nolinkurl{src/balancing.py} and the late-charging step in \nolinkurl{src/simulator.py} \\ \addlinespace[3pt]
+The order of the markets & \nolinkurl{run_simulation} in \nolinkurl{src/simulator.py} \\ \addlinespace[3pt]
+A result figure & \nolinkurl{calculate_metrics} in \nolinkurl{src/metrics.py} \\ \addlinespace[3pt]
+\bottomrule
+\end{longtable}
+\endgroup
+
+After any change, run the simulation again, then \texttt{python scripts/verify\_results.py}, and update the numbers in this report.
+\par\medskip
+
+\needspace{9\baselineskip}
+\subsection*{Questions the team may be asked}
+\par\medskip
+
+\textbf{Why does P2P come before the aggregator?} The project asks for self-balancing first, then trading between neighbours, then the local market. The order of the calls in \nolinkurl{run_simulation} is that rule.
+\par\medskip
+
+\textbf{Why are the buyers shuffled?} Early buyers get the cheapest energy. A random order avoids always favouring the same meters, and the seed keeps it repeatable.
+\par\medskip
+
+\textbf{Can the regulator run out of money?} It can have nothing to give, as in hour 0, but it cannot go into debt: a reward is reserved in full before it is offered.
+\par\medskip
+
+\textbf{Why is there no reward in the first hour?} The fund starts at zero and fees arrive only at the end of the hour.
+\par\medskip
+
+\textbf{Does the regulator lower the total cost?} Not between A and B: the grid flows are the same and only the internal trades change. See section \ref{sec:35}.
+\par\medskip
+
+\textbf{What happens if someone edits an old trade?} Its hash no longer matches and \nolinkurl{validate} returns false.
+\par\medskip
+
+\textbf{Is the program using real data?} No. The default inputs are synthetic and calibrated to Turin. Real CSV files can replace them.
+\par\medskip
+
+% --- END code guide ---
 
 \clearpage
 

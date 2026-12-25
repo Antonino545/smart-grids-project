@@ -4,7 +4,7 @@ A reproducible Python simulator for 150 aggregate building meters: 100 PV-equipp
 prosumers (55 battery owners) plus 50 consumer-only buildings. Each of 10 mixed
 neighborhoods contains 10 prosumers and 5 consumers. It implements self-balancing, neighborhood P2P trading,
 a community aggregator, external-grid settlement, funded regulation and an hourly
-Proof-of-Stake blockchain. Implementation follows the supplied plan in tested stages.
+Proof-of-Stake blockchain.
 Presentation preparation and ZIP packaging are deferred at the user's request.
 
 ## Install and run
@@ -19,7 +19,7 @@ python -m pip install -r requirements.txt
 python main.py
 ```
 
-`python main.py` runs scenarios A–D, mines all hourly blocks, checks energy and
+`python main.py` runs scenarios A–D, adds one proof-of-stake block per hour, checks energy and
 cash conservation, and writes CSV/JSON outputs and PNG/SVG charts to `results/`.
 The first matplotlib run may take longer while its font cache is built.
 No network service, GPU, blockchain account, or web interface is required.
@@ -74,10 +74,10 @@ journal and block hashes. Stochastic results can change with another seed.
 
 ## Building types and dynamic loads
 
-The original **100 prosumer buildings** remain: 50 small houses,
-30 apartment blocks, 10 supermarkets and 10 schools. The 50 new consumers add
-25 houses, 15 blocks, 5 supermarkets and 5 schools, with zero PV and no batteries.
-Every group retains its original 5/3/1/1 prosumers and receives five consumers.
+The **100 prosumer buildings** are 56 small houses, 30 apartment blocks,
+10 supermarkets and 4 schools. The 50 consumers add 28 houses, 15 blocks,
+5 supermarkets and 2 schools, with zero PV and no batteries.
+Every group has 10 prosumers and 5 consumers; the mix of types varies by group.
 Consumer types are shuffled across groups; every neighborhood contains both roles.
 Every block has one roof
 and aggregates the consumption of all its flats. Roof area limits PV; floors and
@@ -93,7 +93,7 @@ owners. These are **synthetic, configurable engineering defaults**. See
 Technical CSV/config names such as `household_id` and `household_count` remain for
 compatibility. `simulation.household_count` counts the original prosumers;
 `buildings.consumer_count` counts additions. Total meters are their sum.
-The default JSON is loaded first, then partial overrides are merged recursively.
+The defaults in `src/config.py` are loaded first, then partial JSON overrides are merged recursively.
 The library generator alone retains a zero-addition default unless supplied building settings.
 `comparison.json`
 explicitly records this unit and the number of homes (flats and houses) it contains.
@@ -136,7 +136,7 @@ only the fields needed:
 ```
 
 Supported sections are `simulation`, `households`, `forecast`, `market`,
-`regulator`, `blockchain`, and `buildings`. Unknown fields/sections and invalid values fail
+`regulator`, `blockchain`, `buildings` and `demand_response`. Unknown fields/sections and invalid values fail
 with an error. `simulation.battery` holds nested battery specifications. Equal
 neighborhood sizes are required. Duration is configurable in hourly steps;
 non-hourly time steps are explicitly rejected by this first hourly input model.
@@ -217,6 +217,11 @@ choices, not separately verified professor requirements.
 - Grid imports and exports each incur EUR 0.01/kWh when regulated. There are no
   internal-market fees. Fees enter the fund after settlement and become usable
   in the next hour. Initial fund is EUR 0. Only P2P sellers receive rewards.
+- Three optional regulator rules are off by default: `fee_scope: "missed_local"`
+  charges only grid energy a neighbor could have traded that hour;
+  `reward_mode: "budget_sized"` sets the rate from the fund and the P2P energy
+  possible that hour, up to `max_reward_eur_kwh`; `refund_leftover: true` returns
+  the fund to P2P traders at the end of each day.
 - Household cash accounts may pay for electricity without a starting-cash limit.
   Every movement has a payer/payee. EUR calculations use floating point without
   per-trade cent rounding, with conservation checks at numerical tolerance.
@@ -282,17 +287,16 @@ Both household flows and full cash movements must reconcile before outputs pass.
 
 ## PDF report
 
-The only source of the report is `docs/smart_grids_team_guide/main.tex`
-(figures in `images/` next to it). It covers scenarios A-F. Edit that file and
-build it with:
+The report is `docs/smart_grids_team_guide/main.pdf`, the only copy. It covers
+scenarios A-F, every parameter and a guide to the code. Its source is `main.tex`
+in the same folder (figures in `images/`). Edit that file and build it with:
 
 ```bash
 cd docs/smart_grids_team_guide && latexmk -pdf main.tex
-cp main.pdf ../../output/pdf/smart_grids_project_report.pdf
 ```
 
 The `.tex` does not update by itself: after a new simulation run, numbers and
-figures must be updated in it.
+figures must be updated in it. After a code change, check its code excerpts too.
 
 ## Project structure
 
@@ -306,6 +310,6 @@ simulation modules remain.
 
 The supplied brief specifies ZIP submission by **8 January 2027**, with a live
 presentation after the Christmas break on a date to be confirmed by the professor.
-Runnable source, dependencies, tests, configuration, documentation and current
+Runnable source, dependencies, configuration, documentation and current
 results remain in the project folder. ZIP packaging and presentation work are
 deferred. No submission is sent automatically.
