@@ -2,6 +2,21 @@
 
 Code changes only (no results, docs or report). Newest first.
 
+## 2026-12-26 — Script for the charts of the team guides
+
+**Files.**
+- `scripts/build_report_figures.py` — new: draws the 12 charts of the two team guides from the saved results (day, week and `results/reward_levels.csv`). It does not run simulations.
+
+## 2026-12-26 — Unrewarded trades use the plain guided price; reward comparison script
+
+**Problem.** When a reward is active, sellers' asks are raised so that the reward discount cannot go below the minimum price. If the fund could not pay the reward for a trade, the raised ask was kept without the discount, so trades failed for no reason. This contradicted the rule that an empty fund only removes the reward.
+
+**Files.**
+- `src/regulator.py` — `guide()` remembers the ask without the raise; `quote()` uses it when the reward cannot be paid.
+- `scripts/compare_rewards.py` — new: runs scenario B over the week with rewards from 0 to EUR 0.08/kWh and writes `results/reward_levels.csv`.
+
+**Checked.** With the default rewards the fund always covers them: all CSV results of the 12 one-day and 6 week scenarios are unchanged, and all pass `scripts/verify_results.py`. With a EUR 0.08 reward the P2P share goes from 48.1% to 60.5%.
+
 ## 2026-12-26 — Default day moved to 11 May
 
 **Why.** The default day was 15 June, when lessons in Piedmont are over but the model keeps schools open. It is now Monday 11 May, the first day of the week shown in the slides.

@@ -32,6 +32,7 @@ class Regulator:
         self._opening = self.funds_eur
         self._hour_rewards = 0.0
         self._day_p2p_kwh: dict[str, float] = defaultdict(float)
+        self._unrewarded_asks: dict[str, float] = {}
 
     @property
     def available_eur(self) -> float:
@@ -75,9 +76,11 @@ class Regulator:
                 return max(market.minimum_offer_eur_kwh, min(market.maximum_offer_eur_kwh, value))
             offer.bid_eur_kwh = guided(offer.original_bid_eur_kwh, s.guided_bid_multiplier)
             # Leave enough headroom that a funded discount cannot breach the minimum price.
+            # Without a reward there is no discount, so quote() goes back to the plain guided ask.
+            plain_ask = guided(offer.original_ask_eur_kwh, s.guided_ask_multiplier)
+            self._unrewarded_asks[offer.household_id] = plain_ask
             offer.ask_eur_kwh = max(
-                market.minimum_offer_eur_kwh + s.reward_discount_fraction * self.reward_rate_eur_kwh,
-                guided(offer.original_ask_eur_kwh, s.guided_ask_multiplier))
+                market.minimum_offer_eur_kwh + s.reward_discount_fraction * self.reward_rate_eur_kwh, plain_ask)
             if offer.ask_eur_kwh > market.maximum_offer_eur_kwh:
                 raise ValueError("Price limits cannot accommodate the configured reward discount.")
 
@@ -91,7 +94,7 @@ class Regulator:
         if reward > self.available_eur:
             # No unfunded discount or partial guarantee. The guided prices still apply:
             # guidance costs the fund nothing, so an empty fund only removes the reward.
-            return buyer.bid_eur_kwh, seller.ask_eur_kwh, 0.0, None
+            return buyer.bid_eur_kwh, self._unrewarded_asks[seller.household_id], 0.0, None
         reservation = RewardReservation(f"reward-{len(self.reservations):06d}", self._hour,
                                         seller.household_id, reward)
         self.reservations.append(reservation)
