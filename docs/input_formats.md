@@ -1,7 +1,7 @@
 # Input data formats
 
 All files are UTF-8 CSV with headers and decimal points. Every timestamp must
-include an offset, for example `2026-06-15T12:00:00+02:00`. One row represents an
+include an offset, for example `2026-05-11T12:00:00+02:00`. One row represents an
 hour beginning at that timestamp. Energy is integrated over that one-hour step.
 Relative file paths resolve from the working directory used to run `main.py`.
 
@@ -21,8 +21,8 @@ Set `forecast.weather_csv`, which takes precedence over the EPW file:
 
 ```csv
 timestamp,irradiance_w_m2
-2026-06-15T00:00:00+02:00,0
-2026-06-15T01:00:00+02:00,0
+2026-05-11T00:00:00+02:00,0
+2026-05-11T01:00:00+02:00,0
 ```
 
 Supply one row for **every simulation hour**. `irradiance_w_m2` is the hourly mean
@@ -42,8 +42,8 @@ Set `forecast.demand_csv`:
 
 ```csv
 timestamp,household_id,demand_kwh
-2026-06-15T00:00:00+02:00,H001,0.45
-2026-06-15T00:00:00+02:00,H002,0.60
+2026-05-11T00:00:00+02:00,H001,0.45
+2026-05-11T00:00:00+02:00,H002,0.60
 ```
 
 Supply every `(timestamp, household_id)` combination, with IDs matching the
@@ -75,8 +75,8 @@ Set `forecast.historical_prices_csv`, which takes precedence over the price year
 
 ```csv
 timestamp,price_eur_kwh
-2026-06-14T00:00:00+02:00,0.15
-2026-06-14T01:00:00+02:00,0.14
+2026-05-10T00:00:00+02:00,0.15
+2026-05-10T01:00:00+02:00,0.14
 ```
 
 Supply at least one observation for each hour of day **before** the simulation
@@ -92,7 +92,7 @@ observations during simulation.
 ```json
 {
   "forecast": {
-    "start_timestamp": "2026-06-15T00:00:00+02:00",
+    "start_timestamp": "2026-05-11T00:00:00+02:00",
     "weather_csv": "data/raw/weather_forecast.csv",
     "demand_csv": "data/raw/demand_forecast.csv",
     "historical_prices_csv": "data/raw/prices.csv"

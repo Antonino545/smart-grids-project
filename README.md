@@ -158,12 +158,12 @@ in [data/raw/PROVENANCE.md](data/raw/PROVENANCE.md):
   The GME file is not in the repository: download `Anno2025.zip` from the GME site, then run
   `python scripts/extract_gme_prices.py Anno2025.zip` once (needs `openpyxl`);
 - supermarkets and schools: engineering estimates, because no official hourly data was
-  found. They are 83% of the demand on the default day.
+  found. They are about 85% of the demand on the default day.
 
-The area is **Turin (Torino)**, 45.07 N 7.69 E. The default day is 15 June 2026
+The area is **Turin (Torino)**, 45.07 N 7.69 E. The default day is Monday 11 May 2026
 with a fixed UTC+02:00 offset. Sunlight comes from
 `data/raw/Turin_2025_openmeteo.epw` (Open-Meteo, hourly): the simulator takes the
-hour with the same month, day and time, so 15 June 2026 uses the light of 15 June
+hour with the same month, day and time, so 11 May 2026 uses the light of 11 May
 2025. It is not a forecast for that date, nor a weather-station measurement.
 
 Each hour, the direct and diffuse light of the file is moved onto every panel from
@@ -172,7 +172,7 @@ all facing south). With `"forecast": {"weather_epw": null}` the simulator uses t
 synthetic clear-sky model with a seeded cloud factor instead. PV energy =
 installed kW × panel light / 1000 × 0.75 × step hours, capped at installed
 capacity. June 2025 gives 4.82 kWh per kW per day at 20° (PVGIS long-term: 4.87),
-and the default day 4.69. See `docs/building_model.md` for sources.
+and the default day (11 May) 4.87. See `docs/building_model.md` for sources.
 Supermarket and school demand depends on building type, size, residential units or floor area, opening
 hours, weekdays/weekends and seeded daily variation. See the building-model guide.
 School holidays and weather-sensitive HVAC demand are not modeled.

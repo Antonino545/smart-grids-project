@@ -2,6 +2,15 @@
 
 Code changes only (no results, docs or report). Newest first.
 
+## 2026-12-26 — Default day moved to 11 May
+
+**Why.** The default day was 15 June, when lessons in Piedmont are over but the model keeps schools open. It is now Monday 11 May, the first day of the week shown in the slides.
+
+**Files.**
+- `src/config.py` — `forecast.start_timestamp` is 2026-05-11. Nothing else in the model changed.
+
+**Checked.** The week results are unchanged. All 12 one-day scenarios (fixed and shifted demand) pass `scripts/verify_results.py`.
+
 ## 2026-12-26 — Seven-day runs and faster simulation
 
 **Why.** The slides now show one week. The price forecast was computed once at the start, and long runs were slow because the same records were scanned again and again.

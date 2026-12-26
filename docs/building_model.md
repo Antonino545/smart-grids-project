@@ -45,8 +45,8 @@ behind one meter.
 
 | Type | Count | Roof m2 | Floors | Homes | Base energy | Panel tilt | Roof covered | PV kW (roof-based) | PV limit | Battery |
 |---|---:|---:|---:|---|---|---:|---:|---:|---:|---|
-| Small house | 84 | 80-140 | 1-2 | 1 | ARERA mean +/-26% (about 7.7 kWh/home/day) | 20 deg | 16-21% | 2.6-5.9 (mean about 4) | 6 kW | 10 kWh / 3 kW |
-| Apartment block | 45 | 250-500 | 4-8 | 80% of footprint / 70-110 m2, per floor | ARERA mean +/-23% (about 4.5 kWh/home/day) | 15 deg | 30-45% | 15-45 | 50 kW | 40 kWh / 12 kW |
+| Small house | 84 | 80-140 | 1-2 | 1 | ARERA mean +/-26% (about 6.1 kWh/home/day in May) | 20 deg | 16-21% | 2.6-5.9 (mean about 4) | 6 kW | 10 kWh / 3 kW |
+| Apartment block | 45 | 250-500 | 4-8 | 80% of footprint / 70-110 m2, per floor | ARERA mean +/-23% (about 3.8 kWh/home/day in May) | 15 deg | 30-45% | 15-45 | 50 kW | 40 kWh / 12 kW |
 | Supermarket | 15 | 800-1600 | 1 | 0 | 0.8-1.3 kWh/m2/day | 10 deg | 40-55% | 64-176 | 200 kW | 100 kWh / 30 kW |
 | School | 6 | 700-1600 | 2-4 | 0 | 0.08-0.15 kWh/m2/day | 15 deg | 30-45% | 42-144 | 150 kW | 60 kWh / 18 kW |
 
@@ -86,16 +86,17 @@ enter the PV formula.
 
 Sunlight comes from `data/raw/Turin_2025_openmeteo.epw` (Open-Meteo reanalysis, year
 2025, hourly global, direct and diffuse radiation). `src/weather.py` takes the hour
-with the same month, day and time in UTC+1; the year is ignored, so 15 June 2026 uses
-15 June 2025. `src/solar.py` computes the sun position (NOAA formulas, 5-minute steps)
+with the same month, day and time in UTC+1; the year is ignored, so 11 May 2026 uses
+11 May 2025. `src/solar.py` computes the sun position (NOAA formulas, 5-minute steps)
 and moves the light onto each panel from its tilt and direction: direct light, sky
 diffuse, and ground reflection (albedo 0.20).
 
 PV kWh = kW x panel light / 1000 x 0.75, capped at the installed kW; 0.75 is the PVGIS
 June output/light ratio for Turin and already includes average June heat losses, so the
 air temperature of the file is not used. June 2025 gives 4.82 kWh per installed kW per
-day at 20 deg, against 4.87 in PVGIS; 15 June gives 4.69. That day the sun rises at
-about 05:40 and sets at about 21:15 local time; solar noon is about 13:30.
+day at 20 deg, against 4.87 in PVGIS; the default day, 11 May, gives 4.87. That day the sun
+rises at about 06:10 and sets at about 20:40 local time; solar noon is about 13:25. Panels are
+cooler in May than in June, so the factor may slightly underestimate May output.
 
 Other weather sources:
 
@@ -126,9 +127,9 @@ The self-consumption/P2P-priority policy and PV-only charging rule are unchanged
 - Schools have a lower base load and operating activity during 08:00-17:00 on
   weekdays. Weekend operating activity is disabled and total daily energy is 15%
   of the weekday baseline. This is a weekday/weekend calendar, not a holiday or
-  school-term calendar. In Piedmont lessons end around 10 June, so a 15 June run
-  overstates school use (exams still keep many schools open); this is a simplification. The seven-day preset uses 11-17 May, when
-lessons are on.
+  school-term calendar. The default day and the seven-day preset start on Monday 11 May,
+  when lessons are on. In Piedmont lessons end around 10 June, so a summer run would
+  overstate school use.
 - Within each type, roof size, floor count, daily energy intensity, profile timing
   and hourly variation differ by building. Each calendar day gets a seeded
   multiplier within +/-8%, while retaining its type-specific hourly shape.

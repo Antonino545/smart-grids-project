@@ -61,10 +61,10 @@ F & 55 owners & On & P2P before charging \\ \addlinespace[3pt]
 \subsection*{Actual result for the new community}
 \par\medskip
 
-With storage, regulation changes P2P energy from \textbf{675.749 to 2,469.765 kWh}, and its share from 19.667\% to 71.879\%. Cost effects differ by scenario and accounting boundary; all values below come from the recorded execution. These numbers are for one day, 15 June. The slides show the week 11--17 May, in section \ref{sec:week}.
+With storage, regulation changes P2P energy from \textbf{1,749.638 to 2,590.225 kWh}, and its share from 44.689\% to 66.159\%. Cost effects differ by scenario and accounting boundary; all values below come from the recorded execution. These numbers are for one day, Monday 11 May. The slides show the whole week 11--17 May, in section \ref{sec:week}; this day is its first day.
 \par\medskip
 
-\textbf{Evidence boundary:} weather, home consumption and price history are real 2025 data: Open-Meteo reanalysis for Turin, ARERA mean hourly consumption for the province of Turin, and day-ahead prices of the Italy North zone. Building geometry and the demand of supermarkets and schools (83\% of the total) are engineering assumptions, not measured data. This mixed community is a new experiment and cannot be treated as a like-for-like improvement over the previous residential-only community.
+\textbf{Evidence boundary:} weather, home consumption and price history are real 2025 data: Open-Meteo reanalysis for Turin, ARERA mean hourly consumption for the province of Turin, and day-ahead prices of the Italy North zone. Building geometry and the demand of supermarkets and schools (about 85\% of the total) are engineering assumptions, not measured data. This mixed community is a new experiment and cannot be treated as a like-for-like improvement over the previous residential-only community.
 \par\medskip
 
 \clearpage
@@ -99,8 +99,8 @@ Type ranges are configurable in \textbf{src/config.py} and the buildings section
 \toprule
 \textbf{Type} & \textbf{Count} & \textbf{Single roof m2} & \textbf{Floors} & \textbf{Daily energy basis} \\ \midrule
 \endhead
-Small house & 84 & 80-140 & 1-2 & 7.7 kWh per home (ARERA), +/-26\% \\ \addlinespace[3pt]
-Apartment block & 45 & 250-500 & 4-8 & 4.5 kWh per home (ARERA), +/-23\% \\ \addlinespace[3pt]
+Small house & 84 & 80-140 & 1-2 & 6.1 kWh per home (ARERA, May), +/-26\% \\ \addlinespace[3pt]
+Apartment block & 45 & 250-500 & 4-8 & 3.8 kWh per home (ARERA, May), +/-23\% \\ \addlinespace[3pt]
 Supermarket & 15 & 800-1600 & 1 & 0.8-1.3 kWh per m2 \\ \addlinespace[3pt]
 School & 6 & 700-1600 & 2-4 & 0.08-0.15 kWh per m2 \\ \addlinespace[3pt]
 \bottomrule
@@ -163,7 +163,7 @@ Battery capacity and charge/discharge power scale by type: 10 kWh / 3 kW for a h
 \section{Dynamic demand and solar forecasts}\label{sec:4}
 \par\medskip
 
-\begin{center}\includegraphics[width=0.72\linewidth,keepaspectratio]{images/building_type_profiles.png}\end{center}
+\begin{center}\includegraphics[width=0.50\linewidth,keepaspectratio]{images/building_type_profiles.png}\end{center}
 
 {\small Figure 2. Mean hourly energy per building type, including prosumers and consumers (whose PV is zero). These are not type totals. All scenarios reuse the same inputs; a lower mean PV than the old community does not mean original panels were removed.\par}
 \par\medskip
@@ -171,23 +171,23 @@ Battery capacity and charge/discharge power scale by type: 10 kWh / 3 kW for a h
 \subsection*{Hourly activity and weekday/weekend behavior}
 \par\medskip
 
-Houses and blocks follow the mean hourly consumption that ARERA measured in the province of Turin in June 2025 for resident customers: the 3-4.5 kW contract class for houses and 1.5-3 kW for flats. A seeded level, time shift and hourly variation keep buildings different. The ARERA values are energy taken from the grid, so homes with PV slightly lower the midday values. Supermarkets retain a base load overnight and add operating load during 07:00-22:00. Schools operate during 08:00-17:00 on weekdays. Weekend daily energy is the ARERA Saturday/Sunday mean for homes, 90\% of the weekday baseline for supermarkets and 15\% for schools; school operating load is disabled on weekends.
+Houses and blocks follow the mean hourly consumption that ARERA measured in the province of Turin in May 2025 for resident customers: the 3-4.5 kW contract class for houses and 1.5-3 kW for flats. A seeded level, time shift and hourly variation keep buildings different. The ARERA values are energy taken from the grid, so homes with PV slightly lower the midday values. Supermarkets retain a base load overnight and add operating load during 07:00-22:00. Schools operate during 08:00-17:00 on weekdays. Weekend daily energy is the ARERA Saturday/Sunday mean for homes, 90\% of the weekday baseline for supermarkets and 15\% for schools; school operating load is disabled on weekends.
 \par\medskip
 
-Each building receives a seeded daily multiplier within +/-8\%. Geometry stays fixed during the experiment; consumption changes by hour and date. A supplied aggregate demand CSV replaces this synthetic model. Weekends are modeled, but school terms, public holidays and weather-sensitive HVAC loads are not. Weekday school operation in June is an explicit simplification.
+Each building receives a seeded daily multiplier within +/-8\%. Geometry stays fixed during the experiment; consumption changes by hour and date. A supplied aggregate demand CSV replaces this synthetic model. Weekends are modeled, but school terms, public holidays and weather-sensitive HVAC loads are not. The default day is a school day, Monday 11 May; a run in the summer holidays would overstate school use.
 \par\medskip
 
 \subsection*{PV and reference prices}
 \par\medskip
 
-The area is Turin (45.07 N, 7.686 E, 240 m). Sunlight comes from the file \nolinkurl{data/raw/Turin_2025_openmeteo.epw}: hourly global, direct and diffuse radiation for Turin in 2025 (Open-Meteo reanalysis). The simulator takes the hour with the same month, day and time, and moves its light onto each panel using the sun position and the panel tilt (houses 20 deg flush on tiled roofs, blocks/schools 15 deg and supermarkets 10 deg on flat-roof racks, all facing south). The weather of 15 June 2025 is therefore used for the simulated 15 June 2026: a partly cloudy day with 6.26 kWh/m2 on a 20 deg panel. If no weather file is set, a clear-sky model with a seeded cloud factor (0.65-1) is used instead.
+The area is Turin (45.07 N, 7.686 E, 240 m). Sunlight comes from the file \nolinkurl{data/raw/Turin_2025_openmeteo.epw}: hourly global, direct and diffuse radiation for Turin in 2025 (Open-Meteo reanalysis). The simulator takes the hour with the same month, day and time, and moves its light onto each panel using the sun position and the panel tilt (houses 20 deg flush on tiled roofs, blocks/schools 15 deg and supermarkets 10 deg on flat-roof racks, all facing south). The weather of 11 May 2025 is therefore used for the simulated 11 May 2026: a day with some clouds and 6.49 kWh/m2 on a 20 deg panel (May 2025 average: 5.97). If no weather file is set, a clear-sky model with a seeded cloud factor (0.65-1) is used instead.
 \par\medskip
 
 \begin{lstlisting}
 PV kWh = installed kW x panel irradiance / 1000 x performance factor x hourly duration, capped at installed capacity. Nighttime production is zero.
 \end{lstlisting}
 
-Performance factor 0.75 = PVGIS June output / panel irradiance for Turin (4.87 / 6.54 kWh), covering cable/inverter losses (14\%), hot-module losses and reflection. The June 2025 weather gives 4.82 kWh per installed kW per day on a 20 deg tilt, close to the PVGIS long-term value (4.87); 15 June gives 4.69. The optimum fixed tilt in Turin is 40 deg (1,368 kWh/kW per year), but in June flatter panels yield slightly more, and flat-roof racks at 10-15 deg allow closer rows. The default day starts 15 June 2026 at UTC+02:00. Reference prices use only earlier hourly observations: the Italy North day-ahead prices of 1-14 June 2025, averaged by clock hour (source: Gestore dei Mercati Energetici S.p.A., NORD zone). In runs longer than one day the forecast is made again every midnight from the previous 14 days. Forecast adapters reject missing coverage, duplicate keys and non-finite inputs.
+Performance factor 0.75 = PVGIS June output / panel irradiance for Turin (4.87 / 6.54 kWh), covering cable/inverter losses (14\%), hot-module losses and reflection. The June 2025 weather gives 4.82 kWh per installed kW per day on a 20 deg tilt, close to the PVGIS long-term value (4.87). The same factor is used in May, when panels are cooler, so May output may be slightly underestimated; 11 May gives 4.87. The optimum fixed tilt in Turin is 40 deg (1,368 kWh/kW per year), but in June flatter panels yield slightly more, and flat-roof racks at 10-15 deg allow closer rows. The default day starts 11 May 2026 at 00:00, UTC+02:00. Reference prices use only earlier hourly observations: the Italy North day-ahead prices of 27 April-10 May 2025, averaged by clock hour (source: Gestore dei Mercati Energetici S.p.A., NORD zone). In runs longer than one day the forecast is made again every midnight from the previous 14 days. Forecast adapters reject missing coverage, duplicate keys and non-finite inputs.
 \par\medskip
 
 \clearpage
@@ -252,12 +252,12 @@ PV + discharge + purchases = demand + charge + sales.\newline{}Stored energy evo
 \toprule
 \textbf{Scenario} & \textbf{P2P kWh} & \textbf{Share \%} & \textbf{Available surplus kWh} & \textbf{P2P trades} \\ \midrule
 \endhead
-A & 675.749 & 19.667 & 3,436.027 & 294 \\ \addlinespace[3pt]
-B & 2,469.765 & 71.879 & 3,436.027 & 950 \\ \addlinespace[3pt]
-C & 857.042 & 19.335 & 4,432.600 & 364 \\ \addlinespace[3pt]
-D & 3,082.638 & 69.545 & 4,432.600 & 1167 \\ \addlinespace[3pt]
-E & 850.918 & 19.197 & 4,432.600 & 363 \\ \addlinespace[3pt]
-F & 3,073.183 & 69.331 & 4,432.600 & 1159 \\ \addlinespace[3pt]
+A & 1,749.638 & 44.689 & 3,915.145 & 526 \\ \addlinespace[3pt]
+B & 2,590.225 & 66.159 & 3,915.145 & 921 \\ \addlinespace[3pt]
+C & 2,124.003 & 43.049 & 4,933.899 & 637 \\ \addlinespace[3pt]
+D & 3,258.015 & 66.033 & 4,933.899 & 1158 \\ \addlinespace[3pt]
+E & 2,104.432 & 42.653 & 4,933.899 & 635 \\ \addlinespace[3pt]
+F & 3,238.465 & 65.637 & 4,933.899 & 1145 \\ \addlinespace[3pt]
 \bottomrule
 \end{longtable}
 \endgroup
@@ -265,13 +265,13 @@ F & 3,073.183 & 69.331 & 4,432.600 & 1159 \\ \addlinespace[3pt]
 Primary KPI = 100 x P2P energy / surplus offered after self-balancing. In E/F the denominator includes PV subsequently stored after P2P, so compare absolute energy and raw PV surplus as well as shares. Zero denominators are undefined, not fabricated zeros.
 \par\medskip
 
-B minus A: P2P energy difference \textbf{+1794.017 kWh}.
+B minus A: P2P energy difference \textbf{+840.587 kWh}.
 \par\medskip
 
-D minus C: P2P energy difference \textbf{+2225.596 kWh}.
+D minus C: P2P energy difference \textbf{+1,134.012 kWh}.
 \par\medskip
 
-F minus E: P2P energy difference \textbf{+2222.265 kWh}.
+F minus E: P2P energy difference \textbf{+1,134.033 kWh}.
 \par\medskip
 
 These differences describe the selected day and heuristic. Guidance cannot create surplus or demand, and no improvement is forced for other settings.
@@ -295,7 +295,7 @@ These differences describe the selected day and heuristic. Guidance cannot creat
 Meter net cost = purchases - sale revenue + fees - rewards. Internal P2P/aggregator payments cancel over meters. Including the regulator subtracts the change in retained funds and equals net external-grid payments. Battery capital, aging, taxes and inventory valuation are excluded.
 \par\medskip
 
-A to B: meter cost EUR 4502.37 to 4603.99; meters plus regulator EUR 4502.37 to 4502.37. C to D: meter cost EUR 4415.37 to 4503.73. Cost effects need not have the same sign in every pair.
+A to B: meter cost EUR 4192.09 to 4281.68; meters plus regulator EUR 4192.09 to 4192.09. C to D: meter cost EUR 4121.85 to 4198.70. Cost effects need not have the same sign in every pair.
 \par\medskip
 
 \clearpage
@@ -313,7 +313,7 @@ A to B: meter cost EUR 4502.37 to 4603.99; meters plus regulator EUR 4502.37 to 
 {\small Figure 7. End-of-hour SOC of the 55 owners in scenario A. Capacity and power differ by building type, while allowed SOC remains 10-90\%.\par}
 \par\medskip
 
-In A, AC charging is 996.573 kWh, discharge 580.175 kWh and conversion losses 80.364 kWh. Initial stored energy is 298.000 kWh and final storage 634.034 kWh. Initial inventory is exogenous; final inventory is reported without a monetary valuation.
+In A, AC charging is 1,018.754 kWh, discharge 587.694 kWh and conversion losses 81.869 kWh. Initial stored energy is 298.000 kWh and final storage 647.190 kWh. Initial inventory is exogenous; final inventory is reported without a monetary valuation.
 \par\medskip
 
 The global identity includes PV, demand, imports/exports, initial/final storage and explicit losses. It is checked independently of internal trading payments.
@@ -337,9 +337,9 @@ The global identity includes PV, demand, imports/exports, initial/final storage 
 \toprule
 \textbf{Scenario} & \textbf{Fees EUR} & \textbf{Rewards EUR} & \textbf{Closing fund EUR} \\ \midrule
 \endhead
-B & 151.016 & 49.395 & 101.620 \\ \addlinespace[3pt]
-D & 150.011 & 61.653 & 88.359 \\ \addlinespace[3pt]
-F & 146.992 & 61.464 & 85.529 \\ \addlinespace[3pt]
+B & 141.397 & 51.804 & 89.593 \\ \addlinespace[3pt]
+D & 142.010 & 65.160 & 76.850 \\ \addlinespace[3pt]
+F & 137.114 & 64.769 & 72.344 \\ \addlinespace[3pt]
 \bottomrule
 \end{longtable}
 \endgroup
@@ -361,10 +361,10 @@ B, D and F keep the fund at the end of the day. Changes to fees, reward tiers or
 \subsection*{Recorded checks}
 \par\medskip
 
-On 25 December 2026 a fresh run reproduced the saved metrics of all scenarios A--F exactly, with fixed demand and with demand shifting. Both sets of saved results also passed the separate energy, cash and blockchain verification in scripts/verify\_results.py. The simulator itself checks every meter in every hour; section \ref{sec:c6} lists the checks.
+On 26 December 2026 a fresh run reproduced the saved metrics of all scenarios A--F exactly, with fixed demand and with demand shifting. Both sets of saved results also passed the separate energy, cash and blockchain verification in scripts/verify\_results.py. The simulator itself checks every meter in every hour; section \ref{sec:c6} lists the checks.
 \par\medskip
 
-Maximum absolute community energy residual: 1.88e-12 kWh. Maximum financial residual: 9.09e-13 EUR. Numerical residuals are checked at explicit tolerances.
+Maximum absolute community energy residual: 1.95e-12 kWh. Maximum financial residual: 9.09e-13 EUR. Numerical residuals are checked at explicit tolerances.
 \par\medskip
 
 \subsection*{Run and rebuild}
@@ -389,7 +389,7 @@ The model has no physical feeder limits, voltage/power-flow equations, land parc
 {\small Sources: supplied project brief and accepted building-meter revision; src/config.py; docs/building\_model.md; results/comparison.json and saved chart data.\par}
 \par\medskip
 
-{\small Input SHA-256: \texttt{0b12fcba\allowbreak{}9568c0b3\allowbreak{}b5c4aa1c\allowbreak{}400101f3\allowbreak{}66c37cfd\allowbreak{}48fe4f6b\allowbreak{}ac7d4e66\allowbreak{}27c680fc}\par}
+{\small Input SHA-256: \texttt{945a109b\allowbreak{}13149bfa\allowbreak{}25260d5d\allowbreak{}a6da12c8\allowbreak{}8ddb31f9\allowbreak{}a355fd72\allowbreak{}5c2f6f7a\allowbreak{}d27226e5}\par}
 \par\medskip
 
 \clearpage
@@ -397,7 +397,7 @@ The model has no physical feeder limits, voltage/power-flow equations, land parc
 \section{The seven-day run: 11--17 May}\label{sec:week}
 \par\medskip
 
-The presentation uses a full week, Monday 11 to Sunday 17 May 2026, with the 2025 data of the same dates. May is used because the model keeps schools open on weekdays, while in Piedmont lessons end around 10 June. The week has no public holidays and its sunlight is close to the May average. The community, tariffs and rules are the same as in the one-day run.
+The presentation uses a full week, Monday 11 to Sunday 17 May 2026, with the 2025 data of the same dates. May is used because the model keeps schools open on weekdays, while in Piedmont lessons end around 10 June. The week has no public holidays and its sunlight is close to the May average. The community, tariffs and rules are the same as in the one-day run, which is the first day of this week.
 \par\medskip
 
 \begin{lstlisting}
@@ -440,7 +440,7 @@ F & 21,827 & 66.2\% & 93,451 & 1,939 & 28,436 & 27,919 \\ \addlinespace[3pt]
 \section{Team guide: how to read the simulation}\label{sec:11}
 \par\medskip
 
-The next sections explain \textbf{all 182 configurable values} in the recorded experiment. Values come from scenario A's saved configuration in results/comparison.json, not from a possibly edited live JSON file. Other scenarios reuse the same base inputs and differ in their recorded storage/regulation switches.
+The next sections explain \textbf{all 189 configurable values} in the recorded experiment. Values come from scenario A's saved configuration in results/comparison.json, not from a possibly edited live JSON file. Other scenarios reuse the same base inputs and differ in their recorded storage/regulation switches.
 \par\medskip
 
 \begingroup\small
@@ -555,6 +555,7 @@ roof\_\allowbreak{}usable\_\allowbreak{}fraction\_\allowbreak{}min & 0.16 & 0.3 
 roof\_\allowbreak{}usable\_\allowbreak{}fraction\_\allowbreak{}max & 0.21 & 0.45 & 0.55 & 0.45 & fraction.\allowbreak{} Most roof covered.\allowbreak{} PV kW = min(roof x coverage x density, pv\_\allowbreak{}limit\_\allowbreak{}kw).\allowbreak{} \\ \addlinespace[3pt]
 pv\_\allowbreak{}limit\_\allowbreak{}kw & 6 & 50 & 200 & 150 & kW. Safety cap per building; defaults sit above the largest roof-based size. \\ \addlinespace[3pt]
 panel\_\allowbreak{}tilt\_\allowbreak{}deg & 20 & 15 & 10 & 15 & degrees. Panel angle from flat. Houses 20 (tiled roof), blocks/schools 15, shops 10 (racks). Turin yearly best: 40. \\ \addlinespace[3pt]
+supply\_\allowbreak{}class\_\allowbreak{}kw & 3-4.5 & 1.5-3 & none & none & kW. ARERA contract class whose measured consumption is used for homes; none = engineering estimate. \\ \addlinespace[3pt]
 panel\_\allowbreak{}azimuth\_\allowbreak{}deg & 0 & 0 & 0 & 0 & degrees. Panel direction: 0 south, -90 east, 90 west. \\ \addlinespace[3pt]
 battery\_\allowbreak{}scale & 1 & 4 & 10 & 6 & multiplier. For owners, multiplies base storage capacity and both power limits; not owner count or efficiency. \\ \addlinespace[3pt]
 \bottomrule
@@ -652,7 +653,7 @@ Prefix: forecast. CSV paths replace only the corresponding default input. null m
 \toprule
 \textbf{Exact JSON key} & \textbf{Value used / units} & \textbf{Meaning and effect of changing it} \\ \midrule
 \endhead
-forecast.\allowbreak{}start\_\allowbreak{}timestamp & 2026-06-15T00:00:00+02:00 (ISO datetime + offset) & First hour of the run and the strict historical-price cutoff. Its weekday chooses school/weekend demand behavior. Offset is fixed; no named-zone DST calendar. \\ \addlinespace[3pt]
+forecast.\allowbreak{}start\_\allowbreak{}timestamp & 2026-05-11T00:00:00+02:00 (ISO datetime + offset) & First hour of the run and the strict historical-price cutoff. Its weekday chooses school/weekend demand behavior. Offset is fixed; no named-zone DST calendar. \\ \addlinespace[3pt]
 forecast.\allowbreak{}latitude\_\allowbreak{}deg & 45.07 (deg north) & Site latitude (Turin 45.07): sun height and day length. \\ \addlinespace[3pt]
 forecast.\allowbreak{}longitude\_\allowbreak{}deg & 7.686 (deg east) & Site longitude (Turin 7.686): solar noon about 13:30 in summer time. \\ \addlinespace[3pt]
 forecast.\allowbreak{}site\_\allowbreak{}altitude\_\allowbreak{}m & 240 (m) & Site altitude (Turin about 240 m); thinner air gives slightly more sun. \\ \addlinespace[3pt]
@@ -926,7 +927,7 @@ Only the original 45 PV prosumers without batteries are eligible. Consumers and 
 {\small Figure 9. Paired scenarios hold PV, buildings, daily energy and market seeds fixed. Load timing changes only. Direct self-consumption excludes battery flows; meter cost includes fees/rewards. Synthetic simulation outputs.\par}
 \par\medskip
 
-Shifted energy: \textbf{191.384 kWh} across 42 meters. All daily demand is retained; unused flexibility stays at its original time.
+Shifted energy: \textbf{182.686 kWh} across 42 meters. All daily demand is retained; unused flexibility stays at its original time.
 \par\medskip
 
 \begingroup\small
@@ -937,12 +938,12 @@ Shifted energy: \textbf{191.384 kWh} across 42 meters. All daily demand is retai
 \toprule
 \textbf{Scenario} & \textbf{P2P fixed kWh} & \textbf{P2P shifted kWh} & \textbf{Change kWh} \\ \midrule
 \endhead
-A & 675.749 & 650.766 & -24.983 \\ \addlinespace[3pt]
-B & 2,469.765 & 2,399.705 & -70.061 \\ \addlinespace[3pt]
-C & 857.042 & 832.359 & -24.684 \\ \addlinespace[3pt]
-D & 3,082.638 & 3,010.319 & -72.319 \\ \addlinespace[3pt]
-E & 850.918 & 825.795 & -25.123 \\ \addlinespace[3pt]
-F & 3,073.183 & 3,000.864 & -72.319 \\ \addlinespace[3pt]
+A & 1,749.638 & 1,711.085 & -38.552 \\ \addlinespace[3pt]
+B & 2,590.225 & 2,539.652 & -50.573 \\ \addlinespace[3pt]
+C & 2,124.003 & 2,089.965 & -34.038 \\ \addlinespace[3pt]
+D & 3,258.015 & 3,207.708 & -50.307 \\ \addlinespace[3pt]
+E & 2,104.432 & 2,070.167 & -34.265 \\ \addlinespace[3pt]
+F & 3,238.465 & 3,187.574 & -50.891 \\ \addlinespace[3pt]
 \bottomrule
 \end{longtable}
 \endgroup
@@ -1582,12 +1583,12 @@ self.slashing_events.append({"hour": hour, "attempt": attempt,
 All validators run inside the same program and are honest, so no block is refused in the saved runs. There are no digital signatures and no network. Stakes are separate from the electricity payments and never enter the ledger.
 \par\medskip
 
-\needspace{12\baselineskip}
+\clearpage
 
 \section{Code guide: following one real purchase}\label{sec:c8}
 \par\medskip
 
-This example is taken from the saved results of scenario B, 15 June, 17:00--18:00 (hour 17). The buyer is \textbf{H124}, an apartment block in group 4 without PV. It needs 8.667 kWh. The reference price is EUR 0.10620 per kWh.
+This example is taken from the saved results of scenario B, Monday 11 May, 17:00--18:00 (hour 17). The buyer is \textbf{H124}, an apartment block in group 4 without PV. It needs 7.070 kWh. The reference price is EUR 0.08718 per kWh.
 \par\medskip
 
 \begingroup\small
@@ -1598,20 +1599,20 @@ This example is taken from the saved results of scenario B, 15 June, 17:00--18:0
 \toprule
 \textbf{Step} & \textbf{Calculation} & \textbf{Result} \\ \midrule
 \endhead
-Original bid of H124 & 0.10620 $\times$ 0.75326 & EUR 0.08000 \\ \addlinespace[3pt]
-Original ask of H037, a block in group 4 & 0.10620 $\times$ 1.09808 & EUR 0.11662 \\ \addlinespace[3pt]
-Without a regulator & 0.08000 is below 0.11662 & No P2P trade \\ \addlinespace[3pt]
-Guided bid & 0.35 $\times$ 0.08000 + 0.65 $\times$ 1.04 $\times$ 0.10620 & EUR 0.09979 \\ \addlinespace[3pt]
-Guided ask & 0.35 $\times$ 0.11662 + 0.65 $\times$ 0.96 $\times$ 0.10620 & EUR 0.10709 \\ \addlinespace[3pt]
-Discount: half of the EUR 0.02 reward & 0.10709 - 0.01000 & EUR 0.09709 \\ \addlinespace[3pt]
-With the regulator & 0.09979 is above 0.09709 & Trade accepted \\ \addlinespace[3pt]
-P2P purchase & 5.312 $\times$ 0.09709 & EUR 0.5157 \\ \addlinespace[3pt]
-Reward paid to H037 by the fund & 5.312 $\times$ 0.02 & EUR 0.1062 \\ \addlinespace[3pt]
+Original bid of H124 & 0.08718 $\times$ 0.75326 & EUR 0.06567 \\ \addlinespace[3pt]
+Original ask of H037, a block in group 4 & 0.08718 $\times$ 1.09808 & EUR 0.09573 \\ \addlinespace[3pt]
+Without a regulator & 0.06567 is below 0.09573 & No P2P trade \\ \addlinespace[3pt]
+Guided bid & 0.35 $\times$ 0.06567 + 0.65 $\times$ 1.04 $\times$ 0.08718 & EUR 0.08191 \\ \addlinespace[3pt]
+Guided ask & 0.35 $\times$ 0.09573 + 0.65 $\times$ 0.96 $\times$ 0.08718 & EUR 0.08790 \\ \addlinespace[3pt]
+Discount: half of the EUR 0.02 reward & 0.08790 - 0.01000 & EUR 0.07790 \\ \addlinespace[3pt]
+With the regulator & 0.08191 is above 0.07790 & Trade accepted \\ \addlinespace[3pt]
+P2P purchase & 4.211 $\times$ 0.07790 & EUR 0.3281 \\ \addlinespace[3pt]
+Reward paid to H037 by the fund & 4.211 $\times$ 0.02 & EUR 0.0842 \\ \addlinespace[3pt]
 \bottomrule
 \end{longtable}
 \endgroup
 
-The two guided prices alone were not enough: the discount made the trade possible. H037 sold 5.312 kWh to this buyer. H124 still needs 3.356 kWh. The aggregator has no surplus left for it at this hour, so the rest comes from the grid at the fixed tariff:
+The two guided prices alone were not enough: the discount made the trade possible. H037 sold 4.211 kWh to this buyer. H124 still needs 2.859 kWh. The aggregator has no surplus left for it at this hour, so the rest comes from the grid at the fixed tariff:
 \par\medskip
 
 \begingroup\small
@@ -1622,15 +1623,15 @@ The two guided prices alone were not enough: the discount made the trade possibl
 \toprule
 \textbf{Step} & \textbf{Calculation} & \textbf{Result} \\ \midrule
 \endhead
-Grid purchase & 3.356 $\times$ 0.30 & EUR 1.0067 \\ \addlinespace[3pt]
-Grid fee to the regulator & 3.356 $\times$ 0.01 & EUR 0.0336 \\ \addlinespace[3pt]
-Total cost of the hour & 0.5157 + 1.0067 + 0.0336 & EUR 1.5560 \\ \addlinespace[3pt]
-Same energy from the grid, with fee & 8.667 $\times$ 0.31 & EUR 2.6869 \\ \addlinespace[3pt]
+Grid purchase & 2.859 $\times$ 0.30 & EUR 0.8577 \\ \addlinespace[3pt]
+Grid fee to the regulator & 2.859 $\times$ 0.01 & EUR 0.0286 \\ \addlinespace[3pt]
+Total cost of the hour & 0.3281 + 0.8577 + 0.0286 & EUR 1.2143 \\ \addlinespace[3pt]
+Same energy from the grid, with fee & 7.070 $\times$ 0.31 & EUR 2.1918 \\ \addlinespace[3pt]
 \bottomrule
 \end{longtable}
 \endgroup
 
-The P2P trade (\nolinkurl{p2p-017-00039}) is in block 17 together with the other 117 internal trades of that hour; the grid purchase stays off-chain. The block was proposed by \nolinkurl{validator-01}.
+The P2P trade (\nolinkurl{p2p-017-00038}) is in block 17 together with the other 113 internal trades of that hour; the grid purchase stays off-chain. The block was proposed by \nolinkurl{validator-03}.
 \par\medskip
 
 \needspace{12\baselineskip}
@@ -1695,7 +1696,7 @@ After any change, run the simulation again, then \texttt{python scripts/verify\_
 \textbf{What happens if someone edits an old trade?} Its hash no longer matches and \nolinkurl{validate} returns false.
 \par\medskip
 
-\textbf{Is the program using real data?} Partly. Weather, home consumption and prices are 2025 data for Turin or the Italy North zone. Building sizes and the demand of supermarkets and schools (83\% of the total) are estimates.
+\textbf{Is the program using real data?} Partly. Weather, home consumption and prices are 2025 data for Turin or the Italy North zone. Building sizes and the demand of supermarkets and schools (about 85\% of the total) are estimates.
 \par\medskip
 
 % --- END code guide ---
@@ -1725,10 +1726,10 @@ After any change, run the simulation again, then \texttt{python scripts/verify\_
 About 100 prosumers & 100 PV prosumers (55 with batteries) and 50 consumer-only meters in 10 groups. The professor confirmed that this mix is fine. & results/inputs/households.csv \\ \addlinespace[3pt]
 Order: self-balancing, self-organised trading, local market & Own PV (and battery) first; then P2P inside the group; then the aggregator across groups; then the grid. & 0 meter-hours bought before using own PV, out of 21,600 checked (all scenarios). \\ \addlinespace[3pt]
 Decide quantity, price and partner & Quotes = forecast reference price x a fixed personal multiplier. Buyers sort sellers from cheapest up and buy until covered (the simple sorting the brief allows). & transactions.csv of every scenario \\ \addlinespace[3pt]
-Regulator: an objective and rules & Objective: more self-organised (P2P) trading. Rules: EUR 0.01/kWh grid fee, funded P2P seller rewards, price guidance. & P2P 676 kWh in A, 2,470 kWh in B on identical inputs. \\ \addlinespace[3pt]
-Every bilateral and local-market trade on a blockchain & One block per hour holds every P2P and aggregator trade exactly once; grid settlements stay off-chain. & 1,140 trades on B's chain; every chain passes the independent verifier. \\ \addlinespace[3pt]
+Regulator: an objective and rules & Objective: more self-organised (P2P) trading. Rules: EUR 0.01/kWh grid fee, funded P2P seller rewards, price guidance. & P2P 1,750 kWh in A, 2,590 kWh in B on identical inputs. \\ \addlinespace[3pt]
+Every bilateral and local-market trade on a blockchain & One block per hour holds every P2P and aggregator trade exactly once; grid settlements stay off-chain. & 1,143 trades on B's chain; every chain passes the independent verifier. \\ \addlinespace[3pt]
 PoW (000) or PoS, at least 10 miners/validators & Proof-of-stake: stake-weighted proposer, 2/3-of-stake approval, slashing of refused proposers. & 10 validators; 7-10 different proposers per scenario; 0 slashing events; every block approved by at least 10. \\ \addlinespace[3pt]
-At least 24 time steps & 24 hourly steps starting 15 June 2026 00:00; the slides use 168 steps, 11--17 May (section \ref{sec:week}). & 24 blocks per scenario, 168 in the week. \\ \addlinespace[3pt]
+At least 24 time steps & 24 hourly steps starting 11 May 2026 00:00; the slides use 168 steps, 11--17 May (section \ref{sec:week}). & 24 blocks per scenario, 168 in the week. \\ \addlinespace[3pt]
 Fewer than 10 slides, live demo, ZIP with code and run instructions by 8 January 2027 & Presentation prepared separately; README gives setup and run commands; main.py runs live: about 2 seconds for one day, about 15 for the week. & To package: slides + code, without results caches. \\ \addlinespace[3pt]
 \bottomrule
 \end{longtable}
@@ -1753,44 +1754,44 @@ Fewer than 10 slides, live demo, ZIP with code and run instructions by 8 January
 \toprule
 \textbf{Check} & \textbf{Breaches} \\ \midrule
 \endhead
-Meter energy balance & 0 \\ \addlinespace[3pt]
-Self-balancing before trading & 0 \\ \addlinespace[3pt]
-No buying and selling in one hour & 0 \\ \addlinespace[3pt]
-Consumers never supply & 0 \\ \addlinespace[3pt]
-Battery SOC within 10-90\% & 0 \\ \addlinespace[3pt]
-Battery power limit & 0 \\ \addlinespace[3pt]
-No charge and discharge in one hour & 0 \\ \addlinespace[3pt]
-Internal prices between grid tariffs & 0 \\ \addlinespace[3pt]
-P2P only inside a group & 0 \\ \addlinespace[3pt]
-Import and export in one hour (kWh) & 0.000 \\ \addlinespace[3pt]
+Meter energy balance & 0 \\
+Self-balancing before trading & 0 \\
+No buying and selling in one hour & 0 \\
+Consumers never supply & 0 \\
+Battery SOC within 10-90\% & 0 \\
+Battery power limit & 0 \\
+No charge and discharge in one hour & 0 \\
+Internal prices between grid tariffs & 0 \\
+P2P only inside a group & 0 \\
+Import and export in one hour (kWh) & 0.000 \\
 \bottomrule
 \end{longtable}
 \endgroup
 
-\textbf{Matches the theory.} PV is zero at night and peaks at midday. In A the community uses 99.4\% of its PV and covers 44.4\% of its own demand: a kWh used locally saves the EUR 0.30 import, while an exported one earns only EUR 0.06, so self-consumption pays most, as in the course. The proof-of-stake chain follows the course model: the proposer is drawn in proportion to stake and a refused proposer loses stake.
+\textbf{Matches the theory.} PV is zero at night and peaks at midday. In A the community uses 98.9\% of its PV and covers 46.6\% of its own demand: a kWh used locally saves the EUR 0.30 import, while an exported one earns only EUR 0.06, so self-consumption pays most, as in the course. The proof-of-stake chain follows the course model: the proposer is drawn in proportion to stake and a refused proposer loses stake.
 \par\medskip
 
 \subsection*{Where the model departs from the theory}
 \par\medskip
 
-\textbf{1. Bids and asks no longer limit the local market.} In textbook merit-order clearing a pair trades only when the bid is at least the ask. In A, 1,872 of 2,682 local-market kWh (70\%) went to a buyer whose bid was below the seller's ask; both still beat the grid at the midpoint, which is their real alternative. Bids and asks therefore only set the matching order and the price, not a limit.
+\textbf{1. Bids and asks no longer limit the local market.} In textbook merit-order clearing a pair trades only when the bid is at least the ask. In A, 819 of 2,027 local-market kWh (40\%) went to a buyer whose bid was below the seller's ask; both still beat the grid at the midpoint, which is their real alternative. Bids and asks therefore only set the matching order and the price, not a limit.
 \par\medskip
 
-\textbf{2. Without the reward, sellers earn less from neighbours than from the local market.} In B a P2P seller receives on average EUR 0.073/kWh, while a local-market seller receives EUR 0.079/kWh: P2P pays the seller's own (low) ask, the aggregator pays the midpoint. The reward of EUR 0.020/kWh reverses this (EUR 0.093/kWh in total). Without it, a seller that could choose would skip P2P; here the order is fixed by the directives.
+\textbf{2. Without the reward, sellers never earn more from neighbours than from the local market.} In B, in every hour where both markets trade, the average P2P price is equal to the local-market price (3 hours, at the price floor) or lower (7 hours): P2P pays the seller's own (low) ask, the aggregator pays the midpoint. In those hours a P2P seller receives on average EUR 0.063/kWh; the same energy sold at the local-market prices would earn EUR 0.071/kWh. The reward of EUR 0.020/kWh reverses this (EUR 0.083/kWh in total). The daily averages (0.064 and 0.062) hide this: most local-market energy is sold at midday, when prices are lowest. The order of the markets is fixed by the directives.
 \par\medskip
 
-\textbf{3. Batteries end the day at different levels.} A ends with +336 kWh in storage, F with +65 kWh. A one-day horizon does not value this energy, so costs should be compared with the leftover energy credited (storage-adjusted cost) rather than as raw bills.
+\textbf{3. Batteries end the day at different levels.} A ends with +349 kWh in storage, F with +68 kWh. The bills do not value this leftover energy, so A looks slightly more expensive than it is.
 \par\medskip
 
-\textbf{4. Regulation raises P2P but does not lower the community's cost.} Meters plus regulator pay EUR 4,502.37 in A and EUR 4,502.37 in B: once the local market clears everything, the grid flows are the same and P2P only replaces local-market trades. Meters pay EUR 101.62 more in B because the regulator keeps unspent fees.
+\textbf{4. Regulation raises P2P but does not lower the community's cost.} Meters plus regulator pay EUR 4,192.09 in A and EUR 4,192.09 in B: once the local market clears everything, the grid flows are the same and P2P only replaces local-market trades. Meters pay EUR 89.59 more in B because the regulator keeps unspent fees.
 \par\medskip
 
-\textbf{5. Midday prices meet the price floor.} With real prices the reference is lowest at 12:00 (EUR 0.062/kWh) and highest at 20:00 (EUR 0.142/kWh). At midday it almost equals the minimum offer of EUR 0.06/kWh, so many bids and asks are cut to the same floor and more pairs match. Part of the high P2P share under regulation comes from this.
+\textbf{5. Midday prices fall below the price floor.} With real prices the reference is lowest at 13:00 (EUR 0.035/kWh) and highest at 20:00 (EUR 0.140/kWh). From 11:00 to 16:00 it is below the minimum offer of EUR 0.06/kWh, so many bids and asks are raised to the same floor and match. Hence the 45\% P2P share without the regulator.
 \par\medskip
 
-\textbf{6. Most of the demand is still estimated.} Homes use measured data but are only 17\% of demand. Supermarkets (73\%) and schools (10\%) are estimates: no official hourly data was found.
+\textbf{6. Most of the demand is still estimated.} Homes use measured data but are only about 15\% of demand. Supermarkets (75\%) and schools (10\%) are estimates: no official hourly data was found.
 \par\medskip
 
-{\small These are model properties on one simulated day, kept on purpose for the project; they are reported so that results are not over-read.\par}
+{\small These are known model properties on one simulated day, kept on purpose.\par}
 \par\medskip
 \end{document}

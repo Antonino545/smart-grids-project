@@ -122,7 +122,7 @@ class HouseholdSettings:
 
 @dataclass(frozen=True)
 class ForecastSettings:
-    start_timestamp: str = "2026-06-15T00:00:00+02:00"
+    start_timestamp: str = "2026-05-11T00:00:00+02:00"
     # Site: Turin (Torino), Italy. Values from JRC PVGIS 5.2 for 45.07 N, 7.69 E.
     latitude_deg: float = 45.07
     longitude_deg: float = 7.686
