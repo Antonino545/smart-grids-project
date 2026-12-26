@@ -1,0 +1,52 @@
+% Shared look of system_guide.tex and code_guide.tex (basic TeX installation is enough).
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{lmodern,microtype,textcomp,amsmath,amssymb}
+\DisableLigatures[-]{family=tt*}
+\usepackage[margin=2.2cm,headheight=14pt]{geometry}
+\usepackage{booktabs,tabularx,longtable,array,xcolor,colortbl,tikz,listings,fancyhdr,graphicx}
+\usepackage[hidelinks]{hyperref}
+\usetikzlibrary{arrows.meta,positioning,calc,decorations.pathreplacing,shapes.geometric}
+\definecolor{navy}{HTML}{14294B}\definecolor{blue2}{HTML}{2563A8}\definecolor{pale}{HTML}{EEF3F9}
+\definecolor{orange2}{HTML}{C8661B}\definecolor{green2}{HTML}{2E7D5B}\definecolor{red2}{HTML}{B03A3A}
+\definecolor{old}{HTML}{B4BBC6}\definecolor{ink}{HTML}{4A5260}
+% One colour per thing, the same as in scripts/build_report_figures.py.
+\definecolor{sun}{HTML}{E3A008}\definecolor{batt}{HTML}{0F9D8A}\definecolor{peer}{HTML}{2563C4}
+\definecolor{aggr}{HTML}{D1477A}\definecolor{grid}{HTML}{7F8A96}\definecolor{reg}{HTML}{7C4FB0}
+\newcommand{\needspace}[1]{\par\vskip0pt plus #1\penalty-100\vskip0pt plus -#1\vskip#1\penalty9999\vskip-#1\vskip0pt\relax}
+\newcolumntype{L}{>{\raggedright\arraybackslash}X}
+\newcolumntype{P}[1]{>{\raggedright\arraybackslash}p{#1}}
+\newcolumntype{T}[1]{>{\raggedright\arraybackslash\ttfamily}p{#1}}
+\newcommand{\code}[1]{\texttt{\detokenize{#1}}}
+\newcommand{\codev}[1]{\texttt{\expandafter\detokenize\expandafter{#1}}}% for a name held in a macro
+\newcommand{\key}[1]{\par\medskip\noindent\fcolorbox{blue2}{pale}{\parbox{\dimexpr\textwidth-2\fboxsep-2\fboxrule}{#1}}\par\medskip}
+\newcommand{\care}[1]{\par\medskip\noindent\fcolorbox{orange2}{orange2!7}{\parbox{\dimexpr\textwidth-2\fboxsep-2\fboxrule}{#1}}\par\medskip}
+\newcommand{\qh}[1]{\multicolumn{2}{@{}l}{\rule{0pt}{15pt}\normalsize\color{blue2}\textbf{#1}}\\*}
+\newcommand{\qa}[2]{\rule{0pt}{10.5pt}\textbf{\color{navy}#1} & #2\\[1pt]\hline}
+\newcommand{\swatch}[2]{\tikz[baseline=-3pt]{\draw[#1,line width=3.2pt](0,0)--(.4,0);}\,#2}
+% A chart at its natural size, reduced only when wider than the text.
+\newsavebox{\chartbox}
+\newcommand{\chart}[1]{\begin{center}\sbox{\chartbox}{\includegraphics{images/#1}}%
+  \ifdim\wd\chartbox>\linewidth\includegraphics[width=\linewidth]{images/#1}\else\usebox{\chartbox}\fi\end{center}}
+\newcommand{\source}[2]{\needspace{2.4cm}{\footnotesize\color{ink}\nolinkurl{#1}, #2\par}\vspace{-4pt}}
+\lstset{basicstyle=\ttfamily\footnotesize,backgroundcolor=\color{pale},columns=fullflexible,keepspaces=true,
+  frame=none,xleftmargin=6pt,framexleftmargin=6pt,aboveskip=6pt,belowskip=6pt,breaklines=true}
+\lstdefinestyle{source}{language=Python,keywordstyle=\color{blue2}\bfseries,commentstyle=\color{green2}\itshape,showstringspaces=false}
+\makeatletter\def\@listi{\leftmargin\leftmargini\topsep 2pt\parsep 0pt\itemsep 2pt}\let\@listI\@listi\@listi
+\setlength{\leftmargini}{1.6em}\renewcommand{\arraystretch}{1.18}
+\frenchspacing\setlength{\parindent}{0pt}\setlength{\parskip}{5pt}\setlength{\emergencystretch}{2em}\raggedbottom
+\renewcommand\section{\@startsection{section}{1}{0pt}{-14pt plus -4pt}{4pt}{\Large\bfseries\color{navy}}}
+\renewcommand\subsection{\@startsection{subsection}{2}{0pt}{-9pt plus -3pt}{2pt}{\normalsize\bfseries\color{blue2}}}
+\makeatother
+\tikzset{box/.style={draw=blue2,fill=pale,rounded corners=2pt,align=flush center,font=\footnotesize,minimum height=8mm,inner sep=4pt},
+  warm/.style={box,draw=orange2,fill=orange2!8},good/.style={box,draw=green2,fill=green2!8},bad/.style={box,draw=red2,fill=red2!6},
+  of/.style={box,draw=#1,fill=#1!9},
+  arr/.style={-{Stealth[length=2mm]},thick,draw=gray!80!black},money/.style={-{Stealth[length=2mm]},thick,draw=reg,dashed},
+  lab/.style={font=\scriptsize,text=ink},axis/.style={gray!55,line width=.4pt},limit/.style={ink,line width=.9pt,dash pattern=on 4pt off 3pt},
+  file/.style={draw=blue2!70,fill=white,rounded corners=1.5pt,align=flush left,font=\scriptsize,text width=31mm,inner sep=3pt,minimum height=11mm},
+  num/.style={circle,fill=orange2,text=white,font=\scriptsize\bfseries,inner sep=0pt,minimum size=6mm},
+  dot/.style={circle,fill=#1,inner sep=0pt,minimum size=6pt}}
+% \lane{top y}{height}{TITLE}{colour}: a coloured band with a title at the left.
+\newcommand{\lane}[4]{\fill[#4!7] (0,#1) rectangle (16.5,#1-#2);\fill[#4] (0,#1) rectangle (.1,#1-#2);
+  \node[font=\scriptsize\bfseries,text=#4!85!black,align=left,anchor=west] at (.18,{#1-#2/2}) {#3};}
+\newcommand{\guide}[1]{\pagestyle{fancy}\fancyhf{}\lhead{\small #1}\rhead{\small\nouppercase{\leftmark}}\cfoot{\thepage}\hypersetup{pdftitle={#1}}}

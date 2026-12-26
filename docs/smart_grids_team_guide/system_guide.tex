@@ -1,0 +1,552 @@
+% How the system works: architecture, rules, results. The code is explained in code_guide.tex.
+% For the team only: not part of the delivery.
+% Build: latexmk -pdf system_guide.tex   (charts: python scripts/build_report_figures.py)
+\documentclass[10.5pt,a4paper]{article}
+\input{guide_style}
+\guide{System guide}
+
+\begin{document}
+\thispagestyle{plain}
+{\LARGE\bfseries\color{navy} Smart grids: system guide}\hfill{\small For the team, not for delivery}\par
+{\small Code of 26 December 2026. Colours: \swatch{sun}{own PV} \,\swatch{batt}{battery} \,\swatch{peer}{P2P} \,\swatch{aggr}{local market} \,\swatch{grid}{grid} \,\swatch{reg}{regulator}}
+
+\section{The 60-second answer}
+\key{\textbf{Say this.} ``Our community has 150 buildings: 100 \textbf{prosumers} with solar panels, 55 of them with a battery, and 50 consumers. Every hour each building uses its own energy first, then trades with its \textbf{neighbours}, then with the whole community through an \textbf{aggregator}. Only the rest goes to the grid. A \textbf{regulator} wants more trading between neighbours: it guides the prices and pays sellers a small reward, funded by a fee on grid energy. Every internal trade is written in a \textbf{proof-of-stake blockchain}. In one week the neighbours' share grows from \textbf{39\% to 66\%}. The total cost does not change, because the energy taken from the grid is the same.''}
+
+\begin{center}\begin{tikzpicture}
+\foreach \i/\n/\t in {0/{150}/{buildings:\\100 prosumers $+$ 50},1/{39 $\to$ 66\%}/{P2P share of the week,\\regulator off $\to$ on},2/{28,118 EUR}/{cost of the week,\\with or without it},3/{10}/{validators, one block\\every hour},4/{168}/{hours, 11--17 May\\(or 24 for one day)}}
+ {\node[box,minimum width=31mm,minimum height=17mm] at (3.35*\i,0) {{\large\bfseries\color{navy}\n}\\[3pt]\scriptsize\t};}
+\end{tikzpicture}\end{center}
+
+\section{The architecture}
+\begin{center}\begin{tikzpicture}[f/.style={file,text width=28.5mm},s/.style={box,text width=28mm,minimum height=15mm}]
+\lane{0}{1.75}{INPUT\\FILES}{navy}
+\node[f] (w) at (4.05,-.87) {\textbf{Weather}\\Turin 2025, sun of each hour (EPW)};
+\node[f] (d) at (7.55,-.87) {\textbf{Home demand}\\ARERA, Turin 2025 (CSV)};
+\node[f] (p) at (11.05,-.87) {\textbf{Prices}\\GME, Italy North 2025 (CSV)};
+\node[f] (c) at (14.55,-.87) {\textbf{Settings}\\defaults, changed by a JSON file};
+\lane{-2.3}{1.75}{PREPARED\\ONCE}{blue2}
+\node[f] (com) at (4.05,-3.17) {\textbf{Community}\\150 buildings: roof, PV, battery, group};
+\node[f] (inp) at (7.55,-3.17) {\textbf{Hourly inputs}\\PV, demand and price of each building};
+\node[f,dashed] (shi) at (11.05,-3.17) {\textbf{Demand shift}\\optional: use moved towards own PV};
+\node[f] (sce) at (14.55,-3.17) {\textbf{Scenarios A--F}\\same inputs, different switches};
+\lane{-4.6}{5.1}{EVERY\\HOUR}{green2}
+\node[of=reg,text width=98mm,minimum height=9mm] (reg) at (11.05,-5.4) {\textbf{Regulator} (B, D, F): guides prices, pays rewards, collects fees};
+\node[s,of=sun] (own) at (4.05,-7.6) {\textbf{1. Own energy}\\\scriptsize own PV, then\\own battery};
+\node[s,of=peer] (p2p) at (7.55,-7.6) {\textbf{2. P2P}\\\scriptsize neighbours of the\\same group};
+\node[s,of=aggr] (agg) at (11.05,-7.6) {\textbf{3. Local market}\\\scriptsize aggregator, all\\the groups};
+\node[s,of=grid] (gri) at (14.55,-7.6) {\textbf{4. Grid}\\\scriptsize everything that\\is left};
+\draw[arr] (own)--(p2p);\draw[arr] (p2p)--(agg);\draw[arr] (agg)--(gri);
+\draw[money] (7.55,-5.87)--node[lab,right]{prices, reward}(p2p.north);
+\draw[money] (gri.north)--node[lab,left]{fee}(14.55,-5.87);
+\node[lab] at (9.15,-9.2) {energy still missing or still for sale goes to the next step};
+\draw[-{Stealth[length=2mm]},ink] (5,-8.95)--(13.3,-8.95);
+\lane{-10.25}{1.75}{RECORDED\\AND\\CHECKED}{orange2}
+\node[f] (che) at (4.05,-11.12) {\textbf{Energy checks}\\every building, every hour};
+\node[f] (led) at (7.55,-11.12) {\textbf{Cash ledger}\\every payment: one payer, one payee};
+\node[f] (blo) at (11.05,-11.12) {\textbf{Blockchain}\\one block per hour, P2P and local market};
+\node[f] (met) at (14.55,-11.12) {\textbf{Results}\\CSV and JSON files, charts, second check};
+\draw[arr] (che)--(led);\draw[arr] (led)--(blo);\draw[arr] (blo)--(met);\draw[arr] (com)--(inp);\draw[arr] (inp)--(shi);\draw[arr] (shi)--(sce);
+\foreach \y in {-1.75,-4.05,-9.7} \draw[arr] (9.15,\y)--(9.15,\y-.55);
+\end{tikzpicture}\end{center}
+It is \textbf{one Python program} that reads files and writes files. There is no database, no server and no real network: the ten validators of the blockchain also run inside the program. Python 3.11 or later; only the charts need \code{numpy} and \code{matplotlib}.
+
+\needspace{6cm}
+\subsection{What goes in, what comes out}
+\begin{center}\begin{tikzpicture}[g/.style={box,align=left,text width=48mm,font=\scriptsize,minimum height=31mm}]
+\node[g] (a) at (0,0) {\textbf{In: real 2025 data}\\[2pt]sun of every hour in Turin (Open-Meteo)\\mean hourly use of homes in the province of Turin (ARERA)\\day-ahead price of every hour, Italy North zone (Gestore dei Mercati Energetici S.p.A.)};
+\node[g,warm,align=left] (b) at (5.65,0) {\textbf{In: our assumptions}\\[2pt]the 150 buildings and their sizes\\demand of supermarkets and schools\\grid tariffs 0.30 and 0.06 EUR/kWh\\personal price factors, fee, rewards\\stakes of the validators};
+\node[g,good,align=left] (c) at (11.3,0) {\textbf{Out, for each scenario}\\[2pt]every trade and every payment\\every building in every hour\\the blockchain\\the regulator's fund\\a summary with all the settings used};
+\end{tikzpicture}\end{center}
+The simulated dates are 11--17 May \textbf{2026}; sun and prices are those of the same dates in \textbf{2025}. The default run is Monday 11 May (24 hours). The slides use the whole week (168 hours).
+
+\needspace{9cm}
+\section{The community}
+\begin{center}\begin{tikzpicture}
+\foreach \i/\n/\t in {0/150/{buildings, each one\\electricity meter},1/{100 + 50}/{prosumers with PV\\+ consumers},2/55/{prosumers with\\a battery},3/{10 $\times$ 15}/{groups of neighbours\\(10 + 5 in each)},4/{1\,005}/{homes, most of them\\inside 45 blocks}}
+ {\node[box,minimum width=31mm,minimum height=19mm] at (3.35*\i,0) {{\Large\bfseries\color{navy}\n}\\[3pt]\scriptsize\t};}
+\end{tikzpicture}\end{center}
+A block of flats is \textbf{one} participant: one roof, one meter. Battery owners are spread evenly: five or six in each group.
+\subsection{The map}
+Each row is a group of neighbours. Blue = PV and battery, gold = PV only, pale = consumer. The drawing shows who is in which group, not real addresses.
+\begin{center}\includegraphics[width=\linewidth,trim=90 148 38 128,clip]{images/community_map.png}\end{center}
+
+\needspace{8cm}
+\subsection{The four kinds of building}
+\begin{center}\footnotesize
+\begin{tabularx}{\textwidth}{@{}Lrrrrrrr@{}}\toprule
+ & Number & Batteries & Roof m$^2$ & Floors & Mean PV kW & Battery kWh / kW & kWh per weekday\\\midrule
+Small house & 84 & 33 & 80--140 & 1--2 & 4.1 & 10 / 3 & 6.1 per home\\
+Apartment block & 45 & 16 & 250--500 & 4--8 & 29.2 & 40 / 12 & 3.8 per home\\
+Supermarket & 15 & 4 & 800--1600 & 1 & 116.6 & 100 / 30 & 0.8--1.3 per m$^2$\\
+School & 6 & 2 & 700--1600 & 2--4 & 93.2 & 60 / 18 & 0.08--0.15 per m$^2$\\\bottomrule
+\end{tabularx}\end{center}
+Mean PV counts only the buildings that have panels. The 6.1 and 3.8 kWh are ARERA values for May; single homes vary by about 25\%. Buildings are the same in every scenario.
+
+\subsection{From the roof to the panels}
+\begin{center}\begin{tikzpicture}
+\foreach \x/\ha/\hb/\n/\t in {0/2.0/1.35/{383 m$^2$}/{mean roof of a block},4.1/1.35/.9/{30--45\%}/{can be covered: chimneys,\\lift rooms, gaps},8.2/.9/.6/{0.2 kW/m$^2$}/{power of the panels}}
+ {\fill[sun!28] (\x,\ha/2)--(\x+3.6,\hb/2)--(\x+3.6,-\hb/2)--(\x,-\ha/2)--cycle;
+  \node[font=\bfseries,text=navy] at (\x+1.8,0) {\n};\node[lab,align=center,anchor=north] at (\x+1.8,-1.05) {\t};}
+\node[of=sun] at (14.2,0) {\textbf{PV power}\\\scriptsize 15--45 kW for a block};\draw[arr] (11.95,0)--(12.65,0);
+\end{tikzpicture}\end{center}
+More floors mean more homes and more demand, \textbf{never more roof}. Homes per floor = 80\% of the roof area / size of a home (70--110 m$^2$). Example: a block of 4 floors and one of 8 floors with the same roof have the same PV; the second needs twice the energy.
+
+\begin{center}\footnotesize
+\begin{tabular}{@{}lrrrr@{}}\toprule
+ & Panel tilt & Roof covered & PV from the roof & Safety limit\\\midrule
+Small house & 20$^\circ$ & 16--21\% & 2.6--5.9 kW & 6 kW\\
+Apartment block & 15$^\circ$ & 30--45\% & 15--45 kW & 50 kW\\
+Supermarket & 10$^\circ$ & 40--55\% & 64--176 kW & 200 kW\\
+School & 15$^\circ$ & 30--45\% & 42--144 kW & 150 kW\\\bottomrule
+\end{tabular}\end{center}
+The limit is never reached. All panels face south. The best fixed tilt in Turin is 40$^\circ$, but low racks on flat roofs allow closer rows.
+
+\needspace{8cm}
+\subsection{Six scenarios, three switches}\label{sec:scen}
+\begin{center}\begin{tikzpicture}[c/.style={minimum width=43mm,minimum height=11mm}]
+\foreach \x/\t in {3.6/{\textbf{Battery first}\\own use before trading},8.25/{\textbf{No battery}\\to see what storage changes},12.9/{\textbf{P2P first}\\battery takes what is unsold}} \node[font=\footnotesize,align=center,text=ink] at (\x,1.15) {\t};
+\node[font=\footnotesize,align=right,text=ink,anchor=east] at (1.2,0) {Without\\regulator};\node[font=\footnotesize,align=right,text=reg,anchor=east] at (1.2,-1.4) {\textbf{With}\\\textbf{regulator}};
+\foreach \x/\a/\b in {3.6/A/B,8.25/C/D,12.9/E/F} {\node[box,c] at (\x,0) {\large\bfseries\color{navy}\a};\node[of=reg,c] at (\x,-1.4) {\large\bfseries\color{navy}\b};}
+\end{tikzpicture}\end{center}
+\textbf{Compare inside a column} to see the regulator, \textbf{along a row} to see the battery rule. Weather, demand, prices and the order of the buyers are identical in all six.
+
+\needspace{11cm}
+\section{The inputs}
+\key{\textbf{In short.} Each building gets three numbers for every hour: how much its panels produce, how much it needs, and a reference price. They are computed before the simulation starts, and all scenarios read the same ones.}
+\begin{center}\begin{tikzpicture}[q/.style={box,text width=26mm,font=\scriptsize,minimum height=12mm},z/.style={of=#1,text width=23mm,font=\scriptsize,minimum height=12mm}]
+\foreach \y/\c/\a/\b/\e/\r in {
+ 0/sun/{\textbf{Sun of 2025}\\same month, day, hour}/{\textbf{Onto the panel}\\sun position, tilt of the roof}/{\textbf{$\times$ PV power $\times$ 0.75}\\losses of cables, inverter, heat}/{\textbf{PV}\\kWh},
+ -1.65/navy/{\textbf{Mean day}\\homes: ARERA\\shops, schools: estimate}/{\textbf{Weekday or weekend}\\schools closed, shops at 90\%}/{\textbf{$\times$ 0.92--1.08}\\one random factor per building and day}/{\textbf{Demand}\\kWh},
+ -3.3/reg/{\textbf{Prices of 2025}\\14 days before}/{\textbf{Same hour of the day}\\14 prices for 17:00}/{\textbf{Mean}\\made again at every midnight}/{\textbf{Reference price}\\EUR/kWh}}
+ {\node[q,draw=\c,fill=white] (a) at (0,\y) {\a};\node[q,draw=\c,fill=white] (b) at (4.15,\y) {\b};\node[q,draw=\c,fill=white,text width=33mm] (e) at (8.65,\y) {\e};\node[z=\c] (r) at (13.1,\y) {\r};
+  \draw[arr] (a)--(b);\draw[arr] (b)--(e);\draw[arr] (e)--(r);}
+\end{tikzpicture}\end{center}
+The price forecast uses \textbf{only the past}: prices from the start of the day onwards are ignored.
+
+\needspace{10cm}
+\subsection{A weekday, building by building}
+\chart{building_profiles.pdf}
+Mean of all the buildings of a type, consumers included (their PV is zero). Houses and blocks have energy to sell at midday. Supermarkets and schools need more than they produce. A supermarket is open 07:00--22:00, a school 08:00--17:00 on weekdays.
+
+\needspace{5cm}
+\subsection{How much is real?}
+\begin{center}\begin{tikzpicture}[x=.155cm]
+\foreach \a/\b/\c/\w/\t in {0/14.5/green2/white/{14.5\%},14.5/89.5/old/navy/{75\%},89.5/100/old!60/navy/{10.5\%}}
+ {\fill[\c] (\a+.1,0) rectangle (\b-.1,.6);\node[font=\footnotesize\bfseries,text=\w] at ({(\a+\b)/2},.3) {\t};}
+\node[lab,anchor=north] at (7.5,-.05) {homes: \textbf{measured}};\node[lab,anchor=north] at (52,-.05) {supermarkets: \textbf{estimated}};\node[lab,anchor=north] at (95,-.05) {schools: \textbf{estimated}};
+\end{tikzpicture}\end{center}
+Share of the demand of 11 May. We found no official hourly data for shops and schools.
+
+\subsection{Numbers to know}
+\begin{center}\footnotesize
+\begin{tabularx}{\textwidth}{@{}P{3.6cm}L@{}}\toprule
+Site & Turin, 45.07 N, 7.686 E, 240 m. Fixed offset UTC+02:00.\\
+11 May & Some clouds: 6.49 kWh/m$^2$ on a panel at 20$^\circ$ (May 2025 average: 5.97). Each kW of PV gives 4.87 kWh.\\
+Factor 0.75 & PVGIS output / panel light for Turin in June (4.87 / 6.54 kWh): 14\% losses in cables and inverter, plus heat and reflection. The June 2025 file gives 4.82 kWh per kW, close to PVGIS (4.87). In May panels are cooler, so we may be slightly low.\\
+Reference price & Lowest at 13:00 (0.035 EUR/kWh), highest at 20:00 (0.140). History used: 27 April--10 May 2025.\\
+Weekend & Homes: ARERA mean of Saturday and Sunday. Supermarkets 90\% of a weekday, schools 15\%. No public holidays, school terms or air conditioning.\\
+ARERA classes & Houses: contracts of 3--4.5 kW. Flats: 1.5--3 kW. It is energy taken from the grid, so homes with PV make midday slightly low.\\\bottomrule
+\end{tabularx}\end{center}
+Without the weather file, a clear-sky model with a random cloud factor (0.65--1) is used instead.
+
+\needspace{12cm}
+\section{One hour, step by step}\label{sec:hour}
+\key{\textbf{In short.} Local first. A building goes to the next step only with the energy that the previous one did not cover. After the grid nothing is left open.}
+\begin{center}\begin{tikzpicture}[t/.style={box,text width=62mm,align=left,font=\scriptsize,minimum height=8.5mm,inner sep=3pt},r/.style={lab,align=left,anchor=west,text width=48mm}]
+\foreach \a/\b/\c in {0.55/-2.75/sun,-2.95/-6.25/peer,-6.45/-7.55/aggr,-7.75/-8.85/grid,-9.05/-12.35/orange2} {\fill[\c!8] (-2.9,\a) rectangle (12.6,\b);\fill[\c] (-2.9,\a) rectangle (-2.8,\b);}
+\foreach \y/\n/\c in {-1.1/{Own\\energy}/sun,-4.6/{P2P}/peer,-7/{Local\\market}/aggr,-8.3/{Grid}/grid,-10.7/{Close\\the hour}/orange2} \node[font=\footnotesize\bfseries,text=\c!80!black,align=left,anchor=west] at (-2.7,\y) {\n};
+\draw[arr] (-.75,.4)--(-.75,-12.2);
+\foreach \y/\t/\w in {
+ 0/{\textbf{1}\; Use own PV}/{what is left: \textbf{surplus} or \textbf{shortage}},
+ -1.1/{\textbf{2}\; Surplus into the battery, or battery to the demand}/{E, F: charging waits until step 6. C, D: no battery},
+ -2.2/{\textbf{3}\; Make an offer: a \textbf{bid} to buy or an \textbf{ask} to sell}/{reference price $\times$ personal factor},
+ -3.5/{\textbf{4}\; Regulator sets the reward and guides the prices}/{only B, D, F},
+ -4.6/{\textbf{5}\; Neighbours trade, cheapest seller first}/{if the bid reaches the price},
+ -5.7/{\textbf{6}\; Unsold PV charges the owner's battery}/{only E, F},
+ -7/{\textbf{7}\; Aggregator matches all groups at the middle price}/{prices without guidance},
+ -8.3/{\textbf{8}\; Buy or sell all the rest at the tariffs}/{0.30 to buy, 0.06 to sell},
+ -9.6/{\textbf{9}\; Check the energy, record the payments}/{an error stops the program},
+ -10.7/{\textbf{10}\; Collect the grid fee into the fund}/{only B, D, F; spendable from the next hour},
+ -11.8/{\textbf{11}\; Write the block with trades of steps 5 and 7}/{after the validators approve}}
+ {\node[t,anchor=west] at (-.45,\y) {\t};\node[r] at (6.6,\y) {\w};}
+\end{tikzpicture}\end{center}
+
+\needspace{11cm}
+\subsection{A whole day}
+Scenario B, 11 May. At night almost everything comes from the grid; at midday the community covers itself.
+\chart{day_of_community.pdf}
+Over the day the community uses \textbf{98.9\%} of its PV and covers \textbf{46.6\%} of its demand (scenario A; the energy flows of B are the same, only the seller changes).
+
+\needspace{7cm}
+\subsection{Where the energy of a building can go}
+\begin{center}\begin{tikzpicture}[k/.style={minimum width=30mm,minimum height=11mm}]
+\node[of=sun,k] (pv) at (0,0) {\textbf{Own PV}};\node[of=batt,k] (ba) at (5.6,1.6) {\textbf{Battery}\\\scriptsize 10--90\% full};
+\node[of=navy,k] (de) at (11.2,0) {\textbf{Demand}};\node[of=peer,k] (ou) at (2.2,-2.1) {\textbf{Sold}\\\scriptsize P2P, market, grid};\node[of=peer,k] (bu) at (9,-2.1) {\textbf{Bought}\\\scriptsize P2P, market, grid};
+\draw[arr] (pv)--node[lab,above]{first}(de);\draw[arr] (pv)--node[lab,above,sloped]{spare}(ba);\draw[arr] (ba)--node[lab,above,sloped]{when needed}(de);
+\draw[arr] (pv)--(ou);\draw[arr] (bu)--(de);
+\draw[-{Stealth[length=2mm]},thick,red2,dashed] (ba.south west)--node[lab,text=red2,pos=.62,left]{never}(ou.north east);\draw[-{Stealth[length=2mm]},thick,red2,dashed] (bu.north west)--node[lab,text=red2,pos=.38,right]{never}(ba.south east);
+\end{tikzpicture}\end{center}
+\textbf{PV + from battery + bought = demand + into battery + sold}, for every building and every hour. The battery takes only own PV: never bought energy, and its energy is never sold.
+\subsection{What a battery loses}
+\begin{center}\begin{tikzpicture}
+\node[of=sun,minimum width=27mm] (a) at (0,0) {\textbf{1 kWh}\\\scriptsize spare PV};\node[of=batt,minimum width=27mm] (b) at (5.2,0) {\textbf{0.95 kWh}\\\scriptsize stored};\node[of=navy,minimum width=27mm] (c) at (10.4,0) {\textbf{0.90 kWh}\\\scriptsize used in the evening};
+\draw[arr] (a)--node[lab,above]{$\times$ 0.95}(b);\draw[arr] (b)--node[lab,above]{$\times$ 0.95}(c);
+\end{tikzpicture}\end{center}
+Three limits, the smallest wins: energy available or needed, power (3 kW for a house), room or content left. Batteries start at 20\%.
+
+\needspace{10cm}
+\section{Three places to trade}\label{sec:markets}
+\begin{center}\begin{tikzpicture}[g/.style={draw=peer!70,fill=white,rounded corners=2pt,minimum width=13mm,minimum height=9mm,font=\scriptsize}]
+\draw[aggr,dashed,fill=aggr!4,rounded corners=8pt] (-.95,-2.55) rectangle (11.05,1.85);\node[lab,anchor=west,text=aggr!80!black] at (-.8,1.55) {\textbf{the community}: 150 buildings};
+\foreach \i in {1,2,3,5} \node[g] (g\i) at ({(\i-1)*1.65},.6) {group \i};
+\foreach \i/\x in {6/0,7/1.65,8/3.3,10/6.6} \node[g] (g\i) at (\x,-1.75) {group \i};
+\node[g] (g9) at (4.95,-1.75) {group 9};
+\draw[peer,thick,fill=peer!8,rounded corners=4pt] (4.25,-.55) rectangle (4.26,-.54);
+\node[draw=peer,thick,fill=peer!8,rounded corners=4pt,minimum width=30mm,minimum height=24mm] (g4) at (9.3,-.4) {};\node[lab,text=peer!80!black] at (9.3,.55) {\textbf{group 4}, 15 buildings};
+\node[dot=sun] (h1) at (8.4,-.1) {};\node[dot=navy] (h2) at (10.2,-.1) {};\node[dot=navy] (h3) at (8.6,-1.05) {};\node[dot=sun] (h4) at (10,-1.15) {};
+\draw[-{Stealth[length=2mm]},very thick,peer] (h1)--node[lab,above,text=peer!80!black]{P2P}(h2);\draw[-{Stealth[length=2mm]},very thick,peer] (h4)--(h3);
+\node[of=aggr] (ag) at (3.9,-.6) {\textbf{aggregator}};
+\foreach \i in {1,2,3,5,6,7,8,9,10} \draw[aggr!70] (g\i)--(ag);\draw[aggr,very thick] (g4.west)--(ag);
+\node[of=grid,minimum width=22mm,minimum height=12mm] (gr) at (13.7,-.4) {\textbf{grid}};\draw[{Stealth[length=2mm]}-{Stealth[length=2mm]},very thick,grid] (11.05,-.4)--(gr);
+\end{tikzpicture}\end{center}
+\begin{center}\footnotesize
+\begin{tabularx}{\textwidth}{@{}P{2.7cm}LLL@{}}\toprule
+ & \textcolor{peer}{\textbf{P2P}} & \textcolor{aggr}{\textbf{Local market}} & \textcolor{ink}{\textbf{Grid}}\\\midrule
+With whom & a neighbour of the same group & any building, through the aggregator & the electricity supplier\\
+Who is matched & each buyer takes the cheapest seller, then the next & highest bid with lowest ask, and so on & nobody: always available\\
+Price & what the seller asks & the middle of bid and ask & fixed: 0.30 to buy, 0.06 to sell\\
+Bid too low? & no trade & they trade anyway: both still beat the grid & --\\
+Reward & yes (B, D, F) & no & a fee of 0.01 (B, D, F)\\
+In the blockchain & yes & yes & no\\
+Mean price, week, A & 0.065 & 0.075 & 0.30 / 0.06\\\bottomrule
+\end{tabularx}\end{center}
+Prices in EUR/kWh. \textbf{The order comes from the brief}: self-balancing, self-organised negotiation, local market. Buyers take turns in a random order, the same in every scenario, so nobody is always first.
+
+\needspace{6cm}
+\subsection{Why local trading pays}
+\begin{center}\begin{tikzpicture}[x=42cm]
+\fill[green2!16] (.06,-.16) rectangle (.30,.16);\draw[ink,thick] (.04,0)--(.32,0);
+\foreach \x/\t in {.06/{0.06},.30/{0.30}} {\draw[ink,thick] (\x,-.22)--(\x,.22);\node[lab,anchor=north] at (\x,-.22) {\textbf{\t}};}
+\node[lab,anchor=east] at (.037,0) {the grid pays you};\node[lab,anchor=west] at (.323,0) {you pay the grid};
+\node[font=\footnotesize,text=green2!80!black] at (.2,.52) {any price in here is better than the grid for \textbf{both}};
+\foreach \x/\c/\t in {.065/peer/{P2P},.075/aggr/{market}} \node[dot=\c] at (\x,0) {};
+\node[lab,anchor=north,text=aggr!80!black] at (.0895,-.22) {market 0.075};\node[lab,anchor=south west,text=peer!80!black] at (.0665,.14) {P2P 0.065};
+\end{tikzpicture}\end{center}
+All bids and asks are kept between 0.06 and 0.30. A buyer saves up to 0.24 EUR on each kWh bought locally. In the week, local trading saves about \textbf{6,100 EUR}: 28,118 instead of about 34,200.
+
+\needspace{5cm}
+\subsection{An offer, with numbers}
+Reference 0.20. The buyer's factor is 1.10: \textbf{bid 0.22}. The seller's factor is 1.00: \textbf{ask 0.20}. For 2 kWh: P2P costs $2\times0.20=0.40$ EUR; through the aggregator $2\times0.21=0.42$ EUR. Each building keeps its two factors for the whole run: bids 0.70--1.15, asks 0.90--1.35.
+
+\needspace{8cm}
+\section{The regulator}\label{sec:reg}
+\key{\textbf{In short.} Its goal is \textbf{more trading between neighbours}. Two tools: it moves bids and asks closer together, and it pays the seller a reward. The money comes only from a fee on grid energy. It can never promise money it does not have.}
+\subsection{Its hour}
+\begin{center}\begin{tikzpicture}[e/.style={of=reg,text width=25mm,font=\scriptsize,minimum height=17mm}]
+\foreach \i/\t in {0/{\textbf{1. Look at the fund}\\it fixes the reward for the whole hour},1/{\textbf{2. Guide}\\bids and asks move towards the reference},2/{\textbf{3. Reserve}\\the full reward, before the trade},3/{\textbf{4. Pay or release}\\trade done: pay. Bid too low: money back},4/{\textbf{5. Collect}\\0.01 EUR for each grid kWh}} \node[e] (e\i) at (3.4*\i,0) {\t};
+\foreach \a/\b in {0/1,1/2,2/3,3/4} \draw[arr] (e\a)--(e\b);
+\draw[money] (e4.south)-- ++(0,-.45) -| node[lab,pos=.25,below]{next hour: the new money can be used}(e0.south);
+\end{tikzpicture}\end{center}
+
+\needspace{5cm}
+\subsection{How big is the reward?}
+\begin{center}\begin{tikzpicture}
+\draw[axis] (0,0)--(12.6,0);
+\fill[old!50] (0,0) rectangle (2.4,.08);\fill[reg!45] (2.4,0) rectangle (6,.75);\fill[reg] (6,0) rectangle (12.4,1.5);
+\node[font=\footnotesize\bfseries,text=ink] at (1.2,.33) {0};\node[font=\footnotesize\bfseries,text=navy] at (4.2,.37) {0.01 EUR/kWh};\node[font=\footnotesize\bfseries,text=white] at (9.2,.75) {0.02 EUR/kWh};
+\foreach \x/\t in {0/{0},2.4/{1 EUR},6/{5 EUR}} \node[lab,anchor=north] at (\x,-.05) {\t};\node[lab,anchor=north] at (6.2,-.42) {money in the fund at the start of the hour};
+\end{tikzpicture}\end{center}
+On 11 May the first hour has no reward (the fund starts at zero), the second 0.01, all the others 0.02. Half of the reward (0.01) lowers the price for the buyer; the seller still receives all of it from the fund.
+
+\needspace{5cm}
+\subsection{Guiding the prices}
+Each price moves \textbf{65\%} of the way to a target: 1.04 $\times$ reference for bids, 0.96 $\times$ reference for asks. The bid target is above the ask target, so more pairs agree. Only P2P is guided; the local market uses the original prices. If the fund cannot pay the whole reward, there is no reward and no discount: the plain guided price applies.
+
+\needspace{8cm}
+\subsection{Where the money goes, and the two ways to count}\label{sec:money}
+\begin{center}\begin{tikzpicture}
+\draw[navy,dashed,rounded corners=8pt] (-2.4,-2.75) rectangle (8.6,1.75);\node[lab,anchor=west,text=navy] at (-2.3,1.45) {\textbf{meters + regulator}: pays only the grid};
+\node[draw=peer,fill=peer!5,rounded corners=4pt,minimum width=42mm,minimum height=26mm] (m) at (.2,-.6) {};\node[lab,text=peer!80!black] at (.2,.42) {\textbf{the 150 meters}};
+\node[of=navy] (b) at (-.95,-.75) {buyer};\node[of=sun] (s) at (1.4,-.75) {seller};\draw[money,draw=peer,solid] (b)--node[lab,above]{pays}(s);\node[lab] at (.2,-1.55) {internal payments cancel out};
+\node[of=reg,minimum width=24mm,minimum height=12mm] (r) at (6.8,-.6) {\textbf{regulator}};\node[of=grid,minimum width=24mm,minimum height=12mm] (g) at (12,-.6) {\textbf{grid}};
+\draw[money] (2.3,-.25)--node[lab,above]{fee}(5.55,-.25);\draw[money] (5.55,-.95)--node[lab,below]{reward}(2.3,-.95);
+\draw[arr] (.2,-1.9)-- ++(0,-.55) -| node[lab,pos=.25,above]{imports 0.30, exports 0.06}(g.south);
+\end{tikzpicture}\end{center}
+\begin{itemize}
+\item \textbf{Meters only} pay more with the regulator, because it keeps the fees it did not spend.
+\item \textbf{Meters + regulator} is the fair cost of the community. Fees and rewards only move inside it.
+\end{itemize}
+
+\needspace{13cm}
+\section{One real purchase}\label{sec:purchase}
+Scenario B, Monday 11 May, 17:00--18:00. \textbf{H124}, a block without PV, needs 7.070 kWh. \textbf{H037}, a block of the same group, has energy to sell. Reference price: 0.08718.
+\begin{center}\begin{tikzpicture}[x=345cm,y=1.2cm]
+\foreach \y/\n in {0/{Original prices},-1/{Guided prices},-2/{With the discount}} {\draw[axis] (.0625,\y)--(.0985,\y);\node[font=\footnotesize,anchor=east,align=right,text=ink] at (.0618,\y) {\n};}
+\foreach \y/\b/\a/\bt/\at in {0/.06567/.09573/0.0657/0.0957,-1/.08191/.08790/0.0819/0.0879,-2/.08191/.07790/0.0819/0.0779}
+ {\node[dot=navy] at (\b,\y) {};\node[dot=sun] at (\a,\y) {};\node[lab,anchor=south] at (\b,\y+.07) {bid \bt};\node[lab,anchor=south] at (\a,\y+.07) {ask \at};}
+\draw[red2,thick,densely dotted] (.0665,0)--(.0949,0);\draw[red2,thick,densely dotted] (.0827,-1)--(.0871,-1);\draw[green2,line width=2pt] (.0787,-2)--(.0811,-2);
+\node[lab,text=red2,anchor=north] at (.0807,-.06) {too far apart: no trade};\node[lab,text=red2,anchor=north] at (.0849,-1.06) {still no trade};\node[lab,text=green2!80!black,anchor=north] at (.0799,-2.06) {\textbf{the bid is above the ask: trade}};
+\end{tikzpicture}\end{center}
+\begin{center}\footnotesize
+\begin{tabular}{@{}lll@{}}\toprule
+Original bid & $0.08718\times0.75326$ & 0.06567\\
+Original ask & $0.08718\times1.09808$ & 0.09573\\
+Guided bid & $0.35\times0.06567+0.65\times1.04\times0.08718$ & 0.08191\\
+Guided ask & $0.35\times0.09573+0.65\times0.96\times0.08718$ & 0.08790\\
+Price after the discount & $0.08790-0.5\times0.02$ & 0.07790\\\bottomrule
+\end{tabular}\end{center}
+
+\needspace{10cm}
+\subsection{Who talks to whom}
+\begin{center}\begin{tikzpicture}[a/.style={-{Stealth[length=2mm]},thick,draw=#1},m/.style={lab,above=1pt,inner sep=1pt,fill=white}]
+\foreach \x/\n/\c in {0/{H124\\buyer}/navy,3.6/{H037\\seller}/sun,7.2/{regulator}/reg,10.8/{grid}/grid,14.2/{blockchain}/navy} {\node[of=\c,minimum width=22mm,minimum height=9mm] at (\x,0) {\n};\draw[old,dashed] (\x,-.5)--(\x,-6.3);}
+\draw[a=reg] (7.2,-1.1)--node[m]{reserves 0.0842 EUR}(3.6,-1.1);
+\draw[a=sun!80!black] (3.6,-1.9)--node[m]{asks 0.0779}(0,-1.9);
+\draw[a=peer] (3.6,-2.7)--node[m]{\textbf{4.211 kWh}}(0,-2.7);
+\draw[a=navy] (0,-3.4)--node[m]{0.3281 EUR}(3.6,-3.4);
+\draw[a=reg] (7.2,-3.4)--node[m]{reward 0.0842 EUR}(3.6,-3.4);
+\draw[a=grid] (10.8,-4.3)--node[m,pos=.25]{\textbf{2.859 kWh} still missing}(0,-4.3);
+\draw[a=navy] (0,-5)--node[m,pos=.8]{0.8577 EUR}(10.8,-5);
+\draw[a=navy] (0,-5.6)--node[m,pos=.25]{fee 0.0286 EUR}(7.2,-5.6);
+\draw[a=navy] (3.6,-6.2)--node[m,pos=.72]{only the P2P trade, in block 17}(14.2,-6.2);
+\end{tikzpicture}\end{center}
+The aggregator is missing because it has no surplus left for H124 in this hour.
+\begin{center}\begin{tikzpicture}[x=5cm,y=.6cm]
+\fill[peer] (0,1) rectangle (.3281,1.6);\fill[grid] (.3281,1) rectangle (1.1858,1.6);\fill[reg] (1.1858,1) rectangle (1.2143,1.6);\fill[old] (0,0) rectangle (2.1918,.6);
+\node[lab,anchor=east] at (-.03,1.3) {as it happened};\node[lab,anchor=east] at (-.03,.3) {everything from the grid};
+\node[font=\scriptsize\bfseries,text=white] at (.164,1.3) {P2P};\node[font=\scriptsize\bfseries,text=white] at (.757,1.3) {grid};
+\node[lab,anchor=west] at (1.24,1.3) {\textbf{1.21 EUR} for this hour};\node[lab,anchor=west] at (2.22,.3) {\textbf{2.19 EUR}};
+\end{tikzpicture}\end{center}
+
+\needspace{7cm}
+\section{The blockchain}\label{sec:chain}
+\key{\textbf{In short.} It is a \textbf{record}, not a decision maker. Each hour one validator proposes a block with all the P2P and local-market trades, the others check it, and it is added if validators with at least two thirds of the stake agree.}
+\begin{center}\begin{tikzpicture}[b/.style={draw=navy,fill=pale,rounded corners=2pt,align=left,font=\scriptsize,text width=39mm,inner sep=5pt}]
+\node[b] (a) at (0,0) {\textbf{Block 16} \hfill 16:00\\[2pt]127 trades\\proposed by validator-01\\[2pt]previous: \texttt{1cb93143}\ldots\\hash: \textbf{\texttt{7aebe5ab}}\ldots};
+\node[b] (c) at (5.7,0) {\textbf{Block 17} \hfill 17:00\\[2pt]114 trades, one is H124's\\proposed by validator-03\\[2pt]previous: \textbf{\texttt{7aebe5ab}}\ldots\\hash: {\color{orange2}\textbf{\texttt{7cf87db1}}}\ldots};
+\node[b] (d) at (11.4,0) {\textbf{Block 18} \hfill 18:00\\[2pt]88 trades\\proposed by validator-03\\[2pt]previous: {\color{orange2}\textbf{\texttt{7cf87db1}}}\ldots\\hash: \texttt{2d463970}\ldots};
+\draw[arr] (c)--(a);\draw[arr] (d)--(c);
+\end{tikzpicture}\end{center}
+The real blocks of scenario B. The \textbf{hash} (SHA-256) is a fingerprint of the block. Change one old trade: its hash changes, and the next block no longer matches.
+
+\needspace{6.5cm}
+\subsection{Who proposes the block}
+\begin{center}\begin{tikzpicture}[x=.92cm]
+\foreach \i/\s/\p in {1/100/18,2/90/16,3/80/15,4/70/13,5/60/11,6/50/9,7/40/7,8/30/5,9/20/4,10/10/2}
+ {\fill[blue2] (\i*1.45-.45,0) rectangle (\i*1.45+.45,\s*.017);\node[lab,anchor=south] at (\i*1.45,\s*.017) {\textbf{\p\%}};\node[lab,anchor=north] at (\i*1.45,-.02) {\s\ EUR};}
+\draw[axis] (.8,0)--(15.2,0);
+\end{tikzpicture}\end{center}
+Stake of the ten validators and chance to be drawn. The draw starts from the previous hash, so \textbf{anyone can repeat it} and get the same name. If the block is refused, the proposer loses half of its stake (\emph{slashing}) and another one is drawn. The first block points to 64 zeros.
+\begin{itemize}
+\item \textbf{Not included:} digital signatures, a real network, dishonest validators. In our runs no block is refused.
+\item Stakes are deposits of the validators. They never mix with the money of the buildings.
+\end{itemize}
+
+\needspace{10cm}
+\section{Results of one day}
+Monday 11 May 2026, the first day of the week shown in the slides.
+\subsection{Does the regulator work?}
+\chart{p2p_result.pdf}
+\textbf{Yes.} The share grows from about 43--45\% to 66\% in all three pairs. The same day, the same buildings: only the regulator changes.
+\begin{center}\footnotesize
+\begin{tabular}{@{}crrrrrrr@{}}\toprule
+ & P2P kWh & Share & Trades & Surplus offered & Local market kWh & Imports kWh & Exports kWh\\\midrule
+A & 1,749.6 & 44.7\% & 526 & 3,915.1 & 2,027.1 & 14,001.3 & 138.4\\
+\textbf{B} & 2,590.2 & \textbf{66.2\%} & 921 & 3,915.1 & 1,186.5 & 14,001.3 & 138.4\\
+C & 2,124.0 & 43.0\% & 637 & 4,933.9 & 2,425.3 & 13,816.4 & 384.6\\
+\textbf{D} & 3,258.0 & \textbf{66.0\%} & 1,158 & 4,933.9 & 1,291.3 & 13,816.4 & 384.6\\
+E & 2,104.4 & 42.7\% & 635 & 4,933.9 & 1,853.0 & 13,925.2 & 200.2\\
+\textbf{F} & 3,238.5 & \textbf{65.6\%} & 1,145 & 4,933.9 & 1,144.4 & 13,626.7 & 84.7\\\bottomrule
+\end{tabular}\end{center}
+\textbf{Share} = P2P energy / surplus left after self-balancing. In E and F the surplus also contains the PV stored later, so compare the kWh too.
+
+\needspace{8cm}
+\subsection{Where the surplus goes}
+\chart{surplus_destinations.pdf}
+The regulator moves energy from the local market to P2P. What is exported does not change between A and B, nor between C and D.
+
+\needspace{7.5cm}
+\subsection{What it costs}
+\chart{costs.pdf}
+\begin{itemize}
+\item \textbf{A and B cost the same} (4,192.09 EUR). In B the meters pay 89.59 EUR more: it is the money left in the fund.
+\item \textbf{F is the cheapest} (4,082.92 EUR). It also imports and exports the least.
+\item Not counted: price and ageing of the batteries, taxes, and the energy still stored at midnight.
+\end{itemize}
+
+\needspace{8.5cm}
+\subsection{Batteries}
+\chart{battery_energy.pdf}
+Selling to neighbours first leaves less for the battery. In A it takes 1,018.8 kWh and gives back 587.7; 81.9 are lost. It starts with 298.0 kWh stored and ends with \textbf{647.2}. The bill does not count this extra energy, so A looks slightly dearer than it is (+349 kWh in A, +68 in F).
+
+\needspace{8cm}
+\subsection{The regulator's fund}
+\chart{regulator_fund.pdf}
+Fees come mostly in the morning and evening, when the community buys from the grid. Rewards are paid at midday.
+\begin{center}\footnotesize
+\begin{tabular}{@{}crrr@{}}\toprule
+ & Fees EUR & Rewards EUR & Left at midnight EUR\\\midrule
+B & 141.40 & 51.80 & 89.59\\
+D & 142.01 & 65.16 & 76.85\\
+F & 137.11 & 64.77 & 72.34\\\bottomrule
+\end{tabular}\end{center}
+
+\needspace{11cm}
+\section{Results of the week}\label{sec:week}
+\key{\textbf{The story to tell.} The regulator raises P2P about 1.7 times, in every pair. The community's cost stays the same from A to B: it changes \textbf{who trades with whom}, not how much is bought from the grid.}
+\chart{week.pdf}
+\begin{center}\footnotesize
+\begin{tabular}{@{}crrrrrr@{}}\toprule
+ & P2P kWh & Share & Imports kWh & Exports kWh & Meters EUR & Meters + regulator EUR\\\midrule
+A & 10,805 & 39.1\% & 94,152 & 2,120 & 28,118 & 28,118\\
+\textbf{B} & 18,118 & \textbf{65.6\%} & 94,152 & 2,120 & 28,719 & 28,118\\
+C & 12,899 & 39.1\% & 94,731 & 3,597 & 28,203 & 28,203\\
+\textbf{D} & 21,929 & \textbf{66.5\%} & 94,731 & 3,597 & 28,748 & 28,203\\
+E & 12,813 & 38.9\% & 94,149 & 2,306 & 28,106 & 28,106\\
+\textbf{F} & 21,827 & \textbf{66.2\%} & 93,451 & 1,939 & 28,436 & \textbf{27,919}\\\bottomrule
+\end{tabular}\end{center}
+\begin{itemize}
+\item \textbf{F is the cheapest, but not by much:} 0.7\% less than A.
+\item \textbf{Why 39\% without a regulator?} At midday the forecast price is 0.035--0.048, below the minimum offer of 0.06. Bids and asks are both raised to 0.06, so they match. With the prices of 1--14 June, A would drop to 18.3\%, B would stay at 64.6\%.
+\item \textbf{Why May?} Schools are open (in Piedmont lessons end around 10 June), there are no holidays in the week, and the sun is close to the May average.
+\end{itemize}
+
+\needspace{8cm}
+\subsection{Weekdays and weekend}
+\chart{week_demand.pdf}
+Demand is about \textbf{13\% lower} at the weekend: schools are closed and supermarkets use less, homes use a little more. Monday to Friday differ only by a small random factor.
+
+\needspace{10cm}
+\subsection{How large should the reward be?}\label{sec:reward}
+The lecture says that a premium raises self-organised trading only up to a point. We tested it on scenario B.
+\chart{reward_levels.pdf}
+\begin{itemize}
+\item \textbf{P2P stops growing at about 0.03 EUR/kWh} (in the lecture, about 5 cents). The limit is 66.5\%: inside each group there is no more surplus and shortage in the same hour.
+\item \textbf{Too much makes it worse.} Fees bring about 960 EUR a week. At 0.08 the fund often runs out, about a third of the P2P energy gets no reward, and the share falls.
+\item \textbf{Guidance matters too:} 39.1\% without regulator, 54.1\% with guidance and fees only, 65.6\% with our reward.
+\end{itemize}
+\begin{center}\footnotesize
+\begin{tabular}{@{}lrrrrrr@{}}\toprule
+Reward EUR/kWh & 0 & 0.01 & \textbf{0.02} & 0.03 & 0.05 & 0.08\\\midrule
+Rewards paid in the week, EUR & 0 & 169 & \textbf{362} & 551 & 870 & 914\\\bottomrule
+\end{tabular}\end{center}
+
+\needspace{11cm}
+\section{Moving demand towards the sun}\label{sec:shift}
+\key{\textbf{In short.} An optional extra. The 45 prosumers \textbf{without a battery} move a small part of their use to hours when their own panels have energy to spare. The daily total stays the same.}
+\begin{center}\begin{tikzpicture}[q/.style={box,text width=31mm,font=\scriptsize,minimum height=15mm}]
+\foreach \i/\t in {0/{\textbf{1. Start}\\from the hour with the largest PV shortage},1/{\textbf{2. How much can leave?}\\flexible share of the load, only what PV does not cover},2/{\textbf{3. Where to?}\\same day, at most 6 hours away, most spare PV first},3/{\textbf{4. Move what fits}\\at most +50\% in the new hour; the rest stays}} \node[q] (q\i) at (4.25*\i,0) {\t};
+\foreach \a/\b in {0/1,1/2,2/3} \draw[arr] (q\a)--(q\b);
+\end{tikzpicture}\end{center}
+
+\needspace{6.5cm}
+\subsection{Example: a house without a battery}
+\begin{center}\begin{tikzpicture}[y=.27cm]
+\draw[axis] (0,0)--(12.4,0);
+\foreach \x/\v/\c/\t in {1/10/sun!70/{PV 10},2.3/2/old/{before 2},3.6/3/blue2/{after \textbf{3}},8.2/10/old/{before 10},9.5/9/blue2/{after \textbf{9}}} {\fill[\c] (\x-.5,0) rectangle (\x+.5,\v);\node[lab,anchor=south] at (\x,\v) {\t};}
+\node[lab,anchor=north] at (2.3,-.1) {\textbf{13:00}};\node[lab,anchor=north] at (8.85,-.1) {\textbf{19:00}, no sun};
+\draw[arr,blue2] (7.5,6)--node[lab,above]{1 kWh}(4.4,3.7);
+\end{tikzpicture}\end{center}
+At 20\% flexibility 2 kWh could leave 19:00. At 13:00 there are 8 kWh of spare PV, but +50\% of 2 kWh allows only \textbf{1 kWh}. The other stays at 19:00.
+
+\needspace{13cm}
+\subsection{What happens on 11 May}
+\chart{demand_shift.pdf}
+182.7 kWh move, in 42 buildings. Change against fixed demand, scenario by scenario:
+\chart{demand_shift_effect.pdf}
+\textbf{The bill falls, and so does P2P.} A building that uses more of its own PV has less to sell. Saving money and maximum P2P are two different goals.
+\subsection{How much each building can move}
+\begin{center}\footnotesize
+\begin{tabular}{@{}lrrl@{}}\toprule
+ & Can move & Hours & \\\midrule
+Small house & 20\% & 06:00--23:00 & washing, for example\\
+Apartment block & 15\% & 06:00--23:00 & the whole block, no single appliances\\
+Supermarket & 5\% & 07:00--22:00 & fridges do not move\\
+School & 10\% & 08:00--17:00 & not at the weekend when closed\\\bottomrule
+\end{tabular}\end{center}
+These shares are our assumptions. The program moves energy, not real appliances, and does not model comfort. Never compare a shifted run with regulator to a fixed run without: two things would change at once.
+
+\needspace{9cm}
+\section{How we know it is right}
+\begin{center}\begin{tikzpicture}
+\foreach \x/\y/\n/\t in {0/0/{0 errors}/{energy, prices and battery limits, every building and hour, six scenarios},5.7/0/{$2\cdot10^{-12}$ kWh}/{largest energy difference in the whole community},11.4/0/{$9\cdot10^{-13}$ EUR}/{largest money difference},
+ 0/-2.4/{18 of 18}/{scenarios pass the second check on the saved files: day, shifted day, week},5.7/-2.4/{same numbers}/{when the day is run again from zero},11.4/-2.4/{24 and 168 blocks}/{every chain replayed from the first block}}
+ {\node[good,text width=47mm,minimum height=20mm] at (\x,\y) {{\bfseries\color{green2!80!black}\n}\\[2pt]\scriptsize\t};}
+\end{tikzpicture}\end{center}
+\textbf{Checked for every building and hour:} the energy adds up; own PV is used before buying; nobody buys and sells in the same hour; consumers never sell; batteries stay between 10 and 90\% and inside their power; they never charge and discharge together; internal prices stay between 0.06 and 0.30; P2P stays inside a group; the community never imports and exports in the same hour.
+
+\needspace{9cm}
+\section{What the brief asks}
+\begin{center}\footnotesize
+\begin{tabularx}{\textwidth}{@{}P{4.4cm}LP{4.6cm}@{}}\toprule
+The brief & What we do & Proof\\\midrule
+About 100 prosumers & 100 prosumers and 50 consumers in 10 groups. The professor confirmed this mix & \code{inputs/households.csv}\\
+Self-balancing, then negotiation, then local market & The same order, then the grid & 0 cases of buying before using own PV, out of 21,600\\
+Decide quantity, price and partner & Price = forecast $\times$ personal factor. Buyers sort sellers from the cheapest (the brief allows simple sorting) & \code{transactions.csv}\\
+Regulator: a goal and rules & Goal: more P2P. Rules: fee, reward, price guidance & P2P 1,750 kWh in A, 2,590 in B\\
+Every internal trade on a blockchain & One block per hour with all P2P and local-market trades & 1,143 trades in the chain of B\\
+PoW with 000, or PoS; 10 miners or more & Proof-of-stake with 10 validators, two thirds to approve, slashing & 7--10 different proposers in each scenario, 0 blocks refused\\
+At least 24 steps & 24 hours; 168 in the slides & 24 and 168 blocks\\
+Live demo & \code{main.py}: about 2 seconds for a day, 15 for the week & \\\bottomrule
+\end{tabularx}\end{center}
+\care{\textbf{Still to do:} the delivery ZIP, by 8 January 2027: slides (fewer than 10), source code, how to install and run (README). Leave out these two guides, the GME price files and the result caches.}
+
+\needspace{9cm}
+\section{Compared with the lectures}
+\begin{center}\footnotesize
+\begin{tabularx}{\textwidth}{@{}P{3.4cm}LL@{}}\toprule
+ & As in the lectures & Different, or missing\\\midrule
+Trading & same three steps; the first circle is the neighbourhood, like our groups & no second round with friends in other areas (\emph{social circle})\\
+Prosumers & each has its own price factors & factors are fixed; no goals (profit, comfort) that change over time\\
+Regulator & a premium raises P2P, then stops helping & --\\
+Local market & bids and asks sorted by price & middle price, not a price for each node; bids do not limit it\\
+Grid & -- & no power flows, losses or congestion\\
+Blockchain & chance and loss follow the stake & no signatures, Merkle tree or pay for validators\\
+Sun and prices & PVGIS values, zonal prices, forecast for the next day & a very simple price forecast\\\bottomrule
+\end{tabularx}\end{center}
+The brief does not ask for the missing parts and says that the simulator can be simple.
+
+\needspace{12cm}
+\section{What is weak}
+Say these before the professor finds them. Most important first.
+\begin{center}\begin{tikzpicture}[w/.style={warm,align=left,text width=147mm,font=\footnotesize,minimum height=10.5mm,anchor=north west}]
+\coordinate (p) at (0,0);
+\foreach \n/\t in {
+1/{\textbf{Most demand is estimated.} Supermarkets and schools are about 85\% of it. Only homes use measured data.},
+2/{\textbf{The regulator does not lower the cost.} A and B both cost 4,192.09 EUR. Its goal is P2P, and the brief lets us choose the goal.},
+3/{\textbf{The saving is optimistic.} Local trades pay no network costs or taxes, although they use the same cables. Below 0.24 EUR/kWh of extra cost they would still pay.},
+4/{\textbf{There is no electrical network.} But the flows of each building are the same in A and B, so losses would be the same too.},
+5/{\textbf{In the local market bids do not limit trades.} In A, 819 of 2,027 kWh (40\%) go to a buyer whose bid was below the ask. We do it on purpose: the alternative of both is the grid, which is worse.},
+6/{\textbf{Without the reward a seller earns no more from neighbours.} In B, in the hours when both markets trade, P2P pays 0.063. The same energy at the local-market prices of those hours would earn 0.071. With the reward it is 0.083.},
+7/{\textbf{The price forecast is basic.} In the week it is wrong by 0.017 EUR/kWh on average. Copying yesterday would give 0.014.}}
+ {\node[w] (n) at (p) {\t};\node[num,left=1.5mm of n] {\n};\coordinate (p) at ($(n.south west)+(0,-.16)$);}
+\end{tikzpicture}\end{center}
+\textbf{Smaller ones:} one week in May, not a whole year; no holidays; the 0.75 factor comes from June; batteries end the day at different levels; no battery ageing or investment cost. The numbers show how this model behaves, not what a real community would earn.
+
+\needspace{5cm}
+\section{Questions the professor may ask}
+\footnotesize\arrayrulecolor{old!70}
+\begin{longtable}{@{}P{5.2cm}P{10.95cm}@{}}
+\qh{The market}
+\qa{Why P2P before the aggregator?}{The brief fixes the order: self-balancing, negotiation, local market.}
+\qa{Are local market and grid the same?}{No. In the local market the energy comes from another of the 150 buildings. The grid is outside.}
+\qa{Why do buyers take turns at random?}{The first ones get the cheapest energy. A random order is fair, and the seed makes it repeatable.}
+\qa{Why is local energy so much cheaper than the grid?}{0.30 is a final price, with transport, taxes and margin. Local offers start from the wholesale price of energy. We do not add network costs, so the real gap would be smaller.}
+\qa{Is P2P worth it?}{Against the grid, yes: about 0.065 instead of 0.30 for a buyer. For the community it costs the same as the local market.}
+\qh{The regulator}
+\qa{Can it run out of money?}{It can have nothing to give, as in the first hour. It cannot go into debt: the reward is reserved before it is offered.}
+\qa{Does it lower the total cost?}{Not between A and B. The grid flows are the same; only the internal trades change.}
+\qa{Why 2 cents?}{Our test: from 2 to 3 cents P2P gains less than one point and costs 189 EUR more in the week.}
+\qa{Why not 100\% P2P?}{At midday a whole group can have energy to sell. Then there is nobody to buy it.}
+\qh{The blockchain}
+\qa{Why proof-of-stake?}{The brief allows it. It needs no heavy computation, and a bad proposer loses money.}
+\qa{What if someone edits an old trade?}{Its hash no longer matches, and the check of the chain fails.}
+\qa{Does it decide the trades?}{No. It records them after the market has closed.}
+\qh{Data and model}
+\qa{Is the data real?}{Sun, home use and prices: yes, 2025. Buildings, shops and schools: our estimates.}
+\qa{Does demand depend on the day?}{Yes, weekday or weekend. Monday to Friday share the same profile, with a random factor of up to 8\%.}
+\qa{Does the battery help?}{A little in the week: A costs 28,118 and C 28,203 EUR. On 11 May C looks cheaper, because the energy left in the batteries is not counted.}
+\qa{What would a real network change?}{Losses and maybe limits on power. Not the comparison between A and B: every building exchanges the same energy in both.}
+\end{longtable}
+\end{document}

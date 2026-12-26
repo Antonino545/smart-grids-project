@@ -41,6 +41,7 @@ python main.py --config presets/demand_response.json --include-priority
 # Simulate 7 days (Monday 11 to Sunday 17 May, schools open), as shown in the slides; about 15 seconds:
 python main.py --config presets/week.json --include-priority --output results/week
 python scripts/verify_results.py results/week
+python scripts/compare_rewards.py  # optional: scenario B with different P2P rewards
 
 # Reproduce the original 100-prosumer community, without the 50 additions:
 python main.py --config presets/mixed_100_baseline.json --include-priority --output results/baseline_100
@@ -301,24 +302,29 @@ Both household flows and full cash movements must reconcile before outputs pass.
   This is not a physical network or a cryptocurrency, and stakes never enter the
   cash ledger.
 
-## PDF report
+## Team guides
 
-The report is `docs/smart_grids_team_guide/main.pdf`, the only copy. It covers
-scenarios A-F, every parameter and a guide to the code. Its source is `main.tex`
-in the same folder (figures in `images/`). Edit that file and build it with:
+Two PDFs in `docs/smart_grids_team_guide/`, **for the team only: leave them out of the delivery ZIP**.
+
+- `system_guide.pdf`: architecture, rules, results, weak points, questions the professor may ask.
+- `code_guide.pdf`: which file does what, one hour in the code, output files, every setting.
+
+They share `guide_style.tex`; the settings tables are in `settings_reference.tex`. Rebuild the
+charts (from the saved results, day and week) and the PDFs with:
 
 ```bash
-cd docs/smart_grids_team_guide && latexmk -pdf main.tex
+python scripts/build_report_figures.py
+cd docs/smart_grids_team_guide && latexmk -pdf system_guide.tex code_guide.tex
 ```
 
-The `.tex` does not update by itself: after a new simulation run, numbers and
-figures must be updated in it. After a code change, check its code excerpts too.
+Numbers in the text do not update by themselves: after a new run, correct them by hand.
+After a code change, check the code excerpts and their line numbers too.
 
 ## Project structure
 
 `src/` holds the settings and one module per simulation concern; `presets/` holds JSON overrides;
 `data/` reserves raw/processed datasets; `results/`
-holds actual runs; `docs/` explains the models and input formats and holds the report; `scripts/` independently
+holds actual runs; `docs/` explains the models and input formats and holds the team guides; `scripts/` independently
 verifies exported results. `main.py` is the command-line entry point. No placeholder
 simulation modules remain.
 

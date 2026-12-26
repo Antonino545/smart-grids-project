@@ -1,0 +1,434 @@
+% How the code works, file by file, and every setting. Rules and results are in system_guide.tex.
+% For the team only: not part of the delivery.
+% Build: latexmk -pdf code_guide.tex
+\documentclass[10.5pt,a4paper]{article}
+\input{guide_style}
+\guide{Code guide}
+
+\begin{document}
+\thispagestyle{plain}
+{\LARGE\bfseries\color{navy} Smart grids: code guide}\hfill{\small For the team, not for delivery}\par
+{\small Code of 26 December 2026. Colours: \swatch{sun}{own PV} \,\swatch{batt}{battery} \,\swatch{peer}{P2P} \,\swatch{aggr}{local market} \,\swatch{grid}{grid} \,\swatch{reg}{regulator}}
+
+\section{The 60-second answer}
+\key{\textbf{Say this.} ``The program is plain Python. \code{main.py} reads the settings. \code{experiments.py} creates the buildings and the hourly inputs \textbf{once}, then runs each scenario on the same data. \code{simulator.py} is the heart: a loop over the hours that calls one file for each step (battery, P2P, aggregator, grid, regulator, ledger, blockchain). At the end the results are saved as CSV and JSON files, and a separate script reads them again and checks them.''}
+What the rules are and what the results say is in the \emph{system guide}. Here: where each rule is in the code, and what every setting does.
+
+\section{From the command to the results}
+\begin{center}\begin{tikzpicture}[s/.style={box,text width=31mm,minimum height=14mm},o/.style={file,text width=31mm}]
+\node[s] (m) at (0,0) {\code{main.py}\\\scriptsize options, defaults\\+ JSON file};
+\node[s] (e) at (4.35,0) {\code{experiments.py}\\\scriptsize community and inputs,\\made once};
+\node[of=green2,text width=31mm,minimum height=14mm] (s) at (8.7,0) {\code{simulator.py}\\\scriptsize one scenario,\\hour after hour};
+\node[s] (r) at (13.05,0) {\code{metrics.py}, \code{output.py}\\\scriptsize figures and files};
+\draw[arr] (m)--(e);\draw[arr] (e)--(s);\draw[arr] (s)--(r);
+\draw[arr] (s.north east)++(-.4,0) -- ++(0,.5) -| node[lab,pos=.25,above]{next scenario, A to F}($(s.north west)+(.4,0)$);
+\node[o] (f) at (13.05,-2.15) {\textbf{results/}\\one folder per scenario};
+\node[o] (c) at (8.7,-2.15) {\textbf{Charts}\\drawn from the results in memory};
+\node[good,text width=31mm,font=\scriptsize] (v) at (4.35,-2.15) {\code{verify_results.py}\\second check, run by hand on the saved files};
+\draw[arr] (r)--(f);\draw[arr] (s)--(c);\draw[arr] (f.south)-- ++(0,-.35) -| (v.south);
+\end{tikzpicture}\end{center}
+\begin{lstlisting}[language=bash]
+python main.py                                   # scenarios A-D, one day
+python main.py --include-priority                # A-F, one day
+python main.py --config presets/week.json --include-priority --output results/week
+python main.py --scenario B --no-charts          # only B, no charts
+python scripts/verify_results.py results/week    # second check
+\end{lstlisting}
+Runs longer than 24 hours use one process per scenario, so they go in parallel. The program returns 0 when it succeeds, and 1 with a message when it fails.
+
+\section{The records that move through the program}
+\begin{center}\begin{tikzpicture}[k/.style={box,text width=30mm,minimum height=17mm,font=\scriptsize}]
+\node[k] (h) at (0,0) {\textbf{\footnotesize Household}\\a building: group, PV, battery, price factors};
+\node[k] (i) at (0,-2.4) {\textbf{\footnotesize HourlyInput}\\a building in one hour: PV, demand, price};
+\node[k,of=batt,text width=30mm] (b) at (4.4,-1.2) {\textbf{\footnotesize BalanceResult}\\what PV and battery did, and what is left};
+\node[k] (o) at (8.8,-1.2) {\textbf{\footnotesize Offer}\\$+$ kWh to sell\\$-$ kWh to buy};
+\node[k,of=peer,text width=30mm] (t) at (13.2,-1.2) {\textbf{\footnotesize Transaction}\\seller, buyer, kWh, price, market, reward};
+\node[k,of=orange2,text width=30mm] (c) at (8.8,-4) {\textbf{\footnotesize CashMovement}\\one payer, one payee, EUR};
+\node[k,of=navy,text width=30mm] (l) at (13.2,-4) {\textbf{\footnotesize Block}\\internal trades of one hour, linked to the last block};
+\draw[arr] (h.east)--(b);\draw[arr] (i.east)--(b);\draw[arr] (b)--(o);\draw[arr] (o)--(t);\draw[arr] (t.south west)--(c.north east);\draw[arr] (t)--(l);
+\end{tikzpicture}\end{center}
+\code{Household} never changes during a run, and a \code{Transaction} cannot be edited. The sign of an \code{Offer} is the thing to remember: \textbf{positive sells, negative buys}. The \code{Offer} also gets its two price factors from the \code{Household}.
+
+\section{The map of the files}
+\begin{center}\begin{tikzpicture}[f/.style={file,text width=30mm,minimum height=10.5mm}]
+\lane{0}{1.6}{START}{navy}
+\lane{-1.8}{3}{BUILDINGS\\AND DATA}{sun}
+\lane{-5}{3}{EVERY\\HOUR}{green2}
+\lane{-8.2}{1.6}{RULES AND\\RECORDS}{reg}
+\lane{-10}{3}{RESULTS}{orange2}
+\foreach \x/\y/\n/\t in {
+ 4.05/-.8/main.py/{command line},7.55/-.8/config.py/{all the settings, with checks},11.05/-.8/experiments.py/{scenarios A--F},
+ 4.05/-2.6/households.py/{the 150 buildings},7.55/-2.6/building_profiles.py/{roof, floors, PV, load},11.05/-2.6/forecasting.py/{hourly PV, demand, price},14.55/-2.6/demand_response.py/{optional demand shift},
+ 4.05/-4/reference_data.py/{ARERA use, 2025 prices},7.55/-4/weather.py/{Turin EPW file},11.05/-4/solar.py/{sun position, tilted panel},
+ 4.05/-5.8/simulator.py/{the loop over the hours},7.55/-5.8/balancing.py/{own PV, then battery},11.05/-5.8/battery.py/{limits and losses},14.55/-5.8/market.py/{offers and trades},
+ 4.05/-7.2/p2p_market.py/{neighbours},7.55/-7.2/aggregator.py/{all the groups},11.05/-7.2/external_grid.py/{the rest, at the tariffs},
+ 4.05/-9/regulator.py/{guidance, reward, fee},7.55/-9/ledger.py/{every payment},11.05/-9/blockchain.py/{one block per hour},
+ 4.05/-10.8/metrics.py/{result figures},7.55/-10.8/output.py/{CSV and JSON},11.05/-10.8/charts.py/{and \texttt{result\_charts.py}},14.55/-10.8/building_charts.py/{charts by building type},
+ 4.05/-12.2/community_map.py/{the map},7.55/-12.2/{demand_response_charts.py}/{fixed against shifted}}
+ {\node[f] at (\x,\y) {{\fontsize{6.6}{8}\selectfont\textbf{\codev{\n}}}\\\t};}
+\node[f,dashed,text width=65mm] at (12.8,-12.2) {\textbf{scripts/} (run by hand): \code{verify_results.py}, \code{compare_rewards.py}, \code{extract_gme_prices.py}, \code{build_report_figures.py}};
+\end{tikzpicture}\end{center}
+\code{main.py} is in the project folder, the others in \code{src/}. Only the chart files need \code{numpy} and \code{matplotlib}.
+
+\needspace{9cm}
+\subsection{Which function to open}
+\begin{center}\footnotesize
+\begin{tabularx}{\textwidth}{@{}LP{4.6cm}P{5.1cm}@{}}\toprule
+If you want to see or change\ldots & Function & File\\\midrule
+a value, for one experiment & none: a JSON file with \code{--config} & \code{presets/}\\
+a default value & the settings classes & \code{src/config.py}\\
+what a scenario switches on & \code{SCENARIOS} & \code{src/experiments.py}\\
+the order of the steps in an hour & \code{run_simulation} & \code{src/simulator.py}\\
+when a battery charges & \code{self_balance}, late charging & \code{src/balancing.py}, \code{src/simulator.py}\\
+the size of the panels & \code{roof_pv_capacity} & \code{src/building_profiles.py}\\
+the price forecast & \code{hourly_price_forecast} & \code{src/forecasting.py}\\
+how a bid or an ask is made & \code{make_offer} & \code{src/market.py}\\
+how neighbours choose each other & \code{trade_p2p} & \code{src/p2p_market.py}\\
+the price of the local market & \code{trade_aggregator} & \code{src/aggregator.py}\\
+reward, guidance, fee & \code{begin_hour}, \code{guide}, \code{quote}, \code{end_hour} & \code{src/regulator.py}\\
+who proposes a block & \code{select_validator} & \code{src/blockchain.py}\\
+a result figure & \code{calculate_metrics} & \code{src/metrics.py}\\\bottomrule
+\end{tabularx}\end{center}
+After any change: run again, run \code{verify_results.py}, then update the numbers in the two guides.
+
+\needspace{9cm}
+\section{Start-up: settings, scenarios, randomness}
+\subsection{How a JSON file changes the defaults}
+\begin{center}\begin{tikzpicture}[s/.style={box,text width=34mm,minimum height=13mm,font=\scriptsize}]
+\node[s] (a) at (0,0) {\textbf{Defaults}\\in \code{config.py}};\node[s] (b) at (4.7,0) {\textbf{JSON file}\\only the values that change};
+\node[s] (c) at (9.4,0) {\textbf{Checks}\\unknown name or wrong value: stop};\node[good,text width=22mm,minimum height=13mm,font=\scriptsize] (d) at (13.4,0) {\textbf{Settings}\\fixed for the run};
+\draw[arr] (a)--(b);\draw[arr] (b)--(c);\draw[arr] (c)--(d);
+\end{tikzpicture}\end{center}
+There is one \emph{frozen} class for each topic: once created, a setting cannot change by mistake. Each class checks its values, so a wrong one stops the program before any result:
+\source{src/config.py}{lines 189--191}
+\begin{lstlisting}[style=source]
+if not (self.grid_export_tariff_eur_kwh <= self.minimum_offer_eur_kwh
+        <= self.maximum_offer_eur_kwh <= self.grid_import_tariff_eur_kwh):
+    raise ValueError("Offer bounds must lie between grid export and import tariffs.")
+\end{lstlisting}
+
+\needspace{4.5cm}
+\subsection{A scenario is three switches}\label{sec:switch}
+\source{src/experiments.py}{lines 18--25}
+\begin{lstlisting}[style=source]
+SCENARIOS = {
+    "A": (True, False, "self_consumption_first"),
+    "B": (True, True, "self_consumption_first"),
+    "C": (False, False, "self_consumption_first"),
+    "D": (False, True, "self_consumption_first"),
+    "E": (True, False, "p2p_priority"),
+    "F": (True, True, "p2p_priority"),
+}
+\end{lstlisting}
+In order: battery on, regulator on, what a battery owner does first. \code{run_experiments} gives the \textbf{same objects} to every scenario and checks that all report the same input hash. So a difference between A and B can only come from the regulator.
+
+\needspace{7cm}
+\subsection{Random, but always the same}
+Every draw starts from the seed (42). Each topic has its own generator, so changing one does not disturb the others.
+\begin{center}\footnotesize
+\begin{tabularx}{\textwidth}{@{}P{3.6cm}L@{}}\toprule
+Generator & Used for\\\midrule
+seed & which prosumers own a battery\\
+seed + 1000 & noise of synthetic prices, then synthetic clouds (only without data files)\\
+seed + 2000 + hour & order of the buyers in P2P, the same in every scenario\\
+seed + 3000 & building types of the prosumers\\
+seed + 4000 & size, load and price factors of the prosumers\\
+seed + 5000 / 5001 & daily variation of the demand of prosumers / consumers\\
+seed + 6000 & all the properties of the consumers\\\bottomrule
+\end{tabularx}\end{center}
+
+\needspace{9cm}
+\section{The community and its inputs}
+\begin{center}\begin{tikzpicture}[s/.style={box,text width=36mm,font=\scriptsize,minimum height=14mm}]
+\node[s] (a) at (0,0) {\code{generate_households}\\five batteries per group, then one more in five random groups};
+\node[s] (b) at (5.2,0) {\code{assign_building_types}\\56 / 30 / 10 / 4\% become whole buildings, dealt to the groups like cards};
+\node[s] (c) at (10.4,0) {\code{building_attributes}\\draws roof, floors, homes, daily energy};
+\node[s] (d) at (10.4,-2.2) {\code{generate_consumers}\\the same for the 50 consumers, with PV = 0};
+\node[s] (e) at (5.2,-2.2) {\code{generate_inputs}\\150 buildings $\times$ 24 hours = 3,600 rows a day};
+\node[s,dashed] (f) at (0,-2.2) {\code{shift_demand}\\only if enabled: new rows and a list of every move};
+\draw[arr] (a)--(b);\draw[arr] (b)--(c);\draw[arr] (c)--(d);\draw[arr] (d)--(e);\draw[arr] (e)--(f);
+\end{tikzpicture}\end{center}
+\subsection{Panels depend on the roof, not on the floors}
+\source{src/building_profiles.py}{lines 44--46}
+\begin{lstlisting}[style=source]
+def roof_pv_capacity(roof_area_m2: float, usable_fraction: float, density_kw_m2: float, limit_kw: float) -> float:
+    """A building has one roof. Floors and home counts deliberately do not enter."""
+    return min(roof_area_m2 * usable_fraction * density_kw_m2, limit_kw)
+\end{lstlisting}
+\subsection{Demand}
+The shape of a day is a list of 24 weights that add up to the energy of the day, so the shape can change without changing the total. Homes follow ARERA (\code{reference_data.py}). Shops and schools have a base plus an extra load in opening hours. One random factor per day multiplies everything.
+\subsection{Sun and PV}
+\code{weather.py} reads the radiation of each hour. \code{hourly_plane_from_radiation} moves it onto the tilted panel: direct light, light from the sky, light reflected by the ground. Then:
+\source{src/forecasting.py}{line 67}
+\begin{lstlisting}[style=source]
+return min(capacity_kw, capacity_kw * irradiance_w_m2 / 1000 * performance_factor) * timestep_hours
+\end{lstlisting}
+that is power $\times$ light $\times$ 0.75, never above the installed power. Without a weather file, \code{hourly_clear_sky} computes a cloudless hour from the sun position every five minutes. Results are cached: many roofs share the same tilt.
+\subsection{Price forecast}
+The mean of the past prices at the same hour of the day. The cutoff is the midnight before, so the forecast never sees the future; in a week it is made again every midnight.
+\source{src/forecasting.py}{lines 56--57}
+\begin{lstlisting}[style=source]
+if timestamp < cutoff:
+    prices[timestamp.astimezone(cutoff.tzinfo).hour].append(price)
+\end{lstlisting}
+
+\needspace{13cm}
+\section{One hour in the code}
+\code{run_simulation} calls these functions, always in this order.
+\begin{center}\begin{tikzpicture}[a/.style={-{Stealth[length=2mm]},thick,draw=#1},m/.style={font=\scriptsize\ttfamily,text=navy,above=1pt,inner sep=1pt,fill=white}]
+\node[of=green2,minimum width=24mm] at (0,0) {\code{simulator.py}};\draw[old,dashed] (0,-.45)--(0,-11.35);
+\foreach \y/\c/\f/\n/\w in {
+ -1/batt/balancing.py/self\_balance/{own PV, then battery. Returns what is left},
+ -1.95/navy/market.py/make\_offer/{one bid and one ask for each building},
+ -2.9/reg/regulator.py/{begin\_hour, guide}/{B, D, F: reward of the hour, guided prices},
+ -3.85/peer/p2p\_market.py/trade\_p2p/{neighbours; asks the regulator for each pair},
+ -4.8/batt/battery.py/operate/{E, F: unsold PV charges the battery},
+ -5.75/aggr/aggregator.py/trade\_aggregator/{all groups, with the original prices},
+ -6.7/grid/external\_grid.py/settle\_grid/{the rest at 0.30 or 0.06},
+ -7.65/green2/simulator.py/verify\_hour/{each building: energy covered exactly},
+ -8.6/orange2/ledger.py/record\_trade/{one payment for each trade},
+ -9.55/reg/regulator.py/end\_hour/{B, D, F: collects the fee},
+ -10.5/navy/blockchain.py/mint\_hour/{one block with P2P and aggregator trades}}
+ {\draw[a=\c] (0,\y)--node[m]{\n}(5.2,\y);\node[of=\c,minimum width=29mm,minimum height=6.5mm,font=\scriptsize\ttfamily] at (6.7,\y) {\f};\node[lab,anchor=west] at (8.4,\y) {\w};}
+\draw[arr] (-.1,-11.2)-- ++(-1.5,0) |- node[lab,pos=.25,left,align=right]{next\\hour}(-1.25,0);
+\end{tikzpicture}\end{center}
+After the last hour, \code{validate} replays the whole chain once.
+\subsection{The market part of the loop}
+\source{src/simulator.py}{lines 69--87}
+\begin{lstlisting}[style=source]
+# Independent hourly streams prevent scenario-specific trade counts changing later order.
+trades = trade_p2p(offers, hour, Random(settings.random_seed + 2000 + hour), regulator)
+if battery_strategy == "p2p_priority":
+    # Only unsold owner PV can charge here; purchased energy never enters storage.
+    for balance, offer in zip(balances, offers):
+        battery = batteries.get(balance.household_id)
+        if battery and offer.balance_kwh > 0:
+            flow = battery.operate(offer.balance_kwh, settings.timestep_hours)
+            offer.balance_kwh -= flow.charge_kwh
+            balance.balance_kwh -= flow.charge_kwh
+            balance.charge_kwh += flow.charge_kwh
+            balance.battery_loss_kwh += flow.loss_kwh
+            balance.stored_end_kwh, balance.soc = battery.stored_kwh, battery.soc
+# Guidance targets P2P only; aggregator offers revert to original parameters.
+for offer in offers:
+    offer.bid_eur_kwh = offer.original_bid_eur_kwh
+    offer.ask_eur_kwh = offer.original_ask_eur_kwh
+trades += trade_aggregator(offers, hour)
+trades += settle_grid(offers, hour, market)
+\end{lstlisting}
+\needspace{7cm}
+\subsection{Battery: the smallest of three limits}
+Energy available or needed, power, room or content left. Some energy is lost both when charging and when discharging. Example: 1 kWh of spare PV stores 0.95 kWh and loses 0.05.
+\source{src/battery.py}{lines 35--43}
+\begin{lstlisting}[style=source]
+if balance_kwh > 0:
+    charge = min(balance_kwh, s.max_charge_power_kw * timestep_hours,
+                 max(0.0, s.capacity_kwh * s.max_soc - self.stored_kwh) / s.charge_efficiency)
+    self.stored_kwh += charge * s.charge_efficiency
+    return BatteryFlow(charge_kwh=charge, loss_kwh=charge * (1 - s.charge_efficiency))
+discharge = min(-balance_kwh, s.max_discharge_power_kw * timestep_hours,
+                max(0.0, self.stored_kwh - s.capacity_kwh * s.min_soc) * s.discharge_efficiency)
+self.stored_kwh -= discharge / s.discharge_efficiency
+return BatteryFlow(discharge_kwh=discharge, loss_kwh=discharge * (1 / s.discharge_efficiency - 1))
+\end{lstlisting}
+
+\needspace{8cm}
+\section{The three markets in the code}
+\code{make_offer} multiplies the reference price by the two factors of the building and keeps the result between 0.06 and 0.30. \code{transfer_energy} moves energy between two offers; it refuses a trade with oneself, or larger than what is needed or available.
+\subsection{P2P}
+\begin{center}\begin{tikzpicture}[s/.style={box,text width=25mm,font=\scriptsize,minimum height=12mm},d/.style={diamond,aspect=2.1,draw=peer,fill=peer!8,font=\scriptsize,align=center,inner sep=0pt}]
+\node[s] (a) at (0,0) {next buyer\\(random order)};\node[s] (b) at (3.55,0) {cheapest seller with energy left};\node[s,of=reg,text width=25mm] (c) at (7.1,0) {\code{quote}: price cut, reward reserved (B, D, F)};
+\node[d] (e) at (10.75,0) {bid $\geq$\\price?};\node[good,text width=25mm,font=\scriptsize] (y) at (13.85,1.4) {trade, \code{pay}};\node[bad,text width=25mm,font=\scriptsize] (n) at (13.85,-1.4) {no trade, \code{release}};
+\draw[arr] (a)--(b);\draw[arr] (b)--(c);\draw[arr] (c)--(e);\draw[arr] (e.north) |- node[lab,pos=.7,above]{yes}(y.west);\draw[arr] (e.south) |- node[lab,pos=.7,below]{no}(n.west);
+\draw[arr] (n.south)-- ++(0,-.3) -| node[lab,pos=.25,above]{next seller, until the need is covered}(b.south);
+\end{tikzpicture}\end{center}
+\source{src/p2p_market.py}{lines 22--40}
+\begin{lstlisting}[style=source]
+for buyer in buyers:
+    for seller in sellers:
+        quantity = min(-buyer.balance_kwh, seller.balance_kwh)
+        if quantity <= TOLERANCE:
+            continue
+        price, reward, reservation = seller.ask_eur_kwh, 0.0, None
+        bid = buyer.bid_eur_kwh
+        if regulator is not None:
+            bid, price, reward, reservation = regulator.quote(buyer, seller, quantity)
+        if bid + TOLERANCE < price:
+            if reservation is not None:
+                regulator.release(reservation)
+            continue
+        transfer_energy(buyer, seller, quantity)
+        transaction = Transaction(f"p2p-{hour:03d}-{len(transactions):05d}", hour, "p2p",
+                                  seller.household_id, buyer.household_id, quantity, price, reward)
+        if reservation is not None:
+            regulator.pay(reservation, transaction.transaction_id)
+        transactions.append(transaction)
+\end{lstlisting}
+\needspace{8cm}
+\subsection{Aggregator}
+Highest bid with lowest ask, any group, at the middle price. There is no check that the bid reaches the ask. \textbf{This is on purpose}: both prices are between the grid tariffs, so the middle is never worse than the grid.
+\source{src/aggregator.py}{lines 23--35}
+\begin{lstlisting}[style=source]
+for buyer in buyers:
+    while buyer.balance_kwh < -TOLERANCE and seller_index < len(sellers):
+        seller = sellers[seller_index]
+        quantity = min(-buyer.balance_kwh, seller.balance_kwh)
+        transfer_energy(buyer, seller, quantity)
+        transactions.append(Transaction(
+            f"agg-{hour:03d}-{len(transactions):05d}", hour, "aggregator",
+            seller.household_id, buyer.household_id, quantity,
+            (buyer.bid_eur_kwh + seller.ask_eur_kwh) / 2,
+        ))
+        if seller.balance_kwh <= TOLERANCE:
+            seller_index += 1
+return transactions
+\end{lstlisting}
+It ends when there are no buyers or no sellers left. This is why the community never imports and exports in the same hour. Then \code{settle_grid} brings every balance to zero.
+
+\needspace{8cm}
+\section{Regulator, payments, checks}
+\subsection{The fund in one hour}
+\code{begin_hour} reads the money in the fund and fixes the rate for the whole hour:
+\source{src/regulator.py}{lines 67--68}
+\begin{lstlisting}[style=source]
+s.upper_reward_eur_kwh if self._opening >= s.upper_tier_budget_eur else
+s.lower_reward_eur_kwh if self._opening >= s.lower_tier_budget_eur else 0.0)
+\end{lstlisting}
+\code{guide} moves each price 65\% of the way to a target (1.04 $\times$ reference for bids, 0.96 for asks) and keeps it inside the limits:
+\source{src/regulator.py}{lines 74--76}
+\begin{lstlisting}[style=source]
+def guided(original, multiplier):
+    value = (1 - s.guidance_strength) * original + s.guidance_strength * reference * multiplier
+    return max(market.minimum_offer_eur_kwh, min(market.maximum_offer_eur_kwh, value))
+\end{lstlisting}
+\begin{itemize}
+\item \code{quote} reserves the \textbf{full} reward, then lowers the price by half of it. If the fund is too low there is no reward and no discount: the plain guided price applies.
+\item \code{pay} spends the reservation when the trade is done; \code{release} gives it back when it is not.
+\item \code{end_hour} charges 0.01 EUR for each grid kWh. The money can be used from the next hour.
+\end{itemize}
+
+\needspace{4.5cm}
+\subsection{Optional rules, off by default}
+\begin{center}\footnotesize
+\begin{tabularx}{\textwidth}{@{}T{3.2cm}LL@{}}\toprule
+\normalfont Setting & Default & Alternative\\\midrule
+fee\_scope & \code{all_grid}: every grid kWh pays & \code{missed_local}: only what a neighbour could have traded in that hour\\
+reward\_mode & \code{tiered}: fixed rates & \code{budget_sized}: fund / possible P2P energy, up to \code{max_reward_eur_kwh}\\
+refund\_leftover & false: the money stays in the fund & true: at the end of the day it goes back to those who traded P2P, by kWh\\\bottomrule
+\end{tabularx}\end{center}
+All our results use the defaults.
+
+\needspace{8cm}
+\subsection{Where mistakes are caught}
+\begin{center}\footnotesize
+\begin{tabularx}{\textwidth}{@{}P{2.6cm}P{4.3cm}L@{}}\toprule
+When & Check & What it guarantees\\\midrule
+every building, every hour & \code{BalanceResult.verify} & PV + discharge = demand + charge + balance; the battery content matches\\
+ & \code{verify_hour} & trades cover the balance exactly; no trade of zero energy\\
+every hour & fund against ledger & the regulator's own total equals its account\\
+ & \code{verify_proposal} & the validators check each new block\\
+end of the run & \code{Ledger.verify} & the sum of all accounts is zero: each euro leaves one and enters another\\
+ & \code{Blockchain.validate} & the whole chain, replayed from the first block\\
+ & \code{calculate_metrics} & energy and money of the community add up\\
+later, by hand & \code{verify_results.py} & hash, chain, payments, energy and fund, from the saved files\\\bottomrule
+\end{tabularx}\end{center}
+The tolerance is tiny (for example $10^{-8}$ kWh), only for the rounding of decimal numbers. If a check fails, the program stops with an error.
+
+\needspace{9cm}
+\section{The blockchain in the code}
+\begin{center}\begin{tikzpicture}[s/.style={box,text width=25mm,font=\scriptsize,minimum height=14mm},d/.style={diamond,aspect=2,draw=navy,fill=pale,font=\scriptsize,align=center,inner sep=0pt}]
+\node[s] (a) at (0,0) {\code{select_validator}\\draw by stake, from the last hash};\node[s] (b) at (3.55,0) {\code{propose}\\block with the trades and its hash};\node[s] (c) at (7.1,0) {\code{verify_proposal}\\each other validator checks it};
+\node[d] (e) at (10.85,0) {2/3 of the\\stake agree?};\node[good,text width=20mm,font=\scriptsize] (y) at (14.1,0) {block added};
+\node[bad,text width=46mm,font=\scriptsize] (n) at (6.6,-1.9) {the proposer loses half of its stake};
+\draw[arr] (a)--(b);\draw[arr] (b)--(c);\draw[arr] (c)--(e);\draw[arr] (e)--node[lab,above]{yes}(y);\draw[arr] (e.south) |- node[lab,pos=.75,above]{no}(n.east);\draw[arr] (n.west) -| node[lab,pos=.25,above]{draw again}(a.south);
+\end{tikzpicture}\end{center}
+\code{mint_hour} runs this once per hour. \code{validate} later repeats draws, stakes, hashes, links, times and approvals. It also checks that the chain holds exactly the internal trades: none missing, added or repeated.
+\subsection{The hash}
+\source{src/blockchain.py}{lines 30--33}
+\begin{lstlisting}[style=source]
+payload = {"hour": self.hour, "timestamp": self.timestamp, "previous_hash": self.previous_hash,
+           "transactions": self.transactions, "validator_id": self.validator_id, "attempt": self.attempt}
+encoded = json.dumps(payload, sort_keys=True, separators=(",", ":"), allow_nan=False).encode()
+return hashlib.sha256(encoded).hexdigest()
+\end{lstlisting}
+\subsection{The draw}
+\source{src/blockchain.py}{lines 72--76}
+\begin{lstlisting}[style=source]
+seed_text = f"{previous_hash}:{hour}:{attempt}"
+seed = int(hashlib.sha256(seed_text.encode()).hexdigest(), 16)
+weights = [stakes[validator] for validator in self.validator_ids]
+chosen = Random(seed).choices(self.validator_ids, weights=weights)[0]
+return chosen
+\end{lstlisting}
+\subsection{Approval and slashing}
+\source{src/blockchain.py}{lines 123--132}
+\begin{lstlisting}[style=source]
+approving_stake = sum(self.stakes[validator] for validator in approvals)
+if approving_stake >= APPROVAL_THRESHOLD * sum(self.stakes.values()):
+    block.approvals = approvals
+    self.blocks.append(block)
+    return block
+# Refused proposal: the proposer loses part of its stake and a new proposer is drawn.
+penalty = self.stakes[block.validator_id] * self.settings.slash_fraction
+self.stakes[block.validator_id] -= penalty
+self.slashing_events.append({"hour": hour, "attempt": attempt,
+                             "validator_id": block.validator_id, "amount_eur": penalty})
+\end{lstlisting}
+
+\needspace{9cm}
+\section{The output files}
+\begin{center}\begin{tikzpicture}[k/.style={file,text width=47mm,minimum height=9mm}]
+\node[box,text width=47mm] (r) at (0,0) {\textbf{results/}\\\scriptsize or the folder given with \code{--output}};
+\node[box,text width=47mm] (a) at (5.7,0) {\textbf{A/ \ldots\ F/}\\\scriptsize one folder per scenario};
+\node[box,text width=47mm] (i) at (11.4,0) {\textbf{inputs/}\\\scriptsize the same for all scenarios};
+\foreach \y/\n/\t in {-1.3/comparison.csv/{all the scenarios side by side (also JSON)},-2.45/discussion.md/{short text written by the program},-3.6/{charts/}/{figures, and the data behind them}} \node[k] at (0,\y) {\textbf{\codev{\n}}\\\t};
+\foreach \y/\n/\t in {-1.3/household_hourly.csv/{every building in every hour},-2.45/transactions.csv/{every trade, grid included},-3.6/cash_ledger.csv/{every payment},-4.75/household_costs.csv/{cost of each building},-5.9/community_hourly.csv/{totals of each hour},-7.05/regulator_hourly.csv/{fund, fees, rewards (B, D, F)},-8.2/reward_reservations.json/{each reserved reward (B, D, F)},-9.35/blockchain.json/{blocks, stakes, approvals},-10.5/summary.json/{all the figures, settings, input hash}} \node[k] at (5.7,\y) {\textbf{\codev{\n}}\\\t};
+\foreach \y/\n/\t in {-1.3/households.csv/{the 150 buildings},-2.45/hourly_inputs.csv/{PV, demand, price},-3.6/demand_shifts.csv/{every move (only with the shift)},-4.75/hourly_inputs_baseline.csv/{inputs before the shift}} \node[k] at (11.4,\y) {\textbf{\codev{\n}}\\\t};
+\node[good,text width=47mm,align=left,font=\scriptsize,minimum height=20mm] at (11.4,-8.2) {\textbf{Where does a number come from?}\\\code{summary.json} stores every setting and the input hash, so each result can be traced to the settings that made it.};
+\end{tikzpicture}\end{center}
+The main figure is \textbf{P2P energy / surplus left after self-balancing}. The full run with the demand shift (preset \code{demand_response.json}) also writes \code{demand_response/} and \code{demand_response_comparison.csv}. Chart files only read results.
+
+\needspace{9cm}
+\section{How to run your own experiment}
+\begin{center}\begin{tikzpicture}[s/.style={box,text width=33mm,font=\scriptsize,minimum height=15mm}]
+\foreach \i/\t in {0/{\textbf{1. One question}\\change one thing at a time},1/{\textbf{2. A JSON file}\\only the values that change},2/{\textbf{3. A new folder}\\\code{--output}, so the old results stay},3/{\textbf{4. Check, then read}\\\code{verify_results.py}, then \code{comparison.csv}}} \node[s] (s\i) at (4.25*\i,0) {\t};
+\foreach \a/\b in {0/1,1/2,2/3} \draw[arr] (s\a)--(s\b);
+\end{tikzpicture}\end{center}
+Example: a week in which schools use less at the weekend. Save it as \code{presets/team_experiment.json}:
+\begin{lstlisting}
+{
+  "simulation": {"hours": 168},
+  "buildings": {"types": {"school": {"weekend_multiplier": 0.10}}}
+}
+\end{lstlisting}
+\begin{lstlisting}[language=bash]
+python main.py --config presets/team_experiment.json --include-priority \
+  --output results/team_experiment
+python scripts/verify_results.py results/team_experiment
+\end{lstlisting}
+\begin{itemize}
+\item The length of the run is only in the JSON file: there is no \code{--hours} option. The four type shares must add up to 1.
+\item Compare rules on the same buildings, weather, demand and seed. To test the seed, record several runs; do not choose the best one.
+\item To read results by building type, join \code{household_hourly.csv} with \code{inputs/households.csv} on the building ID.
+\item \code{python scripts/compare_rewards.py} repeats scenario B over the week with different rewards.
+\end{itemize}
+
+\needspace{8cm}
+\section{Every setting}
+\key{\textbf{How to read these tables.} The key is the name to use in the JSON file: \code{simulation.hours} means \texttt{\{"simulation":\ \{"hours":\ 168\}\}}. The value is the one used in our results. \textbf{Prosumer} = has PV, \textbf{consumer} = has not. kW is power, kWh is energy.}
+\input{settings_reference}
+
+\needspace{3cm}
+\section{Questions about the code}
+\footnotesize\arrayrulecolor{old!70}
+\begin{longtable}{@{}P{5.2cm}P{10.95cm}@{}}
+\qa{Where is the rule ``P2P first, then the aggregator''?}{In the order of the calls inside \code{run_simulation}.}
+\qa{How do you know all the scenarios use the same data?}{Inputs are created once, and the program checks that every scenario has the same input hash.}
+\qa{Why is there no reward in the first hour?}{The fund starts at zero, and the fees arrive only at the end of the hour.}
+\qa{Can the regulator go into debt?}{No. \code{quote} reserves the whole reward before it lowers the price.}
+\qa{What happens if someone edits an old trade?}{The hash is no longer the same, and \code{validate} returns false.}
+\qa{Does the forecast see future prices?}{No. Prices from the cutoff onwards are skipped.}
+\qa{Why is a run repeatable?}{Every random draw starts from the seed, and each topic has its own generator.}
+\qa{Which libraries do you use?}{The standard library for the simulation, \code{numpy} and \code{matplotlib} for the charts.}
+\end{longtable}
+\end{document}
